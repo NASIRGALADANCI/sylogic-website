@@ -10,7 +10,7 @@ window.SYLOGIC_CONFIG = {
   parentWebsite: 'https://www.systsengineering.com/',
   contactEmail: 'sesplastics@gmail.com',
   supportEmail: 'sylogic2026@gmail.com',
-  domainUrl: 'https://sylogic.com',
+  domainUrl: 'https://sylogic.systsengineering.com',
   logoPngPath: './assets/sylogic-logo.png',
   logoSvgPath: './assets/sylogic-logo.svg',
   tsaroVideoPath: './assets/LATEST TSARO AD 1210.mp4'
