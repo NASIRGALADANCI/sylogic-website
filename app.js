@@ -1,7 +1,8 @@
 /**
  * SyLogic Corporate Website — Interactive Controller
- * Handles zero-overlap tab views, hash deep-linking, portfolio rendering,
- * dual-tab product modals, Tsaro video fallback, and deployment/contact forms.
+ * - Live Flagships (Tsaro, Market 360, FAM 360) prioritized at top with real logos & embedded web app previews
+ * - In Progress platforms (SES CarePoint, SFACTORY) cleanly grouped below
+ * - Request App & Contact forms send directly as emails to sylogic2026@gmail.com via FormSubmit AJAX + mailto fallback
  */
 
 (function () {
@@ -19,7 +20,6 @@
   ];
 
   let activeModalAppId = null;
-  let currentPortfolioFilter = 'all';
 
   // ---------------------------------------------------------------------------
   // 1. Initialization
@@ -29,8 +29,8 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     renderHomeConsole();
-    renderHomeEcosystemGrid();
-    renderPortfolioGrid('all');
+    renderHomeGrids();
+    renderPortfolioSections('all');
     renderPrivacyAppSections();
     renderSupportHelpdeskCards();
     initMobileMenu();
@@ -38,48 +38,72 @@
     initVideoFallbackHandlers();
     initModalKeyboardAndBackdrop();
 
-    // Resolve initial view from URL hash
     handleHashNavigation();
     window.addEventListener('hashchange', handleHashNavigation);
   });
 
   // ---------------------------------------------------------------------------
-  // 2. Zero-Overlap Tab & View Navigation
+  // 2. Helpers for App Logo / Icon Rendering
+  // ---------------------------------------------------------------------------
+  function renderAppLogoBadge(app, size = 'md') {
+    if (app.logoPath) {
+      if (app.id === 'tsaro') {
+        const cls = size === 'sm' ? 'h-8 px-1.5 rounded-lg' : 'h-11 px-2 rounded-xl';
+        return `<div class="${cls} bg-slate-100 border border-emerald-500/40 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                  <img src="${app.logoPath}" alt="${app.name} Logo" class="h-full w-auto object-contain" />
+                </div>`;
+      }
+      if (app.id === 'market360') {
+        const cls = size === 'sm' ? 'w-9 h-9 rounded-lg' : 'w-12 h-12 rounded-2xl';
+        return `<div class="${cls} bg-emerald-950 border border-emerald-500/45 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                  <img src="${app.logoPath}" alt="${app.name} Logo" class="w-full h-full object-cover" />
+                </div>`;
+      }
+      if (app.id === 'fam360') {
+        const cls = size === 'sm' ? 'w-9 h-9 rounded-lg p-0.5' : 'w-12 h-12 rounded-2xl p-1';
+        return `<div class="${cls} bg-slate-100 border border-sky-400/50 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                  <img src="${app.logoPath}" alt="${app.name} Logo" class="w-full h-full object-contain" />
+                </div>`;
+      }
+    }
+
+    const cls = size === 'sm' ? 'w-9 h-9 rounded-lg' : 'w-12 h-12 rounded-2xl';
+    const iconCls = size === 'sm' ? 'text-sm' : 'text-xl';
+    return `<div class="${cls} bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center shrink-0">
+              <i class="fa-solid ${app.icon} ${iconCls}"></i>
+            </div>`;
+  }
+
+  function getStatusPillClass(app) {
+    return app.status === 'live'
+      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+      : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Zero-Overlap Tab & View Navigation
   // ---------------------------------------------------------------------------
   function navigateTo(viewName, options = {}) {
     const targetView = VALID_VIEWS.includes(viewName) ? viewName : 'home';
 
-    // Hide all views and reveal only the active view (zero overlap)
     document.querySelectorAll('.page-view').forEach((section) => {
       section.classList.remove('active');
     });
 
     const activeSection = document.getElementById(`view-${targetView}`);
-    if (activeSection) {
-      activeSection.classList.add('active');
-    }
+    if (activeSection) activeSection.classList.add('active');
 
-    // Highlight active primary nav tab
     document.querySelectorAll('[data-nav]').forEach((btn) => {
-      if (btn.getAttribute('data-nav') === targetView) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+      btn.classList.toggle('active', btn.getAttribute('data-nav') === targetView);
     });
 
-    // Pause Tsaro portfolio video when leaving portfolio view
     if (targetView !== 'portfolio') {
       const portfolioVideo = document.getElementById('portfolio-tsaro-video');
-      if (portfolioVideo && !portfolioVideo.paused) {
-        portfolioVideo.pause();
-      }
+      if (portfolioVideo && !portfolioVideo.paused) portfolioVideo.pause();
     }
 
-    // Close mobile menu if open
     closeMobileMenu();
 
-    // Update URL hash cleanly without jumping unexpectedly
     if (!options.skipHashUpdate) {
       const desiredHash = options.anchor ? `#${options.anchor}` : `#${targetView}`;
       if (window.location.hash !== desiredHash) {
@@ -87,7 +111,6 @@
       }
     }
 
-    // Scroll to anchor or cleanly to top
     if (options.anchor) {
       setTimeout(() => scrollToPolicyAnchor(options.anchor), 60);
     } else {
@@ -101,17 +124,11 @@
       navigateTo('home', { skipHashUpdate: true });
       return;
     }
-
     if (rawHash.startsWith('privacy-')) {
       navigateTo('privacy', { skipHashUpdate: true, anchor: rawHash });
       return;
     }
-
-    if (VALID_VIEWS.includes(rawHash)) {
-      navigateTo(rawHash, { skipHashUpdate: true });
-    } else {
-      navigateTo('home', { skipHashUpdate: true });
-    }
+    navigateTo(VALID_VIEWS.includes(rawHash) ? rawHash : 'home', { skipHashUpdate: true });
   }
 
   function openPrivacySection(anchorId) {
@@ -121,9 +138,7 @@
 
   function scrollToPolicyAnchor(anchorId) {
     const target = document.getElementById(anchorId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function requestSpecificApp(appName) {
@@ -139,103 +154,120 @@
       }
     }
     const nameInput = document.getElementById('req-fullname');
-    if (nameInput) {
-      setTimeout(() => nameInput.focus(), 350);
-    }
+    if (nameInput) setTimeout(() => nameInput.focus(), 350);
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Dynamic Renderers (Home, App Portfolio, Privacy Policy, Support Center)
+  // 4. Dynamic Renderers (Home, App Portfolio, Privacy Policy, Support Center)
   // ---------------------------------------------------------------------------
   function renderHomeConsole() {
     const container = document.getElementById('home-console-list');
     if (!container || !window.SYLOGIC_APPS) return;
 
     container.innerHTML = window.SYLOGIC_APPS.map((app) => {
-      const statusText = app.internalOnly ? 'Internal MES' : 'Live Cloud';
-      const statusBadge = app.internalOnly
-        ? 'bg-teal-500/15 text-teal-300 border-teal-500/30'
-        : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+      const isLive = app.status === 'live';
+      const statusText = isLive ? 'Live App' : 'In Progress';
+      const clickTarget = isLive ? `openAppModal('${app.id}', 'webapp')` : `openAppModal('${app.id}', 'overview')`;
 
       return `
-        <button type="button" onclick="openAppModal('${app.id}', 'overview')"
-                class="w-full text-left p-3 rounded-xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-cyan-400/40 flex items-center justify-between gap-3 transition group">
+        <button type="button" onclick="${clickTarget}"
+                class="w-full text-left p-3 rounded-xl bg-slate-900/75 hover:bg-slate-900 border ${isLive ? 'border-slate-800 hover:border-cyan-400/45' : 'border-slate-800/70 opacity-85 hover:opacity-100 hover:border-amber-400/35'} flex items-center justify-between gap-3 transition group">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-lg bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center shrink-0">
-              <i class="fa-solid ${app.icon} text-sm"></i>
-            </div>
+            ${renderAppLogoBadge(app, 'sm')}
             <div class="min-w-0">
               <div class="text-sm font-bold text-white group-hover:text-sycyan transition truncate">${app.name}</div>
               <div class="text-[11px] text-slate-400 truncate">${app.tagline}</div>
             </div>
           </div>
-          <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full border shrink-0 ${statusBadge}">${statusText}</span>
+          <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full border shrink-0 ${getStatusPillClass(app)}">${statusText}</span>
         </button>
       `;
     }).join('');
   }
 
-  function renderHomeEcosystemGrid() {
-    const grid = document.getElementById('home-ecosystem-grid');
-    if (!grid || !window.SYLOGIC_APPS) return;
+  function renderHomeGrids() {
+    const liveGrid = document.getElementById('home-live-grid');
+    const progGrid = document.getElementById('home-progress-grid');
+    if (!liveGrid || !progGrid || !window.SYLOGIC_APPS) return;
 
-    grid.innerHTML = window.SYLOGIC_APPS.map((app) => `
-      <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
+    const liveApps = window.SYLOGIC_APPS.filter((a) => a.status === 'live');
+    const progApps = window.SYLOGIC_APPS.filter((a) => a.status !== 'live');
+
+    liveGrid.innerHTML = liveApps.map((app) => `
+      <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between border-cyan-500/20">
         <div>
           <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center">
-              <i class="fa-solid ${app.icon} text-lg"></i>
-            </div>
-            <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300">${app.badge}</span>
+            ${renderAppLogoBadge(app, 'md')}
+            <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)}">
+              <i class="fa-solid fa-circle text-[7px] mr-1"></i>${app.badge}
+            </span>
           </div>
-          <h3 class="font-display text-lg font-bold text-white">${app.name}</h3>
+          <h3 class="font-display text-xl font-bold text-white">${app.name}</h3>
           <p class="text-xs font-medium text-cyan-300 mt-0.5 mb-2.5">${app.tagline}</p>
           <p class="text-xs text-slate-400 leading-relaxed mb-5">${app.summary}</p>
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-4 border-t border-slate-800/80">
-          <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-xs font-semibold text-sycyan hover:text-cyan-200 inline-flex items-center gap-1.5">
-            <span>Details &amp; Policy</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800/80">
+          <button type="button" onclick="openAppModal('${app.id}', 'webapp')"
+                  class="btn-cyan px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-display text-[10px]"></i>
+            <span>View Web App</span>
           </button>
-          ${
-            app.liveUrl
-              ? `<a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1">
-                   <span>Launch</span>
-                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                 </a>`
-              : `<button type="button" onclick="requestSpecificApp('${app.name}')" class="text-xs font-semibold text-teal-300 hover:text-teal-200 inline-flex items-center gap-1">
-                   <span>Request Access</span>
-                   <i class="fa-solid fa-lock text-[10px]"></i>
-                 </button>`
-          }
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-xs font-semibold text-sycyan hover:text-cyan-200">Details</button>
+            <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1">
+              <span>Launch</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    progGrid.innerHTML = progApps.map((app) => `
+      <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-500/20">
+        <div class="flex items-start gap-3.5">
+          ${renderAppLogoBadge(app, 'md')}
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-base font-bold text-white">${app.name}</h3>
+              <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded-full border ${getStatusPillClass(app)}">${app.badge}</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${app.summary}</p>
+          </div>
+        </div>
+        <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+          <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="btn-ghost-cyan px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap">Overview &amp; Policy</button>
+          <button type="button" onclick="requestSpecificApp('${app.name}')" class="text-xs font-semibold text-amber-300 hover:text-amber-200 whitespace-nowrap">Request Early Access</button>
         </div>
       </div>
     `).join('');
   }
 
   function filterPortfolio(filterKey) {
-    currentPortfolioFilter = filterKey;
     document.querySelectorAll('.filter-pill').forEach((pill) => {
       const isMatch = pill.getAttribute('data-filter') === filterKey;
       pill.className = isMatch
         ? 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
         : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-cyan-400/40';
     });
-    renderPortfolioGrid(filterKey);
+    renderPortfolioSections(filterKey);
   }
 
-  function renderPortfolioGrid(filterKey) {
-    const grid = document.getElementById('portfolio-grid');
-    if (!grid || !window.SYLOGIC_APPS) return;
+  function renderPortfolioSections(filterKey) {
+    const liveSection = document.getElementById('portfolio-live-section');
+    const progSection = document.getElementById('portfolio-progress-section');
+    const liveGrid = document.getElementById('portfolio-live-grid');
+    const progGrid = document.getElementById('portfolio-progress-grid');
+    if (!liveGrid || !progGrid || !window.SYLOGIC_APPS) return;
 
-    const apps = window.SYLOGIC_APPS.filter((app) => {
-      if (filterKey === 'live') return !app.internalOnly;
-      if (filterKey === 'internal') return Boolean(app.internalOnly);
-      return true;
-    });
+    liveSection.classList.toggle('hidden', filterKey === 'in_progress');
+    progSection.classList.toggle('hidden', filterKey === 'live');
 
-    grid.innerHTML = apps.map((app) => {
+    const liveApps = window.SYLOGIC_APPS.filter((app) => app.status === 'live');
+    const progApps = window.SYLOGIC_APPS.filter((app) => app.status !== 'live');
+
+    // TOP: Rich Flagship Cards with Real Logos + Inline Interactive Live Web App Preview
+    liveGrid.innerHTML = liveApps.map((app) => {
       const checklistHtml = app.features
         .map(
           (feat) => `
@@ -246,84 +278,169 @@
         )
         .join('');
 
-      const famPortalsBadgeHtml =
-        app.id === 'fam360' && app.rolePortals
-          ? `
-            <div class="mb-5 p-3.5 rounded-2xl bg-slate-950/70 border border-indigo-500/20">
-              <div class="text-[11px] font-mono-tech uppercase tracking-wider text-indigo-300 mb-2">
-                <i class="fa-solid fa-users-gear mr-1"></i> 6 Dedicated Role Portals
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                ${app.rolePortals
-                  .map(
-                    (p) =>
-                      `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">${p.title.replace(/^\d+\.\s*/, '')}</span>`
-                  )
-                  .join('')}
-              </div>
-            </div>`
-          : '';
-
-      const launchActionHtml = app.liveUrl
-        ? `<a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
-              class="btn-cyan px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2">
-             <span>${app.liveButtonLabel}</span>
-             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-           </a>`
-        : `<button type="button" onclick="requestSpecificApp('${app.name}')"
-                   class="btn-cyan px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2">
-             <i class="fa-solid fa-key text-[10px]"></i>
-             <span>${app.liveButtonLabel}</span>
-           </button>`;
+      const portalsSource = app.rolePortals || app.portals || [];
+      const portalsHtml = portalsSource.length
+        ? `
+          <div class="mb-5 p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[11px] font-mono-tech uppercase tracking-wider text-cyan-300 mb-2">
+              <i class="fa-solid fa-users-gear mr-1"></i>
+              ${app.id === 'fam360' ? '6 Dedicated Role Portals' : 'Authorized Role Portals'}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${portalsSource
+                .map(
+                  (p) =>
+                    `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">${p.title}</span>`
+                )
+                .join('')}
+            </div>
+          </div>`
+        : '';
 
       return `
-        <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <!-- Card Header -->
-            <div class="flex items-start justify-between gap-4 mb-4">
-              <div class="flex items-center gap-3.5">
-                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center shrink-0">
-                  <i class="fa-solid ${app.icon} text-xl"></i>
+        <article class="glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/20">
+          <div class="grid lg:grid-cols-12 gap-7 items-start">
+            <!-- Left: Logo, Real Details, Portals & Checklist -->
+            <div class="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3.5">
+                    ${renderAppLogoBadge(app, 'md')}
+                    <div>
+                      <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400">${app.category}</div>
+                      <h3 class="font-display text-2xl font-bold text-white">${app.name}</h3>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)}">
+                    <i class="fa-solid fa-circle text-[7px] mr-1"></i>${app.badge}
+                  </span>
                 </div>
-                <div>
-                  <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400">${app.category}</div>
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">${app.name}</h3>
+
+                <p class="text-sm font-semibold text-cyan-200 mb-2">${app.tagline}</p>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">${app.summary}</p>
+
+                ${portalsHtml}
+
+                <div class="mb-6">
+                  <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 mb-2.5">Verified Platform Capabilities</div>
+                  <ul class="space-y-2">${checklistHtml}</ul>
                 </div>
               </div>
-              <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-cyan-300 shrink-0">
-                ${app.badge}
+
+              <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
+                   class="btn-cyan px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2">
+                  <span>${app.liveButtonLabel}</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button type="button" onclick="openAppModal('${app.id}', 'overview')"
+                        class="btn-ghost-cyan px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-info text-[11px]"></i> Overview
+                </button>
+                <button type="button" onclick="openAppModal('${app.id}', 'policy')"
+                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200 transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-shield-halved text-[11px]"></i> Privacy Policy
+                </button>
+                <button type="button" onclick="requestSpecificApp('${app.name}')"
+                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-paper-plane text-[10px]"></i> Request App
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Embedded Interactive Live Web App Preview for Customers -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-950 shadow-2xl">
+                <div class="px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                    <span class="ml-2 text-[11px] font-mono-tech text-slate-400 truncate">${app.liveUrl.replace('https://', '')}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openAppModal('${app.id}', 'webapp')"
+                            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold inline-flex items-center gap-1">
+                      <i class="fa-solid fa-expand text-[9px]"></i> Expand
+                    </button>
+                    <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
+                       class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/25 text-[10px] font-semibold inline-flex items-center gap-1">
+                      Open <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="relative bg-slate-950 h-[420px]">
+                  <iframe
+                    src="${app.liveUrl}"
+                    title="${app.name} Live Web App"
+                    class="w-full h-full bg-white"
+                    loading="lazy"
+                    allow="clipboard-read; clipboard-write"
+                  ></iframe>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2 flex items-center justify-between">
+                <span><i class="fa-solid fa-eye text-cyan-400 mr-1"></i>Live interactive customer view — try tabs &amp; controls directly.</span>
+                <button type="button" onclick="requestSpecificApp('${app.name}')" class="text-sycyan hover:underline font-medium">Request Credentials &rarr;</button>
+              </p>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // BOTTOM: In Progress Platforms (SES CarePoint, SFACTORY)
+    progGrid.innerHTML = progApps.map((app) => {
+      const checklistHtml = app.features
+        .map(
+          (feat) => `
+          <li class="flex items-start gap-2.5 text-xs text-slate-300">
+            <i class="fa-solid fa-circle-dot text-amber-300/80 mt-1 text-[9px] shrink-0"></i>
+            <span>${feat}</span>
+          </li>`
+        )
+        .join('');
+
+      return `
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between border-amber-500/20 opacity-95">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="flex items-center gap-3.5">
+                ${renderAppLogoBadge(app, 'md')}
+                <div>
+                  <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400">${app.category}</div>
+                  <h3 class="font-display text-xl font-bold text-white">${app.name}</h3>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)} shrink-0">
+                <i class="fa-solid fa-clock mr-1 text-[9px]"></i>${app.badge}
               </span>
             </div>
 
-            <p class="text-xs sm:text-sm font-semibold text-cyan-200 mb-2">${app.tagline}</p>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">${app.summary}</p>
+            <p class="text-xs sm:text-sm font-semibold text-amber-200 mb-2">${app.tagline}</p>
+            <p class="text-xs text-slate-400 leading-relaxed mb-5">${app.summary}</p>
 
-            ${famPortalsBadgeHtml}
-
-            <!-- Feature Checklist -->
             <div class="mb-6">
-              <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 mb-2.5">Platform Capabilities</div>
-              <ul class="space-y-2">${checklistHtml}</ul>
+              <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 mb-2">Planned &amp; Active Capabilities</div>
+              <ul class="space-y-1.5">${checklistHtml}</ul>
             </div>
           </div>
 
-          <!-- Card Action Bar -->
-          <div class="pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              ${launchActionHtml}
+              <button type="button" onclick="requestSpecificApp('${app.name}')"
+                      class="btn-ghost-cyan px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-paper-plane text-[10px]"></i> ${app.liveButtonLabel}
+              </button>
               <button type="button" onclick="openAppModal('${app.id}', 'overview')"
-                      class="btn-ghost-cyan px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-circle-info text-[11px]"></i> Overview
+                      class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-cyan-400/50 transition">
+                Overview
               </button>
               <button type="button" onclick="openAppModal('${app.id}', 'policy')"
-                      class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200 transition inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-shield-halved text-[11px]"></i> Privacy Policy
+                      class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-cyan-400/50 transition">
+                Privacy Policy
               </button>
             </div>
-            <button type="button" onclick="requestSpecificApp('${app.name}')"
-                    class="text-xs font-semibold text-slate-400 hover:text-sycyan transition inline-flex items-center gap-1">
-              Deploy <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
           </div>
         </article>
       `;
@@ -338,11 +455,12 @@
       <article id="${app.policyAnchor}" class="glass-card rounded-3xl p-6 sm:p-8 scroll-mt-28">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center shrink-0">
-              <i class="fa-solid ${app.icon}"></i>
-            </div>
+            ${renderAppLogoBadge(app, 'sm')}
             <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">${app.policyTitle}</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">${app.policyTitle}</h2>
+                <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full border ${getStatusPillClass(app)}">${app.badge}</span>
+              </div>
               <p class="text-xs text-slate-400">${app.tagline}</p>
             </div>
           </div>
@@ -363,15 +481,13 @@
       <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${app.accentBg} border ${app.accentBorder} ${app.accentText} flex items-center justify-center">
-              <i class="fa-solid ${app.icon} text-lg"></i>
-            </div>
-            <span class="text-[10px] font-mono-tech px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-cyan-300">
-              ${app.name} Desk
+            ${renderAppLogoBadge(app, 'sm')}
+            <span class="text-[10px] font-mono-tech px-2.5 py-1 rounded-full border ${getStatusPillClass(app)}">
+              ${app.status === 'live' ? 'Live Desk' : 'In Progress'}
             </span>
           </div>
           <h3 class="font-display text-lg font-bold text-white">${app.helpdesk.channel}</h3>
-          <p class="text-[11px] font-mono-tech text-emerald-300 mt-1 mb-3">
+          <p class="text-[11px] font-mono-tech text-cyan-300 mt-1 mb-3">
             <i class="fa-solid fa-clock mr-1"></i>${app.helpdesk.sla}
           </p>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">${app.helpdesk.scope}</p>
@@ -393,7 +509,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. Dual-Tab Interactive Modal (Platform Overview & Privacy Policy)
+  // 5. Interactive Modal (Platform Overview + Live Web App + Privacy Policy)
   // ---------------------------------------------------------------------------
   function openAppModal(appId, initialTab = 'overview') {
     const app = (window.SYLOGIC_APPS || []).find((item) => item.id === appId);
@@ -403,6 +519,7 @@
 
     const backdrop = document.getElementById('app-modal-backdrop');
     const iconWrap = document.getElementById('modal-app-icon-wrap');
+    const logoImg = document.getElementById('modal-app-logo-img');
     const iconEl = document.getElementById('modal-app-icon');
     const titleEl = document.getElementById('modal-app-title');
     const badgeEl = document.getElementById('modal-app-badge');
@@ -411,15 +528,31 @@
     const featuresEl = document.getElementById('modal-feature-list');
     const policyEl = document.getElementById('modal-policy-content');
     const videoWrap = document.getElementById('modal-tsaro-video-wrap');
+    const tabWebApp = document.getElementById('modal-tab-webapp');
+    const iframeEl = document.getElementById('modal-webapp-iframe');
+    const urlLabel = document.getElementById('modal-webapp-url');
+    const extBtn = document.getElementById('modal-webapp-external');
     const liveLink = document.getElementById('modal-live-link');
     const liveLinkLabel = document.getElementById('modal-live-link-label');
     const requestBtn = document.getElementById('modal-request-btn');
     const fullPolicyBtn = document.getElementById('modal-full-policy-btn');
 
-    iconWrap.className = `w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 bg-gradient-to-br ${app.accentBg} ${app.accentBorder} ${app.accentText}`;
-    iconEl.className = `fa-solid ${app.icon} text-xl`;
+    if (app.logoPath) {
+      iconWrap.className = `min-w-[3rem] h-12 rounded-2xl flex items-center justify-center border shrink-0 overflow-hidden px-1.5 ${app.logoBadgeBg || 'bg-slate-100 border-cyan-400/40'}`;
+      logoImg.src = app.logoPath;
+      logoImg.alt = `${app.name} Logo`;
+      logoImg.classList.remove('hidden');
+      iconEl.classList.add('hidden');
+    } else {
+      iconWrap.className = `w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 bg-gradient-to-br ${app.accentBg} ${app.accentBorder} ${app.accentText}`;
+      logoImg.classList.add('hidden');
+      iconEl.className = `fa-solid ${app.icon} text-xl`;
+      iconEl.classList.remove('hidden');
+    }
+
     titleEl.textContent = app.name;
     badgeEl.textContent = app.badge;
+    badgeEl.className = `text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getStatusPillClass(app)}`;
     taglineEl.textContent = app.tagline;
 
     overviewEl.innerHTML = app.overviewHtml;
@@ -432,7 +565,7 @@
 
     policyEl.innerHTML = app.policyHtml;
 
-    // Show embedded video preview specifically for Tsaro
+    // Video wrap for Tsaro
     if (app.hasVideo) {
       videoWrap.classList.remove('hidden');
     } else {
@@ -441,8 +574,21 @@
       if (modalVideo && !modalVideo.paused) modalVideo.pause();
     }
 
-    // Live link vs Internal request
-    if (app.liveUrl) {
+    // Live Web App tab visibility (Tsaro, Market 360, FAM 360)
+    if (app.hasLiveEmbed && app.liveUrl) {
+      tabWebApp.classList.remove('hidden');
+      urlLabel.textContent = app.liveUrl;
+      extBtn.href = app.liveUrl;
+      iframeEl.dataset.targetUrl = app.liveUrl;
+      iframeEl.src = initialTab === 'webapp' ? app.liveUrl : 'about:blank';
+    } else {
+      tabWebApp.classList.add('hidden');
+      iframeEl.dataset.targetUrl = '';
+      iframeEl.src = 'about:blank';
+    }
+
+    // Footer Launch button (only for Live apps)
+    if (app.status === 'live' && app.liveUrl) {
       liveLink.classList.remove('hidden');
       liveLink.href = app.liveUrl;
       liveLinkLabel.textContent = app.liveButtonLabel;
@@ -453,26 +599,45 @@
     requestBtn.onclick = () => requestSpecificApp(app.name);
     fullPolicyBtn.onclick = () => openPrivacySection(app.policyAnchor);
 
-    switchModalTab(initialTab);
+    const safeInitialTab = initialTab === 'webapp' && !app.hasLiveEmbed ? 'overview' : initialTab;
+    switchModalTab(safeInitialTab);
     backdrop.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
 
   function switchModalTab(tabName) {
-    const isPolicy = tabName === 'policy';
     const tabOverview = document.getElementById('modal-tab-overview');
+    const tabWebApp = document.getElementById('modal-tab-webapp');
     const tabPolicy = document.getElementById('modal-tab-policy');
     const panelOverview = document.getElementById('modal-panel-overview');
+    const panelWebApp = document.getElementById('modal-panel-webapp');
     const panelPolicy = document.getElementById('modal-panel-policy');
 
-    tabOverview.classList.toggle('active', !isPolicy);
-    tabPolicy.classList.toggle('active', isPolicy);
-    panelOverview.classList.toggle('hidden', isPolicy);
-    panelPolicy.classList.toggle('hidden', !isPolicy);
+    tabOverview.classList.toggle('active', tabName === 'overview');
+    tabWebApp.classList.toggle('active', tabName === 'webapp');
+    tabPolicy.classList.toggle('active', tabName === 'policy');
 
-    if (isPolicy) {
+    panelOverview.classList.toggle('hidden', tabName !== 'overview');
+    panelWebApp.classList.toggle('hidden', tabName !== 'webapp');
+    panelPolicy.classList.toggle('hidden', tabName !== 'policy');
+
+    if (tabName === 'webapp') {
+      const iframeEl = document.getElementById('modal-webapp-iframe');
+      if (iframeEl && iframeEl.dataset.targetUrl && iframeEl.src !== iframeEl.dataset.targetUrl) {
+        iframeEl.src = iframeEl.dataset.targetUrl;
+      }
+    }
+
+    if (tabName !== 'overview') {
       const modalVideo = document.getElementById('modal-tsaro-video');
       if (modalVideo && !modalVideo.paused) modalVideo.pause();
+    }
+  }
+
+  function reloadModalWebApp() {
+    const iframeEl = document.getElementById('modal-webapp-iframe');
+    if (iframeEl && iframeEl.dataset.targetUrl) {
+      iframeEl.src = iframeEl.dataset.targetUrl;
     }
   }
 
@@ -482,6 +647,9 @@
 
     const modalVideo = document.getElementById('modal-tsaro-video');
     if (modalVideo && !modalVideo.paused) modalVideo.pause();
+
+    const iframeEl = document.getElementById('modal-webapp-iframe');
+    if (iframeEl) iframeEl.src = 'about:blank';
 
     backdrop.classList.add('hidden');
     document.body.style.overflow = '';
@@ -496,14 +664,12 @@
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && activeModalAppId) {
-        closeAppModal();
-      }
+      if (e.key === 'Escape' && activeModalAppId) closeAppModal();
     });
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Tsaro Video Graceful Fallback Handling
+  // 6. Tsaro Video Fallback Handling
   // ---------------------------------------------------------------------------
   function initVideoFallbackHandlers() {
     bindVideoFallback('portfolio-tsaro-video', 'portfolio-tsaro-video-fallback');
@@ -514,14 +680,8 @@
     const video = document.getElementById(videoId);
     const fallback = document.getElementById(fallbackId);
     if (!video || !fallback) return;
-
-    video.addEventListener('error', () => {
-      fallback.classList.remove('hidden');
-    });
-
-    video.addEventListener('loadeddata', () => {
-      fallback.classList.add('hidden');
-    });
+    video.addEventListener('error', () => fallback.classList.remove('hidden'));
+    video.addEventListener('loadeddata', () => fallback.classList.add('hidden'));
   }
 
   function reloadTsaroVideos() {
@@ -530,21 +690,38 @@
       const fallback = document.getElementById(`${id}-fallback`);
       if (!video) return;
       if (fallback) fallback.classList.add('hidden');
-      const baseSrc = window.SYLOGIC_CONFIG.tsaroVideoPath;
-      video.src = `${baseSrc}?v=${Date.now()}`;
+      video.src = `${window.SYLOGIC_CONFIG.tsaroVideoPath}?v=${Date.now()}`;
       video.load();
     });
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Forms & Inline Confirmation Alerts
+  // 7. Direct Email Delivery to sylogic2026@gmail.com (FormSubmit AJAX + Fallback)
   // ---------------------------------------------------------------------------
+  async function sendDirectEmail(payload) {
+    const endpoint = window.SYLOGIC_CONFIG.formSubmitEndpoint;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.message || 'Email relay temporarily unavailable');
+    }
+    return data;
+  }
+
   function initForms() {
     const reqForm = document.getElementById('request-app-form');
     if (reqForm) {
-      reqForm.addEventListener('submit', (e) => {
+      reqForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('request-error-msg');
+        const submitBtn = document.getElementById('req-submit-btn');
         errBox.classList.add('hidden');
 
         const fullName = document.getElementById('req-fullname').value.trim();
@@ -558,7 +735,6 @@
           errBox.classList.remove('hidden');
           return;
         }
-
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           errBox.textContent = 'Please enter a valid email address so our engineering team can reach you.';
           errBox.classList.remove('hidden');
@@ -566,13 +742,6 @@
         }
 
         const refId = `SYL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-        document.getElementById('request-ref-id').textContent = refId;
-        document.getElementById('request-confirm-summary').innerHTML = `
-          Thank you, <strong class="text-white">${escapeHtml(fullName)}</strong>. Your deployment inquiry for
-          <strong class="text-cyan-300">${escapeHtml(solution)}</strong> at <strong class="text-white">${escapeHtml(org)}</strong>
-          has been captured. Our onboarding engineers will follow up at <strong class="text-white">${escapeHtml(email)}</strong>.
-        `;
-
         const mailtoBody = [
           `Reference ID: ${refId}`,
           `Full Name: ${fullName}`,
@@ -582,10 +751,42 @@
           '',
           `Deployment Details:\n${details}`
         ].join('\n');
+        const mailtoHref = `mailto:${window.SYLOGIC_CONFIG.supportEmail}?subject=${encodeURIComponent(`[SyLogic App Request ${refId}] ${solution}`)}&body=${encodeURIComponent(mailtoBody)}`;
 
-        const mailtoHref = `mailto:${window.SYLOGIC_CONFIG.supportEmail}?cc=${encodeURIComponent(window.SYLOGIC_CONFIG.contactEmail)}&subject=${encodeURIComponent(`[SyLogic Deployment ${refId}] ${solution}`)}&body=${encodeURIComponent(mailtoBody)}`;
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Sending to sylogic2026@gmail.com...</span>';
+
+        let emailedDirectly = false;
+        try {
+          await sendDirectEmail({
+            _subject: `[SyLogic App Request ${refId}] ${solution} — ${org}`,
+            _template: 'table',
+            _replyto: email,
+            Reference_ID: refId,
+            Full_Name: fullName,
+            Requester_Email: email,
+            Organization_Location: org,
+            Requested_App: solution,
+            Deployment_Details: details
+          });
+          emailedDirectly = true;
+        } catch (err) {
+          emailedDirectly = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+
+        document.getElementById('request-ref-id').textContent = refId;
+        document.getElementById('request-confirm-title').textContent = emailedDirectly
+          ? 'Deployment Request Emailed Directly to sylogic2026@gmail.com'
+          : 'Request Logged — Click Below to Complete Direct Email';
+        document.getElementById('request-confirm-summary').innerHTML = emailedDirectly
+          ? `Thank you, <strong class="text-white">${escapeHtml(fullName)}</strong>. Your deployment request for <strong class="text-cyan-300">${escapeHtml(solution)}</strong> at <strong class="text-white">${escapeHtml(org)}</strong> has been dispatched directly to <strong class="text-emerald-300">sylogic2026@gmail.com</strong>. We will reply to <strong class="text-white">${escapeHtml(email)}</strong> shortly.`
+          : `Thank you, <strong class="text-white">${escapeHtml(fullName)}</strong>. Direct background relay could not connect right now—please click <strong>"Send Copy via Mail App"</strong> below to send your pre-filled request straight to <strong class="text-cyan-300">sylogic2026@gmail.com</strong>.`;
+
         document.getElementById('request-mailto-link').href = mailtoHref;
-
         document.getElementById('request-confirmation').classList.remove('hidden');
         reqForm.classList.add('hidden');
       });
@@ -593,9 +794,10 @@
 
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
+      contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('contact-error-msg');
+        const submitBtn = document.getElementById('contact-submit-btn');
         errBox.classList.add('hidden');
 
         const name = document.getElementById('contact-name').value.trim();
@@ -609,22 +811,47 @@
           errBox.classList.remove('hidden');
           return;
         }
-
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           errBox.textContent = 'Please enter a valid email address.';
           errBox.classList.remove('hidden');
           return;
         }
 
-        document.getElementById('contact-confirm-text').innerHTML = `
-          Thank you, <strong class="text-white">${escapeHtml(name)}</strong>. Your message regarding
-          <strong class="text-cyan-300">${escapeHtml(topic)}</strong> has been recorded. Our corporate desk will respond to
-          <strong class="text-white">${escapeHtml(email)}</strong> shortly.
-        `;
-
         const mailtoBody = `Name: ${name}\nEmail: ${email}\nOrganization: ${org}\nTopic: ${topic}\n\nMessage:\n${message}`;
-        document.getElementById('contact-mailto-link').href = `mailto:${window.SYLOGIC_CONFIG.supportEmail}?cc=${encodeURIComponent(window.SYLOGIC_CONFIG.contactEmail)}&subject=${encodeURIComponent(`[SyLogic Contact] ${topic}`)}&body=${encodeURIComponent(mailtoBody)}`;
+        const mailtoHref = `mailto:${window.SYLOGIC_CONFIG.supportEmail}?cc=${encodeURIComponent(window.SYLOGIC_CONFIG.contactEmail)}&subject=${encodeURIComponent(`[SyLogic Contact] ${topic}`)}&body=${encodeURIComponent(mailtoBody)}`;
 
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Sending to sylogic2026@gmail.com...</span>';
+
+        let emailedDirectly = false;
+        try {
+          await sendDirectEmail({
+            _subject: `[SyLogic Contact] ${topic} — ${name}`,
+            _template: 'table',
+            _replyto: email,
+            Name: name,
+            Email: email,
+            Organization: org,
+            Topic: topic,
+            Message: message
+          });
+          emailedDirectly = true;
+        } catch (err) {
+          emailedDirectly = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+
+        document.getElementById('contact-confirm-title').textContent = emailedDirectly
+          ? 'Inquiry Emailed Directly to sylogic2026@gmail.com'
+          : 'Message Ready — Click Below to Open in Mail App';
+        document.getElementById('contact-confirm-text').innerHTML = emailedDirectly
+          ? `Thank you, <strong class="text-white">${escapeHtml(name)}</strong>. Your inquiry regarding <strong class="text-cyan-300">${escapeHtml(topic)}</strong> has been emailed directly to <strong class="text-emerald-300">sylogic2026@gmail.com</strong>. Our team will respond to <strong class="text-white">${escapeHtml(email)}</strong>.`
+          : `Thank you, <strong class="text-white">${escapeHtml(name)}</strong>. Please click <strong>"Send Copy via Mail App"</strong> below to deliver your pre-filled message to <strong class="text-cyan-300">sylogic2026@gmail.com</strong>.`;
+
+        document.getElementById('contact-mailto-link').href = mailtoHref;
         document.getElementById('contact-confirmation').classList.remove('hidden');
         contactForm.classList.add('hidden');
       });
@@ -652,7 +879,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 7. Mobile Navigation Drawer
+  // 8. Mobile Navigation Drawer
   // ---------------------------------------------------------------------------
   function initMobileMenu() {
     const btn = document.getElementById('mobile-menu-btn');
@@ -679,7 +906,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 8. Utilities & Global Exports
+  // 9. Utilities & Global Exports
   // ---------------------------------------------------------------------------
   function escapeHtml(str) {
     return str
@@ -695,6 +922,7 @@
   window.scrollToPolicyAnchor = scrollToPolicyAnchor;
   window.openAppModal = openAppModal;
   window.switchModalTab = switchModalTab;
+  window.reloadModalWebApp = reloadModalWebApp;
   window.closeAppModal = closeAppModal;
   window.filterPortfolio = filterPortfolio;
   window.requestSpecificApp = requestSpecificApp;

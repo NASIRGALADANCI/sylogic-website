@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SyLogic — Everyday Needs, Connected. | SYSTS Engineering Services Ltd.</title>
-  <meta name="description" content="SyLogic is the enterprise software and digital platforms branch of SYSTS Engineering Services Ltd. (SESL), powering Tsaro, SES CarePoint, Market 360, FAM 360, and SFACTORY." />
+  <meta name="description" content="SyLogic is the enterprise software and digital platforms branch of SYSTS Engineering Services Ltd. (SESL), powering Tsaro, Market 360, FAM 360, SES CarePoint, and SFACTORY." />
+  <meta property="og:title" content="SyLogic — Everyday Needs, Connected." />
+  <meta property="og:description" content="Enterprise software and digital platforms branch of SYSTS Engineering Services Ltd. (SESL)." />
+  <meta property="og:image" content="./assets/sylogic-brand-card.png" />
   <meta name="theme-color" content="#060913" />
-  <link rel="icon" type="image/svg+xml" href="./assets/sylogic-logo.svg" />
+  <link rel="icon" type="image/png" href="./assets/sylogic-logo.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,39 +42,14 @@
 <body class="bg-sybg text-slate-100 bg-circuit-grid min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
 
   <!-- =======================================================================
-       FIXED HEADER — Circuit-Infinity 'S' Logo + Tagline + Exact 5-Tab Order
+       FIXED HEADER — Actual Official SyLogic Logo + Tagline + Exact 5 Tabs
        ======================================================================= -->
   <header class="fixed top-0 inset-x-0 z-40 glass-header h-20">
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <!-- Brand Identity -->
       <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
         <div class="relative w-11 h-11 rounded-xl flex items-center justify-center shrink-0 overflow-hidden border border-cyan-400/50 bg-gradient-to-br from-white via-sky-50 to-cyan-100 shadow-[0_0_22px_-4px_rgba(0,210,255,0.65)] group-hover:border-cyan-300 transition">
-          <!-- Official SyLogic circuit-infinity 'S' logo with automatic vector fallback -->
-          <img
-            src="./assets/sylogic-logo.png"
-            alt="SyLogic Logo"
-            class="w-full h-full object-contain p-0.5"
-            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-          />
-          <svg class="hidden w-10 h-10" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="hdrCyan" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00d2ff" />
-                <stop offset="100%" stop-color="#0284c7" />
-              </linearGradient>
-            </defs>
-            <path d="M22 36 H34 L40 42" stroke="#00d2ff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="22" cy="36" r="3" fill="#00d2ff" />
-            <path d="M98 84 H86 L80 78" stroke="#00d2ff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="98" cy="84" r="3" fill="#00d2ff" />
-            <path d="M84 36 C84 25, 72 22, 60 22 C44 22, 34 30, 34 41 C34 52, 46 56, 60 60 C74 64, 86 68, 86 79 C86 90, 75 98, 60 98 C46 98, 36 93, 36 84"
-                  stroke="url(#hdrCyan)" stroke-width="9" stroke-linecap="round" />
-            <path d="M40 40 C46 31, 68 31, 74 42 C79 51, 41 69, 46 78 C52 89, 74 89, 80 80"
-                  stroke="#e0f7ff" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" />
-            <circle cx="84" cy="36" r="5" fill="#060913" stroke="#00d2ff" stroke-width="2.8" />
-            <circle cx="36" cy="84" r="5" fill="#060913" stroke="#00d2ff" stroke-width="2.8" />
-            <circle cx="60" cy="60" r="4.2" fill="#00d2ff" />
-          </svg>
+          <img src="./assets/sylogic-logo.png" alt="SyLogic Official Logo" class="w-full h-full object-contain p-0.5" />
         </div>
         <div>
           <div class="flex items-center gap-2">
@@ -150,24 +128,24 @@
             </h1>
 
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
-              <strong class="text-white">SyLogic</strong> engineers resilient cloud software and industrial-grade digital ecosystems for <strong class="text-slate-100">SYSTS Engineering Services Ltd. (SESL)</strong>—powering residential security, hospital care, retail commerce, multi-portal facility governance, and S-DRAPE factory automation.
+              <strong class="text-white">SyLogic</strong> engineers resilient cloud platforms for <strong class="text-slate-100">SYSTS Engineering Services Ltd. (SESL)</strong>—delivering live enterprise solutions across <strong class="text-emerald-300">Tsaro</strong>, <strong class="text-emerald-300">Market 360</strong>, and <strong class="text-sky-300">FAM 360</strong>, with healthcare and industrial automation pipelines in active development.
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 mb-8">
               <button type="button" onclick="navigateTo('portfolio')" class="btn-cyan px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2.5">
-                <span>Explore App Portfolio</span>
-                <i class="fa-solid fa-grid-2 text-xs"></i>
+                <span>Explore Live Web Apps</span>
+                <i class="fa-solid fa-layer-group text-xs"></i>
               </button>
               <button type="button" onclick="navigateTo('request')" class="btn-ghost-cyan px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2.5">
                 <i class="fa-solid fa-rocket text-xs"></i>
-                <span>Request Deployment</span>
+                <span>Request App Deployment</span>
               </button>
             </div>
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-sycyan"></i> Zero-Overlap Cloud Architecture</span>
-              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-sycyan"></i> Multi-Tenant Security</span>
-              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-sycyan"></i> Industrial S-DRAPE MES Ready</span>
+              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 3 Live Flagship Web Apps</span>
+              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-sycyan"></i> Interactive Customer Previews</span>
+              <span class="inline-flex items-center gap-2"><i class="fa-solid fa-circle-check text-sycyan"></i> NDPA 2023 &amp; OWASP Hardened</span>
             </div>
           </div>
 
@@ -178,27 +156,27 @@
 
               <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800/90">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-sycyan">
-                    <i class="fa-solid fa-microchip text-sm"></i>
+                  <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-white via-sky-50 to-cyan-100 border border-cyan-400/45 flex items-center justify-center p-0.5 shrink-0">
+                    <img src="./assets/sylogic-logo.png" alt="SyLogic Logo" class="w-full h-full object-contain" />
                   </div>
                   <div>
-                    <div class="text-xs font-mono-tech uppercase tracking-wider text-cyan-300">SyLogic Core Mesh</div>
-                    <div class="text-[11px] text-slate-400">5 Connected Enterprise Platforms</div>
+                    <div class="text-xs font-mono-tech uppercase tracking-wider text-cyan-300">SyLogic Platform Hub</div>
+                    <div class="text-[11px] text-slate-400">3 Live Now &bull; 2 In Progress</div>
                   </div>
                 </div>
                 <span class="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  <i class="fa-solid fa-signal mr-1 text-[9px]"></i>Online
+                  <i class="fa-solid fa-signal mr-1 text-[9px]"></i>Cloud Active
                 </span>
               </div>
 
               <div id="home-console-list" class="space-y-2.5">
-                <!-- Populated dynamically by app.js -->
+                <!-- Populated dynamically by app.js (Tsaro, Market 360, FAM 360 at top; In Progress below) -->
               </div>
 
               <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs">
-                <span class="text-slate-400">Need a custom SESL deployment?</span>
+                <span class="text-slate-400">Want a live demo or tenant setup?</span>
                 <button type="button" onclick="navigateTo('request')" class="text-sycyan hover:text-cyan-200 font-semibold inline-flex items-center gap-1">
-                  Configure Now <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  Request App <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
               </div>
             </div>
@@ -208,43 +186,52 @@
         <!-- Industrial Telemetry Metrics Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
           <div class="glass-card rounded-2xl p-5">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">5<span class="text-sycyan">+</span></div>
-            <div class="text-xs font-semibold text-slate-200">Core Enterprise Platforms</div>
-            <p class="text-[11px] text-slate-400 mt-1">Security, clinical, retail, facility & factory ops</p>
+            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">3 <span class="text-emerald-400 text-lg">Live</span></div>
+            <div class="text-xs font-semibold text-slate-200">Flagship Cloud Platforms</div>
+            <p class="text-[11px] text-slate-400 mt-1">Tsaro, Market 360 &amp; FAM 360 ready to view</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
             <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">6</div>
             <div class="text-xs font-semibold text-slate-200">FAM 360 Role Portals</div>
-            <p class="text-[11px] text-slate-400 mt-1">Compartmentalized RBAC governance</p>
+            <p class="text-[11px] text-slate-400 mt-1">Staff, Officer, Tech, Manager, IT &amp; HQ</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">24<span class="text-sycyan">/7</span></div>
-            <div class="text-xs font-semibold text-slate-200">SOS &amp; Clinical Readiness</div>
-            <p class="text-[11px] text-slate-400 mt-1">Built for high-stakes estate &amp; hospital workflows</p>
+            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">EN<span class="text-sycyan">/</span>HA</div>
+            <div class="text-xs font-semibold text-slate-200">Bilingual Retail POS</div>
+            <p class="text-[11px] text-slate-400 mt-1">English &amp; Hausa Market 360 terminal</p>
           </div>
           <div class="glass-card rounded-2xl p-5">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">100<span class="text-sycyan">%</span></div>
-            <div class="text-xs font-semibold text-slate-200">S-DRAPE Lot Traceability</div>
-            <p class="text-[11px] text-slate-400 mt-1">Digital batch genealogy inside SFACTORY</p>
+            <div class="text-2xl sm:text-3xl font-display font-bold text-white mb-1">2 <span class="text-amber-300 text-lg">Dev</span></div>
+            <div class="text-xs font-semibold text-slate-200">In-Progress Pipeline</div>
+            <p class="text-[11px] text-slate-400 mt-1">SES CarePoint &amp; SFACTORY S-DRAPE MES</p>
           </div>
         </div>
       </div>
 
-      <!-- Home Featured App Strip -->
+      <!-- Home Featured Flagships + In Progress Strip -->
       <div class="border-t border-slate-800/70 bg-slate-950/35">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">Digital Ecosystem</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Production-Ready Software Suite</h2>
+              <span class="text-xs font-mono-tech uppercase tracking-widest text-emerald-400">Live Flagship Platforms</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Tsaro, Market 360 &amp; FAM 360</h2>
             </div>
             <button type="button" onclick="navigateTo('portfolio')" class="text-sm font-semibold text-sycyan hover:text-cyan-200 inline-flex items-center gap-2 self-start md:self-auto">
-              <span>View Full Portfolio &amp; Tsaro Video</span>
+              <span>Preview Live Web Apps &amp; Tsaro Ad</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
           </div>
 
-          <div id="home-ecosystem-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div id="home-live-grid" class="grid md:grid-cols-3 gap-5 mb-12">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-amber-300">In Progress &amp; Internal Pipeline</span>
+            <div class="h-px flex-1 bg-slate-800"></div>
+          </div>
+
+          <div id="home-progress-grid" class="grid md:grid-cols-2 gap-5">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
@@ -259,7 +246,7 @@
               <div class="text-xs font-mono-tech uppercase tracking-widest text-cyan-300 mb-2">Engineering Heritage + Cloud Precision</div>
               <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Backed by SYSTS Engineering Services Ltd. (SESL)</h2>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                SyLogic translates real-world engineering rigor—from medical-grade <strong class="text-white">S-DRAPE</strong> production lines to large-scale facilities and estates—into fast, intuitive, enterprise-ready web platforms.
+                SyLogic translates real-world engineering rigor—from medical-grade <strong class="text-white">S-DRAPE</strong> production lines to estates, retail stores, and multi-portal facilities—into fast, intuitive, enterprise-ready web platforms.
               </p>
             </div>
             <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
@@ -275,7 +262,7 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 2: APP PORTFOLIO
+         VIEW 2: APP PORTFOLIO (Live Flagships at Top + Inline Web App Preview)
          ===================================================================== -->
     <section id="view-portfolio" class="page-view">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
@@ -285,80 +272,108 @@
             <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">Core Software Catalog</span>
             <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">SyLogic App Portfolio</h1>
             <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
-              Five specialized enterprise platforms designed for live cloud operations, multi-role governance, and industrial automation. Inspect any platform for its overview, feature matrix, and dedicated privacy policy.
+              Explore our three live flagship platforms—<strong class="text-white">Tsaro</strong>, <strong class="text-white">Market 360</strong>, and <strong class="text-white">FAM 360</strong>—complete with interactive live web app previews, authentic product branding, and updated NDPA/OWASP privacy charters, followed by our in-progress pipeline below.
             </p>
           </div>
           <div class="flex flex-wrap gap-2" id="portfolio-filters">
             <button type="button" data-filter="all" onclick="filterPortfolio('all')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">All (5)</button>
-            <button type="button" data-filter="live" onclick="filterPortfolio('live')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-cyan-400/40">Live Cloud Apps</button>
-            <button type="button" data-filter="internal" onclick="filterPortfolio('internal')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-cyan-400/40">Industrial MES</button>
+            <button type="button" data-filter="live" onclick="filterPortfolio('live')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-cyan-400/40">Live Now (3)</button>
+            <button type="button" data-filter="in_progress" onclick="filterPortfolio('in_progress')" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-amber-400/40">In Progress (2)</button>
           </div>
         </div>
 
-        <!-- Featured Tsaro Media Spotlight Card -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-10 border-cyan-500/25">
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-mono-tech uppercase tracking-wider mb-3">
-                <i class="fa-solid fa-film"></i> Featured Product Preview
-              </div>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Tsaro in Action</h2>
-              <p class="text-sm text-slate-300 leading-relaxed mb-5">
-                Watch how <strong class="text-white">Tsaro</strong> streamlines estate gate clearance, digital visitor verification, and rapid Emergency SOS dispatch for residential communities and security teams.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <a href="https://tsaro-estate-access-emergency-response-platform-716514168796.us-west1.run.app" target="_blank" rel="noopener noreferrer"
-                   class="btn-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
-                  <span>Launch Tsaro Live</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-                <button type="button" onclick="openAppModal('tsaro', 'policy')"
-                        class="btn-ghost-cyan px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <span>Tsaro Privacy Policy</span>
-                </button>
-              </div>
-            </div>
+        <!-- TOP SECTION: Live Flagship Platforms (Tsaro, Market 360, FAM 360) -->
+        <div id="portfolio-live-section" class="mb-12">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+              Live Flagship Web Applications (Ready for Customer Preview)
+            </span>
+            <div class="h-px flex-1 bg-slate-800"></div>
+          </div>
 
-            <div class="lg:col-span-7">
-              <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video shadow-2xl">
-                <video
-                  id="portfolio-tsaro-video"
-                  class="w-full h-full object-cover"
-                  controls
-                  playsinline
-                  preload="metadata"
-                  src="./assets/LATEST TSARO AD 1210.mp4"
-                >
-                  Your browser does not support HTML5 video playback.
-                </video>
-                <!-- Graceful Media Fallback shown automatically if local MP4 has not been added yet -->
-                <div id="portfolio-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-slate-950 via-sycard to-slate-950">
-                  <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-sycyan mb-4">
-                    <i class="fa-solid fa-clapperboard text-2xl"></i>
-                  </div>
-                  <h3 class="font-display text-lg font-bold text-white mb-1">Tsaro Video Preview Ready</h3>
-                  <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-4">
-                    Drop <code class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-mono-tech text-[11px]">LATEST TSARO AD 1210.mp4</code> into the <code class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-mono-tech text-[11px]">assets/</code> folder to enable instant playback.
-                  </p>
-                  <button type="button" onclick="reloadTsaroVideos()" class="btn-ghost-cyan px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2">
-                    <i class="fa-solid fa-rotate-right"></i> Check &amp; Reload Video
+          <!-- Flagship Cards Container (Full-width showcase cards with Logo + Live Web App Preview) -->
+          <div id="portfolio-live-grid" class="space-y-6 mb-8">
+            <!-- Rendered dynamically from window.SYLOGIC_APPS (status === 'live') -->
+          </div>
+
+          <!-- Featured Tsaro Media Spotlight Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-500/25">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5">
+                <div class="flex items-center gap-3 mb-3">
+                  <img src="./assets/tsaro-logo.svg" alt="Tsaro Logo" class="h-9 w-auto rounded-lg" />
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-tech uppercase tracking-wider">
+                    <i class="fa-solid fa-film"></i> Official Video Ad
+                  </span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Tsaro in Action</h2>
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                  Watch how <strong class="text-white">Tsaro</strong> delivers pre-approved estate access control, Zero-Knowledge QR gate clearance, and instant 2-second hold Emergency SOS dispatch.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <button type="button" onclick="openAppModal('tsaro', 'webapp')"
+                          class="btn-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
+                    <i class="fa-solid fa-display text-xs"></i>
+                    <span>Preview Live Web App</span>
                   </button>
+                  <button type="button" onclick="openAppModal('tsaro', 'policy')"
+                          class="btn-ghost-cyan px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Tsaro Privacy Charter</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video shadow-2xl">
+                  <video
+                    id="portfolio-tsaro-video"
+                    class="w-full h-full object-cover"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    src="./assets/LATEST TSARO AD 1210.mp4"
+                  >
+                    Your browser does not support HTML5 video playback.
+                  </video>
+                  <div id="portfolio-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-slate-950 via-sycard to-slate-950">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-sycyan mb-4">
+                      <i class="fa-solid fa-clapperboard text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-1">Tsaro Video Preview Ready</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-4">
+                      Ensure <code class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-mono-tech text-[11px]">LATEST TSARO AD 1210.mp4</code> is inside <code class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-mono-tech text-[11px]">assets/</code>.
+                    </p>
+                    <button type="button" onclick="reloadTsaroVideos()" class="btn-ghost-cyan px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2">
+                      <i class="fa-solid fa-rotate-right"></i> Reload Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 5 Core Products Grid -->
-        <div id="portfolio-grid" class="grid lg:grid-cols-2 gap-6">
-          <!-- Rendered dynamically from window.SYLOGIC_APPS in app.js -->
+        <!-- BOTTOM SECTION: In Progress Platforms (SES CarePoint, SFACTORY) -->
+        <div id="portfolio-progress-section">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-amber-300">
+              <i class="fa-solid fa-wrench text-[11px]"></i>
+              In Progress &amp; Internal Development Pipeline
+            </span>
+            <div class="h-px flex-1 bg-slate-800"></div>
+          </div>
+
+          <div id="portfolio-progress-grid" class="grid lg:grid-cols-2 gap-6">
+            <!-- Rendered dynamically from window.SYLOGIC_APPS (status === 'in_progress') -->
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         VIEW 3: REQUEST APP (Ample top spacing below fixed header)
+         VIEW 3: REQUEST APP (Sends Directly as Email to sylogic2026@gmail.com)
          ===================================================================== -->
     <section id="view-request" class="page-view">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 md:pt-24 pb-24">
@@ -368,29 +383,29 @@
             <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">Enterprise Provisioning</span>
             <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Request an App Deployment</h1>
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
-              Ready to deploy <strong class="text-white">Tsaro</strong>, <strong class="text-white">SES CarePoint</strong>, <strong class="text-white">Market 360</strong>, <strong class="text-white">FAM 360</strong>, <strong class="text-white">SFACTORY</strong>, or a tailored SyLogic platform for your organization? Share your operational scope and our engineering team will prepare your dedicated environment.
+              Submit your requirements for <strong class="text-white">Tsaro</strong>, <strong class="text-white">Market 360</strong>, <strong class="text-white">FAM 360</strong>, early access to our in-progress platforms, or a custom SyLogic build. Every request is routed <strong class="text-cyan-300">directly as an email to sylogic2026@gmail.com</strong>.
             </p>
 
             <div class="space-y-4">
               <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sycyan flex items-center justify-center shrink-0 font-mono-tech text-xs font-bold">01</div>
                 <div>
-                  <h3 class="text-sm font-bold text-white">Architecture &amp; Role Sizing</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">We align user portals, site count, security policies, and cloud hosting requirements to your organization.</p>
+                  <h3 class="text-sm font-bold text-white">Direct Email Dispatch</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Form submissions deliver straight to <strong>sylogic2026@gmail.com</strong> with a formatted deployment summary and reference ID.</p>
                 </div>
               </div>
               <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sycyan flex items-center justify-center shrink-0 font-mono-tech text-xs font-bold">02</div>
                 <div>
-                  <h3 class="text-sm font-bold text-white">Isolated Tenant Setup</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Dedicated tenant provisioning, custom branding options, and secure role-based access onboarding.</p>
+                  <h3 class="text-sm font-bold text-white">Pre-Approved Tenant Setup</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">We configure your isolated estate, merchant, or 6-portal facility workspace and pre-approved staff roles.</p>
                 </div>
               </div>
               <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5">
                 <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-sycyan flex items-center justify-center shrink-0 font-mono-tech text-xs font-bold">03</div>
                 <div>
-                  <h3 class="text-sm font-bold text-white">Team Training &amp; Ongoing SLA</h3>
-                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Hands-on staff walk-throughs backed by SyLogic's dedicated product helpdesks.</p>
+                  <h3 class="text-sm font-bold text-white">Go-Live &amp; Dedicated Support</h3>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Guided team onboarding backed by SyLogic's engineering helpdesk.</p>
                 </div>
               </div>
             </div>
@@ -402,10 +417,10 @@
               <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800/90">
                 <div>
                   <h2 class="font-display text-xl font-bold text-white">Deployment Specification Form</h2>
-                  <p class="text-xs text-slate-400 mt-0.5">All fields marked with <span class="text-sycyan">*</span> are required.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Delivers directly to <span class="text-cyan-300 font-medium">sylogic2026@gmail.com</span></p>
                 </div>
-                <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
-                  <i class="fa-solid fa-lock text-[10px]"></i> Encrypted Intake
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                  <i class="fa-solid fa-envelope-circle-check text-[10px]"></i> Direct Mail Active
                 </span>
               </div>
 
@@ -417,13 +432,13 @@
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <h3 class="text-sm font-bold text-emerald-200">Deployment Request Logged Successfully</h3>
+                      <h3 id="request-confirm-title" class="text-sm font-bold text-emerald-200">Deployment Request Emailed to sylogic2026@gmail.com</h3>
                       <span id="request-ref-id" class="text-[11px] font-mono-tech px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/30"></span>
                     </div>
                     <p id="request-confirm-summary" class="text-xs text-slate-200 leading-relaxed mt-1.5"></p>
                     <div class="flex flex-wrap items-center gap-3 mt-4">
                       <a id="request-mailto-link" href="#" class="btn-ghost-cyan px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-paper-plane"></i> Also Send via Email Client
+                        <i class="fa-solid fa-paper-plane"></i> Send Copy via Mail App
                       </a>
                       <button type="button" onclick="resetRequestForm()" class="text-xs font-semibold text-slate-300 hover:text-white underline underline-offset-4">
                         Submit Another Request
@@ -434,6 +449,9 @@
               </div>
 
               <form id="request-app-form" class="space-y-5" novalidate>
+                <!-- Anti-spam honeypot -->
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" />
+
                 <div class="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label for="req-fullname" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
@@ -456,7 +474,7 @@
                     <label for="req-org" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
                       Location / Organization Name <span class="text-sycyan">*</span>
                     </label>
-                    <input type="text" id="req-org" name="organization" required placeholder="e.g., Greenfield Estate / Mercy Hospital"
+                    <input type="text" id="req-org" name="organization" required placeholder="e.g., Greenfield Estate / Apex Towers"
                            class="tech-input w-full px-4 py-3 rounded-xl text-sm" />
                   </div>
                   <div>
@@ -465,12 +483,18 @@
                     </label>
                     <select id="req-solution" name="solution" required class="tech-input w-full px-4 py-3 rounded-xl text-sm">
                       <option value="">Select a SyLogic platform...</option>
-                      <option value="Tsaro — Estate Access Control & Emergency SOS">Tsaro — Estate Access Control &amp; Emergency SOS</option>
-                      <option value="SES CarePoint — Hospital Nurse Call & Patient Management">SES CarePoint — Hospital Nurse Call &amp; Patient Management</option>
-                      <option value="Market 360 — Retail Inventory & POS Operations">Market 360 — Retail Inventory &amp; POS Operations</option>
-                      <option value="FAM 360 — Facility Administration (6 Role Portals)">FAM 360 — Facility Administration (6 Role Portals)</option>
-                      <option value="SFACTORY — Industrial Automation & Lot Batching">SFACTORY — Industrial Automation &amp; Lot Batching</option>
-                      <option value="Custom Enterprise Platform / Integration">Custom Enterprise Platform / Integration</option>
+                      <optgroup label="Live Flagship Platforms">
+                        <option value="Tsaro — Estate Access Control & Emergency SOS">Tsaro — Estate Access Control &amp; Emergency SOS</option>
+                        <option value="Market 360 — Bilingual Retail POS & Inventory Terminal">Market 360 — Bilingual Retail POS &amp; Inventory Terminal</option>
+                        <option value="FAM 360 — Facility Administration (6 Role Portals)">FAM 360 — Facility Administration (6 Role Portals)</option>
+                      </optgroup>
+                      <optgroup label="In Progress (Early Access / Internal)">
+                        <option value="SES CarePoint — Hospital Nurse Call (In Progress / Pilot)">SES CarePoint — Hospital Nurse Call (In Progress / Pilot)</option>
+                        <option value="SFACTORY — Industrial Automation & S-DRAPE Lot Batching (In Progress)">SFACTORY — Industrial Automation &amp; Lot Batching (In Progress)</option>
+                      </optgroup>
+                      <optgroup label="Bespoke Solutions">
+                        <option value="Custom Enterprise Platform / Integration">Custom Enterprise Platform / Integration</option>
+                      </optgroup>
                     </select>
                   </div>
                 </div>
@@ -480,7 +504,7 @@
                     Deployment Details <span class="text-sycyan">*</span>
                   </label>
                   <textarea id="req-details" name="details" rows="5" required
-                            placeholder="Describe your estimated user count, number of estates/wards/branches/facilities, preferred launch timeline, or any custom integration needs..."
+                            placeholder="Share your estimated number of users/units/stores, phone number for follow-up, preferred launch timeline, or custom deployment needs..."
                             class="tech-input w-full px-4 py-3 rounded-xl text-sm resize-y"></textarea>
                 </div>
 
@@ -488,11 +512,11 @@
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                   <p class="text-[11px] text-slate-400">
-                    By submitting, you agree to the <button type="button" onclick="navigateTo('privacy')" class="text-sycyan hover:underline">SyLogic Privacy Policy</button>.
+                    Sends directly to <strong class="text-slate-200">sylogic2026@gmail.com</strong>. View our <button type="button" onclick="navigateTo('privacy')" class="text-sycyan hover:underline">Privacy Policy</button>.
                   </p>
-                  <button type="submit" class="btn-cyan px-7 py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 shrink-0">
+                  <button type="submit" id="req-submit-btn" class="btn-cyan px-7 py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 shrink-0">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
-                    <span>Submit Deployment Request</span>
+                    <span>Send Request to SyLogic</span>
                   </button>
                 </div>
               </form>
@@ -503,19 +527,28 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 4: ABOUT US (Excludes physical street addresses and CAC numbers)
+         VIEW 4: ABOUT US (Official SyLogic Brand Mark + Mission + SESL + S-DRAPE)
+         Excludes physical street addresses and CAC numbers
          ===================================================================== -->
     <section id="view-about" class="page-view">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
-        <!-- About Intro -->
-        <div class="max-w-3xl mb-12">
-          <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">Who We Are</span>
-          <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
-            Engineering Digital Infrastructure That Connects Everyday Operations
-          </h1>
-          <p class="text-slate-300 text-base leading-relaxed">
-            <strong class="text-white">SyLogic</strong> (<em>"Everyday Needs, Connected."</em>) is the dedicated enterprise software and digital platforms branch of <strong class="text-white">SYSTS Engineering Services Ltd. (SESL)</strong>. We unite industrial engineering discipline with cloud-native software architecture to solve high-impact operational bottlenecks across security, healthcare, commerce, facility governance, and manufacturing.
-          </p>
+        <!-- About Intro + Official Brand Banner -->
+        <div class="grid lg:grid-cols-12 gap-8 items-center mb-12">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">Who We Are</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+              Engineering Digital Infrastructure That Connects Everyday Operations
+            </h1>
+            <p class="text-slate-300 text-base leading-relaxed">
+              <strong class="text-white">SyLogic</strong> (<em>"Everyday Needs, Connected."</em>) is the dedicated enterprise software and digital platforms branch of <strong class="text-white">SYSTS Engineering Services Ltd. (SESL)</strong>. We unite industrial engineering discipline with OWASP-hardened cloud architecture to solve real-world operational bottlenecks across estate security, retail commerce, multi-portal facility administration, healthcare, and industrial manufacturing.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-3 border-cyan-500/30 shadow-[0_0_40px_-14px_rgba(0,210,255,0.35)]">
+              <img src="./assets/sylogic-brand-card.png" alt="SyLogic — Everyday Needs, Connected. A Branch of SYSTS Engineering Services Limited"
+                   class="w-full rounded-2xl object-cover" />
+            </div>
+          </div>
         </div>
 
         <!-- Mission & SESL Affiliation -->
@@ -529,9 +562,9 @@
               To design dependable, intuitive, and scalable software platforms that transform everyday institutional workflows—replacing fragmented manual processes with real-time digital visibility, accountability, and rapid response.
             </p>
             <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Build mission-critical tools that perform reliably under real-world operational demands.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Deliver strict role-based security and tenant privacy across every product vertical.</span></li>
-              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Empower estates, clinics, retail stores, and factories with zero-friction cloud access.</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Build mission-critical web apps that perform reliably in real-world operations.</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Enforce strict NDPA 2023 / NDPR &amp; OWASP MASVS security across every tenant.</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sycyan mt-1 text-xs"></i><span>Empower estates, merchants, facilities, hospitals, and factories with cloud clarity.</span></li>
             </ul>
           </div>
 
@@ -544,7 +577,7 @@
               As the software and digital platforms arm of <strong class="text-white">SYSTS Engineering Services Ltd. (SESL)</strong>, SyLogic inherits an engineering-first culture rooted in precision manufacturing, healthcare innovation, and resilient systems design.
             </p>
             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-              While SESL leads industrial engineering, polymer production, and medical device innovation, SyLogic extends that excellence into the cloud—building both internal digital infrastructure and externally deployed SaaS platforms for enterprise clients.
+              While SESL leads industrial engineering, polymer production, and medical device innovation, SyLogic extends that excellence into the cloud—building both live SaaS products and internal digital factory systems.
             </p>
             <a href="https://www.systsengineering.com/" target="_blank" rel="noopener noreferrer"
                class="btn-ghost-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
@@ -566,30 +599,45 @@
             </button>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-              <i class="fa-solid fa-shield-halved text-cyan-400 text-lg mb-2.5"></i>
+            <div class="p-4 rounded-2xl bg-slate-900/75 border border-emerald-500/25">
+              <div class="flex items-center justify-between mb-2.5">
+                <img src="./assets/tsaro-logo.svg" alt="Tsaro" class="h-6 w-auto rounded" />
+                <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Live</span>
+              </div>
               <h3 class="text-sm font-bold text-white">Tsaro</h3>
-              <p class="text-xs text-slate-400 mt-1">Estate security, digital visitor passes &amp; live Emergency SOS.</p>
+              <p class="text-xs text-slate-400 mt-1">Pre-approved estate access, QR sentry &amp; 2-sec Emergency SOS.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-              <i class="fa-solid fa-heart-pulse text-sky-400 text-lg mb-2.5"></i>
+            <div class="p-4 rounded-2xl bg-slate-900/75 border border-emerald-500/25">
+              <div class="flex items-center justify-between mb-2.5">
+                <img src="./assets/market360-logo.jpg" alt="Market 360" class="w-7 h-7 rounded-md object-cover" />
+                <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Live</span>
+              </div>
+              <h3 class="text-sm font-bold text-white">Market 360</h3>
+              <p class="text-xs text-slate-400 mt-1">Bilingual (EN/HA) retail terminal, 4-digit PIN &amp; POS stock sync.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/75 border border-sky-500/25">
+              <div class="flex items-center justify-between mb-2.5">
+                <img src="./assets/fam360-logo.svg" alt="FAM 360" class="w-7 h-7 rounded-md object-contain" />
+                <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Live</span>
+              </div>
+              <h3 class="text-sm font-bold text-white">FAM 360</h3>
+              <p class="text-xs text-slate-400 mt-1">6-portal facility administration, FMPI scoring &amp; ₦ settlement.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/20">
+              <div class="flex items-center justify-between mb-2.5">
+                <i class="fa-solid fa-heart-pulse text-amber-300 text-lg"></i>
+                <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">In Progress</span>
+              </div>
               <h3 class="text-sm font-bold text-white">SES CarePoint</h3>
               <p class="text-xs text-slate-400 mt-1">Hospital nurse call triage &amp; patient care coordination.</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-              <i class="fa-solid fa-store text-amber-400 text-lg mb-2.5"></i>
-              <h3 class="text-sm font-bold text-white">Market 360</h3>
-              <p class="text-xs text-slate-400 mt-1">Real-time retail inventory ledger &amp; high-speed POS.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-              <i class="fa-solid fa-building-shield text-indigo-400 text-lg mb-2.5"></i>
-              <h3 class="text-sm font-bold text-white">FAM 360</h3>
-              <p class="text-xs text-slate-400 mt-1">Multi-site facility administration across 6 role portals.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-800">
-              <i class="fa-solid fa-industry text-teal-400 text-lg mb-2.5"></i>
+            <div class="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/20">
+              <div class="flex items-center justify-between mb-2.5">
+                <i class="fa-solid fa-industry text-teal-300 text-lg"></i>
+                <span class="text-[9px] font-mono-tech uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">In Progress</span>
+              </div>
               <h3 class="text-sm font-bold text-white">SFACTORY</h3>
-              <p class="text-xs text-slate-400 mt-1">Industrial MES &amp; lot batching for S-DRAPE manufacturing.</p>
+              <p class="text-xs text-slate-400 mt-1">Internal MES &amp; lot batching for S-DRAPE manufacturing.</p>
             </div>
           </div>
         </div>
@@ -606,10 +654,10 @@
                 Bridging Medical Manufacturing with Cloud Intelligence
               </h2>
               <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                Through <strong class="text-white">SFACTORY</strong>, SyLogic powers the digital backbone of SESL's <strong class="text-teal-300">S-DRAPE</strong> medical drape manufacturing operations—combining shop-floor automation with real-time cloud observability.
+                Through <strong class="text-white">SFACTORY</strong>, SyLogic is building the digital backbone for SESL's <strong class="text-teal-300">S-DRAPE</strong> medical drape manufacturing operations—combining shop-floor automation with real-time cloud observability.
               </p>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Every production cycle is tracked from raw polymer intake to serialized finished lots, giving quality-assurance engineers and plant managers verifiable traceability, automated batch verification, and continuous yield optimization.
+                Every production cycle is engineered for full traceability from raw polymer intake to serialized finished lots, equipping quality-assurance teams with verifiable batch genealogy and continuous yield optimization.
               </p>
             </div>
             <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3.5">
@@ -640,7 +688,7 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 5: CONTACT
+         VIEW 5: CONTACT (Sends Directly as Email to sylogic2026@gmail.com)
          ===================================================================== -->
     <section id="view-contact" class="page-view">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20">
@@ -689,7 +737,7 @@
             </div>
             <div class="text-xs font-mono-tech uppercase tracking-wider text-slate-400">Operating Window</div>
             <h3 class="text-sm font-bold text-white mt-1 mb-1">Support &amp; SLA Hours</h3>
-            <p class="text-xs text-slate-300">Mon–Fri, 08:00–18:00 WAT<br /><span class="text-emerald-300">24/7 Critical SOS / Clinical SLA</span></p>
+            <p class="text-xs text-slate-300">Mon–Fri, 08:00–18:00 WAT<br /><span class="text-emerald-300">24/7 Priority SOS SLA</span></p>
           </div>
         </div>
 
@@ -698,17 +746,17 @@
           <div class="lg:col-span-8">
             <div class="glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/20">
               <h2 class="font-display text-xl font-bold text-white mb-1">Send a Direct Message</h2>
-              <p class="text-xs text-slate-400 mb-6">Need to deploy a specific product? You can also use our dedicated <button type="button" onclick="navigateTo('request')" class="text-sycyan hover:underline">Request App</button> form.</p>
+              <p class="text-xs text-slate-400 mb-6">Messages route directly to <strong class="text-cyan-300">sylogic2026@gmail.com</strong>. Looking to deploy an app? Use <button type="button" onclick="navigateTo('request')" class="text-sycyan hover:underline">Request App</button>.</p>
 
               <div id="contact-confirmation" class="hidden mb-6 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-5">
                 <div class="flex items-start gap-3">
                   <i class="fa-solid fa-circle-check text-emerald-300 text-lg mt-0.5"></i>
                   <div>
-                    <h3 class="text-sm font-bold text-emerald-200">Inquiry Received</h3>
+                    <h3 id="contact-confirm-title" class="text-sm font-bold text-emerald-200">Inquiry Sent to sylogic2026@gmail.com</h3>
                     <p id="contact-confirm-text" class="text-xs text-slate-200 mt-1 leading-relaxed"></p>
                     <div class="flex flex-wrap gap-3 mt-3">
                       <a id="contact-mailto-link" href="#" class="btn-ghost-cyan px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-envelope"></i> Open in Email Client
+                        <i class="fa-solid fa-envelope"></i> Send Copy via Mail App
                       </a>
                       <button type="button" onclick="resetContactForm()" class="text-xs text-slate-300 hover:text-white underline underline-offset-4">Send Another Message</button>
                     </div>
@@ -717,6 +765,7 @@
               </div>
 
               <form id="contact-form" class="space-y-4" novalidate>
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" />
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Your Name <span class="text-sycyan">*</span></label>
@@ -730,7 +779,7 @@
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label for="contact-org" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Organization</label>
-                    <input type="text" id="contact-org" placeholder="Company, Estate, or Hospital" class="tech-input w-full px-4 py-3 rounded-xl text-sm" />
+                    <input type="text" id="contact-org" placeholder="Company, Estate, or Store" class="tech-input w-full px-4 py-3 rounded-xl text-sm" />
                   </div>
                   <div>
                     <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Inquiry Topic <span class="text-sycyan">*</span></label>
@@ -750,7 +799,7 @@
 
                 <div id="contact-error-msg" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3"></div>
 
-                <button type="submit" class="btn-cyan px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2">
+                <button type="submit" id="contact-submit-btn" class="btn-cyan px-7 py-3.5 rounded-xl text-sm inline-flex items-center gap-2">
                   <i class="fa-solid fa-paper-plane text-xs"></i>
                   <span>Send Inquiry</span>
                 </button>
@@ -762,7 +811,7 @@
             <div class="glass-card rounded-2xl p-6">
               <h3 class="font-display text-base font-bold text-white mb-2">Need Product-Specific Help?</h3>
               <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                Visit the SyLogic Support Center for dedicated helpdesk cards covering Tsaro, SES CarePoint, Market 360, FAM 360, and SFACTORY.
+                Visit the SyLogic Support Center for dedicated helpdesk cards covering Tsaro, Market 360, FAM 360, SES CarePoint, and SFACTORY.
               </p>
               <button type="button" onclick="navigateTo('support')" class="btn-ghost-cyan w-full py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2">
                 <i class="fa-solid fa-life-ring"></i> Open Support Center
@@ -771,7 +820,7 @@
             <div class="glass-card rounded-2xl p-6">
               <h3 class="font-display text-base font-bold text-white mb-2">Privacy &amp; Compliance</h3>
               <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                Review our Master Privacy Policy along with the official September 13, 2026 Tsaro and October 19, 2026 FAM360 data governance policies.
+                Review our Master Privacy Policy alongside the Tsaro NDPA 2023 Charter, Market 360 OWASP Policy, and FAM360 October 19, 2026 Governance Disclosure.
               </p>
               <button type="button" onclick="navigateTo('privacy')" class="btn-ghost-cyan w-full py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2">
                 <i class="fa-solid fa-file-shield"></i> View Privacy Center
@@ -797,37 +846,35 @@
           </button>
         </div>
 
-        <!-- Quick Anchor Navigation -->
+        <!-- Quick Anchor Navigation (Live Flagships First, In Progress Below) -->
         <div class="glass-card rounded-2xl p-4 mb-8 flex flex-wrap gap-2">
           <button type="button" onclick="scrollToPolicyAnchor('privacy-master')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 hover:bg-cyan-500/25">Master Policy</button>
-          <button type="button" onclick="scrollToPolicyAnchor('privacy-tsaro')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-400/50">Tsaro (Sep 13, 2026)</button>
-          <button type="button" onclick="scrollToPolicyAnchor('privacy-carepoint')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-400/50">SES CarePoint</button>
-          <button type="button" onclick="scrollToPolicyAnchor('privacy-market360')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-400/50">Market 360</button>
-          <button type="button" onclick="scrollToPolicyAnchor('privacy-fam360')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-400/50">FAM 360 (Oct 19, 2026)</button>
-          <button type="button" onclick="scrollToPolicyAnchor('privacy-sfactory')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-400/50">SFACTORY</button>
+          <button type="button" onclick="scrollToPolicyAnchor('privacy-tsaro')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-emerald-200 border border-emerald-500/35 hover:border-emerald-400">Tsaro (Sep 13, 2026)</button>
+          <button type="button" onclick="scrollToPolicyAnchor('privacy-market360')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-emerald-200 border border-emerald-500/35 hover:border-emerald-400">Market 360</button>
+          <button type="button" onclick="scrollToPolicyAnchor('privacy-fam360')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-sky-200 border border-sky-500/35 hover:border-sky-400">FAM 360 (Oct 19, 2026)</button>
+          <button type="button" onclick="scrollToPolicyAnchor('privacy-carepoint')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-amber-200 border border-slate-700 hover:border-amber-400/50">SES CarePoint (In Progress)</button>
+          <button type="button" onclick="scrollToPolicyAnchor('privacy-sfactory')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-amber-200 border border-slate-700 hover:border-amber-400/50">SFACTORY (In Progress)</button>
         </div>
 
         <!-- Master Policy Card -->
         <article id="privacy-master" class="glass-card rounded-3xl p-6 sm:p-8 mb-8 scroll-mt-28">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
             <h2 class="font-display text-2xl font-bold text-white">Master SyLogic Corporate Privacy Policy</h2>
-            <span class="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Updated 2026</span>
+            <span class="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">NDPA 2023 &bull; 2026 Edition</span>
           </div>
           <div class="policy-prose">
             <p><strong>SyLogic</strong>, the enterprise software and digital platforms branch of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>, is committed to safeguarding the privacy, integrity, and confidentiality of personal and institutional data across our corporate website and suite of connected software platforms.</p>
             <h4>1. Scope of This Master Policy</h4>
-            <p>This Master Privacy Policy applies to visitors of the SyLogic corporate website, organizations submitting deployment or support inquiries, and enterprise customers using SyLogic platforms. Where a specific application maintains a specialized privacy policy (including <strong>Tsaro</strong> and <strong>FAM 360</strong> below), that app-specific policy supplements and governs platform-level data processing.</p>
+            <p>This Master Privacy Policy applies to visitors of the SyLogic corporate website, organizations submitting deployment or support inquiries, and enterprise customers using SyLogic platforms. Where a specific application maintains a specialized charter—including <strong>Tsaro (v3.4.0, Sep 13, 2026)</strong>, <strong>Market 360</strong>, and <strong>FAM 360 (v2026.1, Oct 19, 2026)</strong> below—that app-specific policy governs platform-level data processing.</p>
             <h4>2. Information Collected on This Corporate Site</h4>
             <ul>
-              <li>Contact and deployment request details voluntarily submitted via our Request App or Contact forms (full name, email address, organization/location name, selected platform, and project details).</li>
-              <li>Essential browser security and hosting telemetry (such as standard HTTPS connection logs maintained by our static hosting infrastructure to mitigate abuse).</li>
+              <li>Contact and deployment request details voluntarily submitted via our Request App or Contact forms (full name, email address, organization/location name, selected platform, and project details), routed directly to <strong>sylogic2026@gmail.com</strong>.</li>
+              <li>Essential browser security and hosting telemetry maintained by Firebase Hosting infrastructure to prevent abuse.</li>
             </ul>
-            <h4>3. Data Minimization &amp; Non-Sale Commitment</h4>
-            <p>SyLogic collects only the minimum data necessary to deliver requested deployments, provide technical support, and operate secure multi-tenant software. We never sell, lease, or broker user or organizational data to third-party advertisers.</p>
-            <h4>4. Security Architecture</h4>
-            <p>We implement encrypted HTTPS/TLS communications, tenant-level data isolation, strict role-based access control (RBAC), and regular security reviews across all SyLogic platforms.</p>
-            <h4>5. Exercising Your Rights</h4>
-            <p>Under the Nigeria Data Protection Act (NDPA) and international privacy frameworks, you may request access, correction, portability, or deletion of your personal data by emailing <strong>sylogic2026@gmail.com</strong> or <strong>sesplastics@gmail.com</strong>.</p>
+            <h4>3. Zero-Sale Commitment &amp; Security Architecture</h4>
+            <p>SyLogic never sells, rents, or brokers user or organizational data to third-party advertisers. All platforms enforce HTTPS/TLS encryption, tenant isolation, strict pre-approved role access, and OWASP security hardening.</p>
+            <h4>4. Exercising Your Rights</h4>
+            <p>Under the Nigeria Data Protection Act (NDPA 2023) and international privacy frameworks, you may request access, correction, portability, or deletion of your personal data by emailing <strong>sylogic2026@gmail.com</strong> or <strong>sesplastics@gmail.com</strong>.</p>
           </div>
         </article>
 
@@ -857,32 +904,26 @@
             <span class="text-xs font-mono-tech px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Effective 2026</span>
           </div>
 
-          <p>These Terms of Service ("Terms") govern your access to the SyLogic corporate website and enterprise software platforms—including <strong>Tsaro</strong>, <strong>SES CarePoint</strong>, <strong>Market 360</strong>, <strong>FAM 360</strong>, and <strong>SFACTORY</strong>—provided by <strong>SyLogic</strong>, a division of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>.</p>
+          <p>These Terms of Service ("Terms") govern your access to the SyLogic corporate website and enterprise software platforms—including live applications <strong>Tsaro</strong>, <strong>Market 360</strong>, and <strong>FAM 360</strong>, as well as in-progress systems <strong>SES CarePoint</strong> and <strong>SFACTORY</strong>—provided by <strong>SyLogic</strong>, a branch of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>.</p>
 
-          <h4>1. Authorized Use &amp; Account Governance</h4>
-          <p>Organizations deploying SyLogic software are responsible for provisioning accurate user roles, protecting account credentials, and ensuring that authorized staff, residents, clinicians, cashiers, or contractors comply with applicable institutional policies.</p>
+          <h4>1. Pre-Approved Access &amp; Account Governance</h4>
+          <p>SyLogic platforms operate on strict pre-approval onboarding. Subscribing estates, merchants, and facility organizations are responsible for provisioning accurate role assignments, protecting Security PINs, Passkeys, and Master Keys, and ensuring staff comply with institutional policies.</p>
 
           <h4>2. Intellectual Property Ownership</h4>
-          <p>All platform source code, circuit-infinity brand marks, user interfaces, documentation, and underlying architectures remain the exclusive intellectual property of SYSTS Engineering Services Ltd. (SESL). Subscribing clients retain full ownership of all operational records, patient/estate rosters, inventory data, and manufacturing lot data they upload or generate.</p>
+          <p>All platform source code, SyLogic brand marks, Tsaro/Market 360/FAM 360 interfaces, and cloud architectures remain the exclusive intellectual property of SYSTS Engineering Services Ltd. (SESL). Clients retain full ownership of all operational records, stock ledgers, FMPI job histories, and manufacturing lot data they generate.</p>
 
-          <h4>3. Mission-Critical Platform Disclaimers</h4>
+          <h4>3. Platform-Specific Operational Terms</h4>
           <ul>
-            <li><strong>Tsaro (Emergency SOS):</strong> Tsaro accelerates emergency communication between residents and estate security teams; however, it supplements rather than replaces direct local emergency services (police, fire, or ambulance) in life-threatening situations.</li>
-            <li><strong>SES CarePoint (Clinical Workflows):</strong> SES CarePoint is a hospital communication and patient-management workflow tool and does not replace professional medical judgment or certified clinical life-support equipment.</li>
-            <li><strong>SFACTORY (Industrial MES):</strong> SFACTORY lot-batching software supports S-DRAPE and enterprise quality traceability alongside mandatory physical QA/QC laboratory protocols.</li>
+            <li><strong>Tsaro (2-Second Hold Emergency SOS):</strong> Tsaro accelerates distress signaling between residents and Gatehouse Sentry teams, supplementing rather than replacing direct public emergency services in life-threatening incidents.</li>
+            <li><strong>Market 360 (Retail &amp; POS):</strong> Subscribing Shop Owners govern authorized Sales Staff permissions, pricing accuracy, and tax/accounting compliance for counter sales.</li>
+            <li><strong>FAM 360 (6 Role Portals &amp; Naira Settlement):</strong> Facility organizations govern 3-party sign-off approvals (Staff, Service Officer, HoS), FMPI scoring policies, and Nigerian Naira (₦) reimbursable disbursements processed via integrated payment channels.</li>
           </ul>
 
-          <h4>4. Prohibited Conduct</h4>
-          <p>Users may not attempt to reverse-engineer platform binaries, bypass role-based portal boundaries, probe tenant isolation controls, launch automated denial-of-service traffic, or introduce malicious payloads.</p>
+          <h4>4. Prohibited Conduct &amp; Security Integrity</h4>
+          <p>Users may not reverse-engineer platform binaries, bypass portal isolation boundaries, circumvent pre-approval gating, or launch automated intrusion or denial-of-service traffic.</p>
 
-          <h4>5. Availability, Updates &amp; SLA</h4>
-          <p>SyLogic strives for continuous high availability across its cloud platforms. Scheduled maintenance windows, security patches, and enterprise Service Level Agreements (SLAs) are governed by the subscribing organization's deployment agreement.</p>
-
-          <h4>6. Limitation of Liability</h4>
-          <p>To the maximum extent permitted by law, SYSTS Engineering Services Ltd. (SESL) and SyLogic shall not be liable for indirect, incidental, or consequential damages resulting from third-party network outages, unauthorized credential sharing by client users, or force majeure events.</p>
-
-          <h4>7. Governing Law &amp; Contact</h4>
-          <p>These Terms are governed by the laws of the Federal Republic of Nigeria and applicable international commercial software standards. For licensing or legal inquiries, contact <strong>sesplastics@gmail.com</strong> or <strong>sylogic2026@gmail.com</strong>.</p>
+          <h4>5. Governing Law &amp; Contact</h4>
+          <p>These Terms are governed by the laws of the Federal Republic of Nigeria. For licensing, enterprise deployment, or legal inquiries, contact <strong>sylogic2026@gmail.com</strong> or <strong>sesplastics@gmail.com</strong>.</p>
         </article>
       </div>
     </section>
@@ -897,7 +938,7 @@
             <span class="text-xs font-mono-tech uppercase tracking-widest text-sycyan">24/7 Operations &amp; Helpdesk</span>
             <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">SyLogic Support Center</h1>
             <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-              Reach SyLogic HQ Engineering or connect directly with the dedicated helpdesk for your deployed platform.
+              Reach SyLogic HQ Engineering or connect directly with the dedicated helpdesk for your platform.
             </p>
           </div>
           <button type="button" onclick="navigateTo('home')" class="btn-ghost-cyan px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2">
@@ -935,10 +976,10 @@
           </div>
         </div>
 
-        <!-- Dedicated Helpdesk Cards for All 5 Apps -->
+        <!-- Dedicated Helpdesk Cards (Live Flagships first, In Progress below) -->
         <div class="mb-5">
           <h2 class="font-display text-2xl font-bold text-white">Dedicated App Helpdesks</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Select your SyLogic application for specialized technical onboarding, incident response, and documentation.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Select your SyLogic application for onboarding, incident response, or early-access pilot inquiries.</p>
         </div>
         <div id="support-helpdesk-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Rendered dynamically from window.SYLOGIC_APPS in app.js -->
@@ -948,7 +989,7 @@
   </main>
 
   <!-- =======================================================================
-       PERSISTENT FOOTER
+       PERSISTENT FOOTER (Official SyLogic Logo Throughout)
        ======================================================================= -->
   <footer class="border-t border-slate-800/90 bg-slate-950/85 backdrop-blur-md mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -956,7 +997,7 @@
         <!-- Brand Column -->
         <div class="lg:col-span-4">
           <div class="flex items-center gap-3 mb-3">
-            <img src="./assets/sylogic-logo.png" alt="SyLogic Circuit-Infinity Logo" class="w-10 h-10 rounded-xl object-contain bg-gradient-to-br from-white via-sky-50 to-cyan-100 p-0.5 border border-cyan-400/45 shadow-[0_0_16px_-4px_rgba(0,210,255,0.45)]" onerror="this.src='./assets/sylogic-logo.svg'" />
+            <img src="./assets/sylogic-logo.png" alt="SyLogic Official Logo" class="w-10 h-10 rounded-xl object-contain bg-gradient-to-br from-white via-sky-50 to-cyan-100 p-0.5 border border-cyan-400/45 shadow-[0_0_16px_-4px_rgba(0,210,255,0.45)]" />
             <div>
               <div class="font-display text-lg font-bold text-white leading-tight">Sy<span class="text-sycyan">Logic</span></div>
               <div class="text-[11px] text-slate-400">Everyday Needs, Connected.</div>
@@ -983,15 +1024,15 @@
           </ul>
         </div>
 
-        <!-- Live Platforms -->
+        <!-- Core Platforms (Live First, In Progress Below) -->
         <div class="lg:col-span-3">
           <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-200 font-semibold mb-3">Core Platforms</h4>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="https://tsaro-estate-access-emergency-response-platform-716514168796.us-west1.run.app" target="_blank" rel="noopener noreferrer" class="hover:text-sycyan transition">Tsaro — Estate Access &amp; SOS</a></li>
-            <li><a href="https://ses-carepoint.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-sycyan transition">SES CarePoint — Nurse Call</a></li>
-            <li><a href="https://market-360.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-sycyan transition">Market 360 — Retail &amp; POS</a></li>
-            <li><a href="https://fam360.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-sycyan transition">FAM 360 — 6-Portal Facility Ops</a></li>
-            <li><button type="button" onclick="openAppModal('sfactory', 'overview')" class="hover:text-sycyan transition">SFACTORY — S-DRAPE Automation</button></li>
+            <li><a href="https://tsaro-estate-access-emergency-response-platform-716514168796.us-west1.run.app" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Tsaro — Estate Access &amp; SOS</a></li>
+            <li><a href="https://market-360.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">Market 360 — Retail &amp; POS (EN/HA)</a></li>
+            <li><a href="https://fam360.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition">FAM 360 — 6-Portal Facility Ops</a></li>
+            <li><button type="button" onclick="openAppModal('carepoint', 'overview')" class="hover:text-amber-300 transition text-slate-500">SES CarePoint (In Progress)</button></li>
+            <li><button type="button" onclick="openAppModal('sfactory', 'overview')" class="hover:text-amber-300 transition text-slate-500">SFACTORY (In Progress)</button></li>
           </ul>
         </div>
 
@@ -1000,7 +1041,7 @@
           <h4 class="text-xs font-mono-tech uppercase tracking-wider text-slate-200 font-semibold mb-3">Legal &amp; Support</h4>
           <ul class="space-y-2 text-xs text-slate-400">
             <li><button type="button" onclick="navigateTo('privacy')" class="hover:text-sycyan transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-shield text-[10px] text-sycyan"></i> Privacy Policy (Master &amp; Apps)</button></li>
-            <li><button type="button" onclick="openPrivacySection('privacy-tsaro')" class="hover:text-sycyan transition pl-4 text-slate-500">↳ Tsaro Policy (Sep 13, 2026)</button></li>
+            <li><button type="button" onclick="openPrivacySection('privacy-tsaro')" class="hover:text-sycyan transition pl-4 text-slate-500">↳ Tsaro Charter (Sep 13, 2026)</button></li>
             <li><button type="button" onclick="openPrivacySection('privacy-fam360')" class="hover:text-sycyan transition pl-4 text-slate-500">↳ FAM360 Policy (Oct 19, 2026)</button></li>
             <li><button type="button" onclick="navigateTo('terms')" class="hover:text-sycyan transition inline-flex items-center gap-1.5"><i class="fa-solid fa-scale-balanced text-[10px] text-sycyan"></i> Terms of Service</button></li>
             <li><button type="button" onclick="navigateTo('support')" class="hover:text-sycyan transition inline-flex items-center gap-1.5"><i class="fa-solid fa-life-ring text-[10px] text-sycyan"></i> Support Center</button></li>
@@ -1016,20 +1057,21 @@
   </footer>
 
   <!-- =======================================================================
-       INTERACTIVE PRODUCT MODAL (Platform Overview + Privacy Policy Tabs)
+       INTERACTIVE PRODUCT MODAL (Overview + Live Web App + Privacy Policy)
        ======================================================================= -->
   <div id="app-modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-app-title">
-    <div class="glass-modal w-full max-w-3xl max-h-[90vh] rounded-3xl flex flex-col overflow-hidden">
+    <div class="glass-modal w-full max-w-4xl max-h-[92vh] rounded-3xl flex flex-col overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-5 border-b border-slate-800/90 flex items-start justify-between gap-4 shrink-0">
         <div class="flex items-center gap-3.5">
-          <div id="modal-app-icon-wrap" class="w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0">
+          <div id="modal-app-icon-wrap" class="min-w-[3rem] h-12 rounded-2xl flex items-center justify-center border shrink-0 overflow-hidden px-1.5">
+            <img id="modal-app-logo-img" src="" alt="" class="hidden max-h-10 w-auto object-contain" />
             <i id="modal-app-icon" class="fa-solid text-xl"></i>
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h2 id="modal-app-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h2>
-              <span id="modal-app-badge" class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
+              <span id="modal-app-badge" class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-0.5 rounded-full border"></span>
             </div>
             <p id="modal-app-tagline" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
           </div>
@@ -1041,18 +1083,21 @@
       </div>
 
       <!-- Modal Tabs -->
-      <div class="px-6 border-b border-slate-800/90 flex items-center gap-2 shrink-0 bg-slate-950/50">
-        <button type="button" id="modal-tab-overview" onclick="switchModalTab('overview')" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+      <div class="px-6 border-b border-slate-800/90 flex items-center gap-2 shrink-0 bg-slate-950/50 overflow-x-auto">
+        <button type="button" id="modal-tab-overview" onclick="switchModalTab('overview')" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap">
           <i class="fa-solid fa-layer-group text-xs"></i> Platform Overview
         </button>
-        <button type="button" id="modal-tab-policy" onclick="switchModalTab('policy')" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+        <button type="button" id="modal-tab-webapp" onclick="switchModalTab('webapp')" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-display text-xs"></i> Live Web App
+        </button>
+        <button type="button" id="modal-tab-policy" onclick="switchModalTab('policy')" class="modal-tab-btn px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap">
           <i class="fa-solid fa-shield-halved text-xs"></i> Privacy Policy
         </button>
       </div>
 
       <!-- Modal Scrollable Body -->
       <div class="p-6 overflow-y-auto flex-1">
-        <!-- Tab Panel: Platform Overview -->
+        <!-- Tab Panel 1: Platform Overview -->
         <div id="modal-panel-overview">
           <div id="modal-tsaro-video-wrap" class="hidden mb-5">
             <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video">
@@ -1060,7 +1105,7 @@
               <div id="modal-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950/95">
                 <i class="fa-solid fa-clapperboard text-sycyan text-2xl mb-2"></i>
                 <p class="text-xs text-slate-300 max-w-sm">
-                  Add <code class="text-cyan-300 font-mono-tech">assets/LATEST TSARO AD 1210.mp4</code> to play the Tsaro preview video here.
+                  Ensure <code class="text-cyan-300 font-mono-tech">assets/LATEST TSARO AD 1210.mp4</code> is available to play the Tsaro video.
                 </p>
               </div>
             </div>
@@ -1072,7 +1117,30 @@
           </div>
         </div>
 
-        <!-- Tab Panel: Privacy Policy -->
+        <!-- Tab Panel 2: Live Embedded Web App Preview -->
+        <div id="modal-panel-webapp" class="hidden">
+          <div class="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950 shadow-2xl">
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span id="modal-webapp-url" class="ml-2 text-[11px] font-mono-tech text-slate-400 truncate max-w-md"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="reloadModalWebApp()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold inline-flex items-center gap-1">
+                  <i class="fa-solid fa-rotate-right text-[10px]"></i> Reload
+                </button>
+                <a id="modal-webapp-external" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/25 text-[11px] font-semibold inline-flex items-center gap-1">
+                  Full Screen <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </div>
+            </div>
+            <iframe id="modal-webapp-iframe" title="Live SyLogic Web App Preview" class="w-full h-[540px] bg-white" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+          </div>
+        </div>
+
+        <!-- Tab Panel 3: Privacy Policy -->
         <div id="modal-panel-policy" class="hidden">
           <div id="modal-policy-content"></div>
           <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between flex-wrap gap-3">
@@ -1091,7 +1159,7 @@
         </button>
         <div class="flex items-center gap-2.5">
           <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyan px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
-            <span id="modal-live-link-label">Launch Platform</span>
+            <span id="modal-live-link-label">Open Full Screen</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
           </a>
         </div>
