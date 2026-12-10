@@ -8,8 +8,24 @@
   <meta property="og:title" content="SyLogic — Everyday Needs, Connected." />
   <meta property="og:description" content="Enterprise software and digital platforms branch of SYSTS Engineering Services Ltd. (SESL)." />
   <meta property="og:image" content="./assets/sylogic-brand-card.png" />
-  <meta name="theme-color" content="#060913" />
+  <meta name="theme-color" id="meta-theme-color" content="#060913" />
   <link rel="icon" type="image/png" href="./assets/sylogic-logo.png" />
+
+  <!-- Instant Theme Initializer (prevents flash before render) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sylogic-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,8 +85,19 @@
         <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold">Contact</button>
       </nav>
 
-      <!-- Right Action & Parent Link -->
-      <div class="flex items-center gap-2.5">
+      <!-- Right Action: Theme Switcher + Parent Link -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          aria-label="Switch between Dark and Light mode"
+          title="Switch Dark / Light Mode"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-200 hover:border-cyan-400 hover:text-cyan-300 transition shrink-0"
+        >
+          <i id="theme-toggle-icon" class="fa-solid fa-sun text-amber-300 text-xs"></i>
+          <span id="theme-toggle-label" class="hidden sm:inline">Light</span>
+        </button>
         <a href="https://www.systsengineering.com/" target="_blank" rel="noopener noreferrer"
            class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold btn-ghost-cyan">
           <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -91,7 +118,12 @@
         <button type="button" data-nav="request" onclick="navigateTo('request')" class="nav-tab text-left px-4 py-3 rounded-xl text-sm font-semibold">Request App</button>
         <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-tab text-left px-4 py-3 rounded-xl text-sm font-semibold">About Us</button>
         <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-tab text-left px-4 py-3 rounded-xl text-sm font-semibold">Contact</button>
-        <div class="pt-2 mt-2 border-t border-slate-800">
+        <div class="pt-2 mt-2 border-t border-slate-800 space-y-2">
+          <button type="button" onclick="toggleTheme()"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-slate-200 hover:border-cyan-400 transition">
+            <i id="mobile-theme-icon" class="fa-solid fa-sun text-amber-300"></i>
+            <span id="mobile-theme-label">Switch to Light Mode</span>
+          </button>
           <a href="https://www.systsengineering.com/" target="_blank" rel="noopener noreferrer"
              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold btn-ghost-cyan">
             <i class="fa-solid fa-building"></i>
@@ -124,7 +156,7 @@
 
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
               Everyday Needs,<br />
-              <span class="bg-gradient-to-r from-sycyan via-sky-300 to-cyan-100 bg-clip-text text-transparent">Connected.</span>
+              <span class="hero-accent-gradient bg-gradient-to-r from-sycyan via-sky-300 to-cyan-100 bg-clip-text text-transparent">Connected.</span>
             </h1>
 
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">

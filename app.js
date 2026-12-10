@@ -33,6 +33,7 @@
     renderPortfolioSections('all');
     renderPrivacyAppSections();
     renderSupportHelpdeskCards();
+    initThemeToggle();
     initMobileMenu();
     initForms();
     initVideoFallbackHandlers();
@@ -879,7 +880,58 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 8. Mobile Navigation Drawer
+  // 8. Dark / Light Theme Switcher (Persisted in localStorage)
+  // ---------------------------------------------------------------------------
+  function initThemeToggle() {
+    const isLight = document.documentElement.classList.contains('light');
+    applyTheme(isLight ? 'light' : 'dark', false);
+  }
+
+  function applyTheme(mode, persist = true) {
+    const isLight = mode === 'light';
+    const root = document.documentElement;
+    root.classList.toggle('light', isLight);
+    root.classList.toggle('dark', !isLight);
+
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f4f7fb' : '#060913');
+
+    const icon = document.getElementById('theme-toggle-icon');
+    const label = document.getElementById('theme-toggle-label');
+    const mobileIcon = document.getElementById('mobile-theme-icon');
+    const mobileLabel = document.getElementById('mobile-theme-label');
+
+    if (icon) {
+      icon.className = isLight
+        ? 'fa-solid fa-moon text-sky-600 text-xs'
+        : 'fa-solid fa-sun text-amber-300 text-xs';
+    }
+    if (label) {
+      label.textContent = isLight ? 'Dark' : 'Light';
+    }
+    if (mobileIcon) {
+      mobileIcon.className = isLight
+        ? 'fa-solid fa-moon text-sky-600'
+        : 'fa-solid fa-sun text-amber-300';
+    }
+    if (mobileLabel) {
+      mobileLabel.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem('sylogic-theme', mode);
+      } catch (e) {}
+    }
+  }
+
+  function toggleTheme() {
+    const currentlyLight = document.documentElement.classList.contains('light');
+    applyTheme(currentlyLight ? 'dark' : 'light', true);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. Mobile Navigation Drawer
   // ---------------------------------------------------------------------------
   function initMobileMenu() {
     const btn = document.getElementById('mobile-menu-btn');
@@ -917,6 +969,8 @@
       .replace(/'/g, '&#39;');
   }
 
+  window.toggleTheme = toggleTheme;
+  window.applyTheme = applyTheme;
   window.navigateTo = navigateTo;
   window.openPrivacySection = openPrivacySection;
   window.scrollToPolicyAnchor = scrollToPolicyAnchor;
