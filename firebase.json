@@ -3,10 +3,15 @@
     "public": ".",
     "ignore": [
       "firebase.json",
+      ".firebaserc",
+      ".gitignore",
+      ".git/**",
+      ".github/**",
       "netlify.toml",
       "vercel.json",
       "DEPLOYMENT.md",
       "SYSTS_REDIRECT_SNIPPET.html",
+      "assets/README.md",
       "**/.*",
       "**/node_modules/**"
     ],
