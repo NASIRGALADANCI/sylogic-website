@@ -1,0 +1,269 @@
+/* ==========================================================================
+   SyLogic Corporate Website — Industrial-Tech Design System
+   Palette: #060913 (bg), #0b1120 (slate cards), #00d2ff (cyan accents)
+   ========================================================================== */
+
+:root {
+  --bg-primary: #060913;
+  --bg-card: #0b1120;
+  --bg-card-glass: rgba(11, 17, 32, 0.72);
+  --bg-header: rgba(6, 9, 19, 0.84);
+  --accent-cyan: #00d2ff;
+  --accent-cyan-soft: rgba(0, 210, 255, 0.14);
+  --accent-cyan-border: rgba(0, 210, 255, 0.28);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Ambient Industrial Circuit Grid Background */
+.bg-circuit-grid {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(0, 210, 255, 0.11), transparent 42%),
+    radial-gradient(circle at 82% 24%, rgba(14, 165, 233, 0.08), transparent 38%),
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-position: center top;
+}
+
+/* Frosted Glassmorphism Panels */
+.glass-header {
+  background: var(--bg-header);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0, 210, 255, 0.14);
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.84) 0%, rgba(11, 17, 32, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--accent-cyan-border);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.92),
+    0 0 28px -8px rgba(0, 210, 255, 0.24),
+    inset 0 1px 0 rgba(0, 210, 255, 0.14);
+  transform: translateY(-3px);
+}
+
+.glass-modal {
+  background: linear-gradient(165deg, rgba(11, 17, 32, 0.97) 0%, rgba(6, 9, 19, 0.98) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(0, 210, 255, 0.25);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 40px -12px rgba(0, 210, 255, 0.22);
+}
+
+/* Primary Cyan Glow Button */
+.btn-cyan {
+  background: linear-gradient(135deg, #00d2ff 0%, #0ea5e9 100%);
+  color: #04101f;
+  font-weight: 700;
+  box-shadow: 0 8px 24px -6px rgba(0, 210, 255, 0.48);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-cyan:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 30px -4px rgba(0, 210, 255, 0.65);
+  transform: translateY(-1px);
+}
+
+.btn-cyan:active {
+  transform: translateY(0);
+}
+
+.btn-ghost-cyan {
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  color: #7dd3fc;
+  transition: all 0.2s ease;
+}
+
+.btn-ghost-cyan:hover {
+  background: rgba(0, 210, 255, 0.16);
+  border-color: #00d2ff;
+  color: #e0f7ff;
+}
+
+/* Navigation Tab Active States */
+.nav-tab {
+  position: relative;
+  color: #94a3b8;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-tab:hover {
+  color: #f8fafc;
+}
+
+.nav-tab.active {
+  color: #00d2ff;
+  background: rgba(0, 210, 255, 0.1);
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+}
+
+/* Zero-Overlap View Transitions */
+.page-view {
+  display: none;
+  opacity: 0;
+}
+
+.page-view.active {
+  display: block;
+  animation: viewFadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes viewFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Tab Styling */
+.modal-tab-btn {
+  color: #94a3b8;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.modal-tab-btn:hover {
+  color: #e2e8f0;
+}
+
+.modal-tab-btn.active {
+  color: #00d2ff;
+  border-bottom-color: #00d2ff;
+  background: rgba(0, 210, 255, 0.07);
+}
+
+/* Form Input Polish */
+.tech-input {
+  background: rgba(6, 9, 19, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-input::placeholder {
+  color: #64748b;
+}
+
+.tech-input:focus {
+  outline: none;
+  border-color: #00d2ff;
+  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.15);
+}
+
+select.tech-input option {
+  background-color: #0b1120;
+  color: #f8fafc;
+}
+
+/* Custom Scrollbar for Modals & Page */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 210, 255, 0.55);
+}
+
+/* Subtle Pulse Dot */
+.status-pulse {
+  box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7);
+  animation: pulseCyan 2.2s infinite;
+}
+
+@keyframes pulseCyan {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 210, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 210, 255, 0);
+  }
+}
+
+/* Privacy Policy Prose Typography */
+.policy-prose h4 {
+  color: #f8fafc;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.98rem;
+}
+
+.policy-prose p,
+.policy-prose li {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.68;
+}
+
+.policy-prose ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.policy-prose ul li + li {
+  margin-top: 0.25rem;
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="SyLogic Circuit-Infinity S Logo">
+  <defs>
+    <linearGradient id="syCyanGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00d2ff" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="syGlowGrad" x1="20" y1="100" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.4" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer hexagonal circuit frame -->
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="#0b1120" stroke="url(#syGlowGrad)" stroke-width="2" />
+  <rect x="12" y="12" width="96" height="96" rx="19" fill="#060913" stroke="#00d2ff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- Subtle circuit traces -->
+  <path d="M22 36 H34 L40 42" stroke="#00d2ff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="22" cy="36" r="2.8" fill="#00d2ff" />
+
+  <path d="M98 84 H86 L80 78" stroke="#00d2ff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="98" cy="84" r="2.8" fill="#00d2ff" />
+
+  <path d="M94 28 H82 L76 34" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="94" cy="28" r="2.2" fill="#38bdf8" />
+
+  <path d="M26 92 H38 L44 86" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="26" cy="92" r="2.2" fill="#38bdf8" />
+
+  <!-- Circuit-Infinity 'S' Core Monogram -->
+  <g filter="url(#softGlow)">
+    <!-- Upper infinity loop forming top of S -->
+    <path d="M84 36 C84 25, 72 22, 60 22 C44 22, 34 30, 34 41 C34 52, 46 56, 60 60 C74 64, 86 68, 86 79 C86 90, 75 98, 60 98 C46 98, 36 93, 36 84"
+          stroke="url(#syCyanGrad)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Counter-loop infinity crossover trace -->
+    <path d="M40 40 C46 31, 68 31, 74 42 C79 51, 41 69, 46 78 C52 89, 74 89, 80 80"
+          stroke="#e0f7ff" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4" />
+  </g>
+
+  <!-- Circuit Nodes on the S terminals & center -->
+  <circle cx="84" cy="36" r="4.8" fill="#060913" stroke="#00d2ff" stroke-width="2.8" />
+  <circle cx="36" cy="84" r="4.8" fill="#060913" stroke="#00d2ff" stroke-width="2.8" />
+  <circle cx="60" cy="60" r="4.2" fill="#00d2ff" />
+</svg>
