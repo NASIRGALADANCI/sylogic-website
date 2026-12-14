@@ -78,6 +78,12 @@
                   <img src="${app.logoPath}" alt="${app.name} Logo" class="w-full h-full object-contain" />
                 </div>`;
       }
+      if (app.id === 'bookam') {
+        const cls = size === 'sm' ? 'w-9 h-9 rounded-lg p-1' : 'w-12 h-12 rounded-2xl p-1.5';
+        return `<div class="${cls} bg-slate-100 border border-emerald-500/45 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                  <img src="${app.logoPath}" alt="${app.name} Logo" class="w-full h-full object-contain" />
+                </div>`;
+      }
     }
 
     const cls = size === 'sm' ? 'w-9 h-9 rounded-lg' : 'w-12 h-12 rounded-2xl';
@@ -212,6 +218,8 @@
           ? 'from-emerald-950 via-slate-900 to-cyan-950'
           : app.id === 'market360'
           ? 'from-emerald-900 via-teal-950 to-slate-950'
+          : app.id === 'bookam'
+          ? 'from-slate-900 via-emerald-950 to-teal-950'
           : 'from-blue-950 via-sky-950 to-teal-950';
 
       return `
@@ -364,6 +372,14 @@
                   <span>${app.liveButtonLabel}</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
+                ${
+                  app.apkUrl
+                    ? `<a href="${app.apkUrl}" download
+                          class="px-3.5 py-2 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition inline-flex items-center gap-1.5">
+                         <i class="fa-brands fa-android text-xs"></i> ${app.apkLabel || 'Download APK'}
+                       </a>`
+                    : ''
+                }
                 <button type="button" onclick="openAppModal('${app.id}', 'overview')"
                         class="btn-ghost-cyan px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-info text-[11px]"></i> Overview
@@ -522,6 +538,7 @@
             <i class="fa-solid fa-clock mr-1"></i>${app.helpdesk.sla}
           </p>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">${app.helpdesk.scope}</p>
+          ${app.helpdesk.secondaryContact ? `<p class="text-[11px] font-mono-tech text-slate-400 mb-3 break-words"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>${app.helpdesk.secondaryContact}</p>` : ''}
         </div>
 
         <div class="space-y-2.5 pt-4 border-t border-slate-800/80">
@@ -563,6 +580,8 @@
     const iframeEl = document.getElementById('modal-webapp-iframe');
     const urlLabel = document.getElementById('modal-webapp-url');
     const extBtn = document.getElementById('modal-webapp-external');
+    const apkLink = document.getElementById('modal-apk-link');
+    const apkLabel = document.getElementById('modal-apk-label');
     const liveLink = document.getElementById('modal-live-link');
     const liveLinkLabel = document.getElementById('modal-live-link-label');
     const requestBtn = document.getElementById('modal-request-btn');
@@ -616,6 +635,17 @@
       tabWebApp.classList.add('hidden');
       iframeEl.dataset.targetUrl = '';
       iframeEl.src = 'about:blank';
+    }
+
+    // Optional Android APK download link (e.g. BookAM)
+    if (apkLink) {
+      if (app.apkUrl) {
+        apkLink.classList.remove('hidden');
+        apkLink.href = app.apkUrl;
+        if (apkLabel) apkLabel.textContent = app.apkLabel || 'Download APK';
+      } else {
+        apkLink.classList.add('hidden');
+      }
     }
 
     // Footer Launch button (only for Live apps)

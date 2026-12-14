@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="BookAM Logo">
+  <path d="M20 3C12.268 3 6 9.268 6 17C6 26.8 20 38 20 38C20 38 34 26.8 34 17C34 9.268 27.732 3 20 3Z" fill="#0F172A"/>
+  <circle cx="20" cy="16.5" r="7.25" fill="#FFFFFF"/>
+  <path d="M15.8 16.8L18.7 19.7L25.5 12.2" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

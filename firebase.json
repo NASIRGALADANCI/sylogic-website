@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "sylogic-web-sesl",
     "public": ".",
     "ignore": [
       "firebase.json",
@@ -12,6 +13,8 @@
       "DEPLOYMENT.md",
       "SYSTS_REDIRECT_SNIPPET.html",
       "assets/README.md",
+      "downloads/**",
+      "**/*.apk",
       "**/.*",
       "**/node_modules/**"
     ],

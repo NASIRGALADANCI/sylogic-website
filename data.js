@@ -3,8 +3,8 @@
  * Updated Privacy Policies & Helpdesk Data
  *
  * Order:
- *  TOP (Live Flagship Platforms): 1. Tsaro, 2. Market 360, 3. FAM 360
- *  BOTTOM (In Progress Pipeline): 4. SES CarePoint, 5. SFACTORY
+ *  TOP (Live Flagship Platforms): 1. Tsaro, 2. Market 360, 3. FAM 360, 4. BookAM
+ *  BOTTOM (In Progress Pipeline): 5. SES CarePoint, 6. SFACTORY
  */
 
 window.SYLOGIC_CONFIG = {
@@ -348,7 +348,115 @@ window.SYLOGIC_APPS = [
   },
 
   // =========================================================================
-  // 4. SES CAREPOINT — IN PROGRESS
+  // 4. BOOKAM — LIVE FLAGSHIP
+  // =========================================================================
+  {
+    id: 'bookam',
+    name: 'BookAM',
+    status: 'live',
+    category: 'Venue & Hospitality Booking',
+    tagline: 'Check Live. Lock Fast. BookAM.',
+    badge: 'Live Booking',
+    icon: 'fa-location-dot',
+    logoPath: './assets/bookam-logo.svg',
+    logoClass: 'w-12 h-12 object-contain',
+    logoBadgeBg: 'bg-slate-100 border-emerald-500/45',
+    accentBg: 'from-emerald-600/20 to-cyan-600/10',
+    accentText: 'text-emerald-400',
+    accentBorder: 'border-emerald-500/35',
+    liveUrl: 'https://bookam-sylogic.web.app/?app=1',
+    websiteUrl: 'https://bookam-sylogic.web.app',
+    apkUrl: 'https://github.com/NASIRGALADANCI/sylogic-website/raw/main/downloads/bookam-v1.0.0.apk',
+    apkLabel: 'Download Android APK (v1.0.0)',
+    packageId: 'com.sylogic.bookam',
+    version: '1.0.0',
+    platforms: ['Web App (PWA)', 'Android APK'],
+    liveButtonLabel: 'Open BookAM Full Screen',
+    hasLiveEmbed: true,
+    hasVideo: false,
+    summary:
+      "Nigeria's unified venue and hospitality booking marketplace for Hotels, Event Centres, Banquet Halls, and Sports Centres across Kano, Lagos, and Abuja—featuring 24-hour escrow slot locks, Verified NIBSS NIP Bank Transfer + Instant Flutterwave checkout, and QR Gate Check-In passes.",
+    portals: [
+      { title: 'Customer Portal', desc: 'Live venue & map search across 4 categories, 24h slot locks, NIP proof upload or Instant Flutterwave checkout, Digital Receipts, WhatsApp sharing, Guest QR Pass & Gate Check-In.' },
+      { title: 'Venue Owner Portal', desc: 'Live 30-min/hourly/daily/nightly slot scheduler, walk-in blocker, 1-click availability & NIP receipt verification, and venue registration.' },
+      { title: 'SyLogic HQ Admin Portal', desc: 'CAC registration & bank due diligence vetting, per-venue commission rates with Naira (₦) caps, and escrow analytics dashboard.' }
+    ],
+    features: [
+      'Real-time availability across Hotels, Event Centres, Banquet Halls & Sports Centres (Kano, Lagos, Abuja)',
+      '24-hour Request-to-Book & escrow slot lock state machine eliminating double-bookings',
+      'Dual Nigerian payment rails: Instant Flutterwave Checkout & Verified NIBSS NIP Bank Transfer',
+      'Printable Digital Receipts, WhatsApp sharing, Guest QR Pass generator & Live Gate Check-In scanner',
+      'Local-First Offline PWA + Native Kotlin Android APK (com.sylogic.bookam v1.0.0 · Android 7.0+ / SDK 35)'
+    ],
+    overviewHtml: `
+      <p class="text-slate-300 leading-relaxed mb-4">
+        <strong class="text-white">BookAM</strong> (<em>"Check Live. Lock Fast. BookAM."</em>) is Nigeria's unified venue and hospitality booking marketplace engineered by <strong class="text-emerald-300">SyLogic Technologies Ltd</strong> (Enterprise Software Branch of SESL) for <strong>Hotels</strong>, <strong>Event Centres</strong>, <strong>Banquet Halls</strong>, and <strong>Sports Centres</strong> across Kano, Lagos, and Abuja.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-3 mb-5">
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs font-mono-tech uppercase tracking-wider text-emerald-400 mb-1">1. Customer Portal</div>
+          <p class="text-xs text-slate-300 leading-relaxed">Interactive map &amp; grid explorer, 24h escrow slot lock, Flutterwave or NIP bank transfer receipt upload, WhatsApp sharing, and Guest QR Gate Check-In.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs font-mono-tech uppercase tracking-wider text-cyan-400 mb-1">2. Venue Owner Portal</div>
+          <p class="text-xs text-slate-300 leading-relaxed">Live 30-min, hourly, daily, or nightly slot scheduler with walk-in blocking, 1-click availability approval, and NIP transfer verification.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div class="text-xs font-mono-tech uppercase tracking-wider text-sky-400 mb-1">3. SyLogic HQ Admin</div>
+          <p class="text-xs text-slate-300 leading-relaxed">CAC &amp; receiving bank due diligence vetting, per-venue commission &amp; Naira (₦) cap governance, and escrow settlement analytics.</p>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/25 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-semibold text-emerald-300"><i class="fa-brands fa-android mr-1.5"></i>Multi-Platform Release (v1.0.0):</span>
+          Local-First Offline PWA + Native Kotlin Android APK (<code class="font-mono-tech text-cyan-300">com.sylogic.bookam</code> · Android 7.0+ / API 24–35).
+        </div>
+        <a href="https://github.com/NASIRGALADANCI/sylogic-website/raw/main/downloads/bookam-v1.0.0.apk" download class="btn-cyan px-3.5 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-download text-[10px]"></i> Download APK
+        </a>
+      </div>
+    `,
+    policyAnchor: 'privacy-bookam',
+    policyEffectiveDate: '2026 NDPA 2023 Compliant Privacy Policy & EULA',
+    policyTitle: 'BookAM — Venue & Hospitality Booking Privacy Policy',
+    policyHtml: `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">NDPA 2023 Compliant</span>
+          <span class="text-xs font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">v1.0.0 &bull; PWA &amp; Android APK</span>
+        </div>
+        <span class="text-xs text-slate-400">Operator: SyLogic Technologies Ltd / SESL</span>
+      </div>
+      <div class="policy-prose">
+        <p>This Privacy Policy &amp; Booking Governance Disclosure governs personal, booking, payment-verification, and venue due-diligence information processed within <strong>BookAM</strong> (<code>com.sylogic.bookam</code>), developed by <strong>SyLogic Technologies Ltd</strong>, the enterprise software branch of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>, in compliance with the <strong>Nigeria Data Protection Act (NDPA 2023)</strong>.</p>
+
+        <h4>1. Booking &amp; Customer Portal Information</h4>
+        <ul>
+          <li><strong>Customer &amp; Guest Details:</strong> Customer name, phone/WhatsApp contact, email address, selected venue/slot timestamps, 24-hour slot-lock state, and named/numbered Guest QR Check-In pass identifiers.</li>
+          <li><strong>Payment Verification Records:</strong> Nigerian Naira (₦ / NGN) booking totals, Flutterwave transaction references (card/USSD/transfer handled under PCI-DSS by Flutterwave—BookAM never stores raw card credentials), and user-uploaded NIBSS NIP bank transfer proof receipts for venue confirmation.</li>
+        </ul>
+
+        <h4>2. Venue Owner &amp; CAC Due Diligence Data</h4>
+        <p>Venue owners registering Hotels, Event Centres, Banquet Halls, or Sports Centres provide facility descriptions, slot schedules, corporate CAC vetting details, and designated receiving bank account information reviewed strictly inside the SyLogic HQ Admin Portal to prevent fraudulent listings.</p>
+
+        <h4>3. Local-First PWA &amp; Android App Permissions</h4>
+        <p>BookAM supports local-first offline caching for rapid booking recall and digital receipt viewing. Optional camera access on the Android APK or web browser is utilized solely for scanning Guest QR Gate Check-In passes and uploading NIP transfer receipts.</p>
+
+        <h4>4. Zero Commercial Sale, Retention &amp; Statutory Rights</h4>
+        <p>SyLogic never sells or rents customer booking histories, guest lists, or venue financial data to external marketers. Records are retained for escrow auditing and statutory financial compliance. Exercise your NDPA 2023 access, correction, or erasure rights by contacting <strong>privacy@sylogic.io</strong>, <strong>compliance@sesl.ng</strong>, or <strong>sylogic2026@gmail.com</strong>.</p>
+      </div>
+    `,
+    helpdesk: {
+      channel: 'BookAM Booking & Venue Desk',
+      email: 'sylogic2026@gmail.com',
+      secondaryContact: 'hq.support@sylogic.io · WhatsApp +234 800 795 6442',
+      sla: '24h Escrow, Venue Vetting & APK Support',
+      scope: 'Venue CAC onboarding, 24h slot-lock & NIP transfer verification, Flutterwave checkout, QR gate check-in, and Android APK v1.0.0 assistance.'
+    }
+  },
+
+  // =========================================================================
+  // 5. SES CAREPOINT — IN PROGRESS
   // =========================================================================
   {
     id: 'carepoint',
