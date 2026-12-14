@@ -194,35 +194,49 @@
     const liveApps = window.SYLOGIC_APPS.filter((a) => a.status === 'live');
     const progApps = window.SYLOGIC_APPS.filter((a) => a.status !== 'live');
 
-    liveGrid.innerHTML = liveApps.map((app) => `
-      <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between border-cyan-500/20">
+    liveGrid.innerHTML = liveApps.map((app) => {
+      const heroBannerBg =
+        app.id === 'tsaro'
+          ? 'from-emerald-950 via-slate-900 to-cyan-950'
+          : app.id === 'market360'
+          ? 'from-emerald-900 via-teal-950 to-slate-950'
+          : 'from-blue-950 via-sky-950 to-teal-950';
+
+      return `
+      <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between gap-3 mb-4">
-            ${renderAppLogoBadge(app, 'md')}
-            <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)}">
-              <i class="fa-solid fa-circle text-[7px] mr-1"></i>${app.badge}
+          <!-- SYSTS-style 16:9 Top Visual Header -->
+          <div class="aspect-video bg-gradient-to-br ${heroBannerBg} p-5 flex flex-col items-center justify-center relative overflow-hidden">
+            <span class="absolute top-3 right-3 text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40" style="color:#a7f3d0 !important;">
+              <i class="fa-solid fa-circle text-[6px] mr-1"></i>${app.badge}
             </span>
+            <div class="scale-110 sm:scale-125 mb-2">${renderAppLogoBadge(app, 'md')}</div>
+            <span class="text-[11px] font-mono-tech tracking-wide text-white/80 mt-2 text-center" style="color:rgba(255,255,255,0.85) !important;">${app.category}</span>
           </div>
-          <h3 class="font-display text-xl font-bold text-white">${app.name}</h3>
-          <p class="text-xs font-medium text-cyan-300 mt-0.5 mb-2.5">${app.tagline}</p>
-          <p class="text-xs text-slate-400 leading-relaxed mb-5">${app.summary}</p>
+
+          <!-- Clean SYSTS-style Card Body -->
+          <div class="p-5 sm:p-6">
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-1">${app.name}</h3>
+            <p class="text-xs font-medium text-cyan-300 mb-2.5">${app.tagline}</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${app.summary}</p>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-800/80">
-          <button type="button" onclick="openAppModal('${app.id}', 'webapp')"
-                  class="btn-cyan px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-display text-[10px]"></i>
-            <span>View Web App</span>
+        <!-- SYSTS-style Subtle Footer Link Bar -->
+        <div class="systs-card-footer px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="openAppModal('${app.id}', 'webapp')" class="text-xs font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5">
+            <span>View Live Web App</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
-          <div class="flex items-center gap-3">
-            <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-xs font-semibold text-sycyan hover:text-cyan-200">Details</button>
-            <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1">
-              <span>Launch</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          <div class="flex items-center gap-3 text-xs">
+            <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-slate-400 hover:text-sycyan font-medium">Read more</button>
+            <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sycyan font-medium inline-flex items-center gap-1">
+              <span>Open</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
             </a>
           </div>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
     progGrid.innerHTML = progApps.map((app) => `
       <div class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-500/20">
@@ -247,9 +261,13 @@
   function filterPortfolio(filterKey) {
     document.querySelectorAll('.filter-pill').forEach((pill) => {
       const isMatch = pill.getAttribute('data-filter') === filterKey;
-      pill.className = isMatch
-        ? 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
-        : 'filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-cyan-400/40';
+      if (isMatch) {
+        pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-900';
+        pill.style.cssText = 'color:#0f172a !important;';
+      } else {
+        pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-950/35 text-white border border-white/35 hover:bg-slate-950/55';
+        pill.style.cssText = '';
+      }
     });
     renderPortfolioSections(filterKey);
   }
@@ -299,78 +317,78 @@
         : '';
 
       return `
-        <article class="glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/20">
-          <div class="grid lg:grid-cols-12 gap-7 items-start">
+        <article class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 border-cyan-500/20 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start">
             <!-- Left: Logo, Real Details, Portals & Checklist -->
-            <div class="lg:col-span-6 flex flex-col justify-between">
+            <div class="lg:col-span-6 min-w-0 flex flex-col justify-between">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div class="flex items-center gap-3.5">
+                  <div class="flex items-center gap-3 min-w-0">
                     ${renderAppLogoBadge(app, 'md')}
-                    <div>
-                      <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400">${app.category}</div>
-                      <h3 class="font-display text-2xl font-bold text-white">${app.name}</h3>
+                    <div class="min-w-0">
+                      <div class="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 truncate">${app.category}</div>
+                      <h3 class="font-display text-xl sm:text-2xl font-bold text-white truncate">${app.name}</h3>
                     </div>
                   </div>
-                  <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)}">
+                  <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full border ${getStatusPillClass(app)} shrink-0">
                     <i class="fa-solid fa-circle text-[7px] mr-1"></i>${app.badge}
                   </span>
                 </div>
 
-                <p class="text-sm font-semibold text-cyan-200 mb-2">${app.tagline}</p>
+                <p class="text-xs sm:text-sm font-semibold text-cyan-200 mb-2">${app.tagline}</p>
                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">${app.summary}</p>
 
                 ${portalsHtml}
 
-                <div class="mb-6">
+                <div class="mb-5">
                   <div class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 mb-2.5">Verified Platform Capabilities</div>
                   <ul class="space-y-2">${checklistHtml}</ul>
                 </div>
               </div>
 
-              <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
+              <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
                 <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
-                   class="btn-cyan px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2">
+                   class="btn-cyan px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
                   <span>${app.liveButtonLabel}</span>
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
                 <button type="button" onclick="openAppModal('${app.id}', 'overview')"
-                        class="btn-ghost-cyan px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+                        class="btn-ghost-cyan px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-info text-[11px]"></i> Overview
                 </button>
                 <button type="button" onclick="openAppModal('${app.id}', 'policy')"
-                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-200 transition inline-flex items-center gap-1.5">
+                        class="px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 transition inline-flex items-center gap-1.5">
                   <i class="fa-solid fa-shield-halved text-[11px]"></i> Privacy Policy
                 </button>
                 <button type="button" onclick="requestSpecificApp('${app.name}')"
-                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition inline-flex items-center gap-1.5">
+                        class="px-3.5 py-2 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition inline-flex items-center gap-1.5">
                   <i class="fa-solid fa-paper-plane text-[10px]"></i> Request App
                 </button>
               </div>
             </div>
 
-            <!-- Right: Embedded Interactive Live Web App Preview for Customers -->
-            <div class="lg:col-span-6">
-              <div class="rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-950 shadow-2xl">
-                <div class="px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+            <!-- Right: Embedded Interactive Live Web App Preview (Mobile-safe zero overflow) -->
+            <div class="lg:col-span-6 min-w-0 w-full">
+              <div class="rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-950 shadow-xl w-full max-w-full">
+                <div class="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-                    <span class="ml-2 text-[11px] font-mono-tech text-slate-400 truncate">${app.liveUrl.replace('https://', '')}</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80 shrink-0"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
+                    <span class="ml-1.5 text-[10px] sm:text-[11px] font-mono-tech text-slate-400 truncate max-w-[125px] sm:max-w-[230px]">${app.liveUrl.replace('https://', '')}</span>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="openAppModal('${app.id}', 'webapp')"
-                            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold inline-flex items-center gap-1">
+                            class="px-2 py-1 rounded-full bg-slate-800 text-slate-200 text-[10px] font-semibold inline-flex items-center gap-1">
                       <i class="fa-solid fa-expand text-[9px]"></i> Expand
                     </button>
                     <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
-                       class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/25 text-[10px] font-semibold inline-flex items-center gap-1">
+                       class="px-2 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[10px] font-semibold inline-flex items-center gap-1">
                       Open <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                     </a>
                   </div>
                 </div>
-                <div class="relative bg-slate-950 h-[420px]">
+                <div class="relative bg-slate-950 h-[340px] sm:h-[420px] w-full">
                   <iframe
                     src="${app.liveUrl}"
                     title="${app.name} Live Web App"
@@ -380,10 +398,10 @@
                   ></iframe>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500 mt-2 flex items-center justify-between">
-                <span><i class="fa-solid fa-eye text-cyan-400 mr-1"></i>Live interactive customer view — try tabs &amp; controls directly.</span>
+              <div class="text-[11px] text-slate-500 mt-2 flex flex-wrap items-center justify-between gap-2">
+                <span><i class="fa-solid fa-eye text-cyan-400 mr-1"></i>Live interactive customer view</span>
                 <button type="button" onclick="requestSpecificApp('${app.name}')" class="text-sycyan hover:underline font-medium">Request Credentials &rarr;</button>
-              </p>
+              </div>
             </div>
           </div>
         </article>
@@ -880,54 +898,13 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 8. Dark / Light Theme Switcher (Persisted in localStorage)
+  // 8. Dark / Light Theme Sync (Core engine lives inline in index.html <head>)
   // ---------------------------------------------------------------------------
   function initThemeToggle() {
-    const isLight = document.documentElement.classList.contains('light');
-    applyTheme(isLight ? 'light' : 'dark', false);
-  }
-
-  function applyTheme(mode, persist = true) {
-    const isLight = mode === 'light';
-    const root = document.documentElement;
-    root.classList.toggle('light', isLight);
-    root.classList.toggle('dark', !isLight);
-
-    const metaTheme = document.getElementById('meta-theme-color');
-    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f4f7fb' : '#060913');
-
-    const icon = document.getElementById('theme-toggle-icon');
-    const label = document.getElementById('theme-toggle-label');
-    const mobileIcon = document.getElementById('mobile-theme-icon');
-    const mobileLabel = document.getElementById('mobile-theme-label');
-
-    if (icon) {
-      icon.className = isLight
-        ? 'fa-solid fa-moon text-sky-600 text-xs'
-        : 'fa-solid fa-sun text-amber-300 text-xs';
+    if (typeof window.applyTheme === 'function') {
+      const isLight = document.documentElement.classList.contains('light');
+      window.applyTheme(isLight ? 'light' : 'dark', false);
     }
-    if (label) {
-      label.textContent = isLight ? 'Dark' : 'Light';
-    }
-    if (mobileIcon) {
-      mobileIcon.className = isLight
-        ? 'fa-solid fa-moon text-sky-600'
-        : 'fa-solid fa-sun text-amber-300';
-    }
-    if (mobileLabel) {
-      mobileLabel.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
-    }
-
-    if (persist) {
-      try {
-        localStorage.setItem('sylogic-theme', mode);
-      } catch (e) {}
-    }
-  }
-
-  function toggleTheme() {
-    const currentlyLight = document.documentElement.classList.contains('light');
-    applyTheme(currentlyLight ? 'dark' : 'light', true);
   }
 
   // ---------------------------------------------------------------------------
@@ -969,8 +946,6 @@
       .replace(/'/g, '&#39;');
   }
 
-  window.toggleTheme = toggleTheme;
-  window.applyTheme = applyTheme;
   window.navigateTo = navigateTo;
   window.openPrivacySection = openPrivacySection;
   window.scrollToPolicyAnchor = scrollToPolicyAnchor;
