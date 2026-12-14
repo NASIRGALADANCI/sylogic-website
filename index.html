@@ -82,7 +82,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Cache-Busted Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=20261214b" />
+  <link rel="stylesheet" href="./styles.css?v=20261214c" />
 </head>
 <body class="bg-sybg text-slate-100 bg-circuit-grid min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
 
@@ -371,6 +371,7 @@
                     controls
                     playsinline
                     preload="metadata"
+                    poster="./assets/sylogic-systs-card-16x9.png"
                     src="./assets/LATEST TSARO AD 1210.mp4"
                   >
                     Your browser does not support HTML5 video playback.
@@ -533,7 +534,7 @@
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                   <p class="text-[11px] text-slate-400">
-                    Sends directly to <strong class="text-slate-200">sylogic2026@gmail.com</strong>. View our <button type="button" onclick="navigateTo('privacy')" class="text-sycyan hover:underline">Privacy Policy</button>.
+                    Sends directly to <strong class="text-slate-200">sylogic2026@gmail.com</strong> &middot; <button type="button" onclick="navigateTo('privacy')" class="text-sycyan hover:underline whitespace-nowrap">Privacy Policy</button>
                   </p>
                   <button type="submit" id="req-submit-btn" class="btn-cyan w-full sm:w-auto px-7 py-3 rounded-full text-sm inline-flex items-center justify-center gap-2 shrink-0">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
@@ -1112,7 +1113,7 @@
         <div id="modal-panel-overview">
           <div id="modal-tsaro-video-wrap" class="hidden mb-5">
             <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video w-full">
-              <video id="modal-tsaro-video" class="w-full h-full object-cover" controls playsinline preload="metadata" src="./assets/LATEST TSARO AD 1210.mp4"></video>
+              <video id="modal-tsaro-video" class="w-full h-full object-cover" controls playsinline preload="metadata" poster="./assets/sylogic-systs-card-16x9.png" src="./assets/LATEST TSARO AD 1210.mp4"></video>
               <div id="modal-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950/95">
                 <i class="fa-solid fa-clapperboard text-sycyan text-2xl mb-2"></i>
                 <p class="text-xs text-slate-300 max-w-sm">Ensure assets/LATEST TSARO AD 1210.mp4 is available.</p>
@@ -1168,7 +1169,7 @@
   </div>
 
   <!-- Cache-Busted Scripts -->
-  <script src="./data.js?v=20261214"></script>
-  <script src="./app.js?v=20261214"></script>
+  <script src="./data.js?v=20261214c"></script>
+  <script src="./app.js?v=20261214c"></script>
 </body>
 </html>

@@ -22,9 +22,13 @@
   let activeModalAppId = null;
 
   // ---------------------------------------------------------------------------
-  // 1. Initialization
+  // 1. Immediate Initialization (Zero Blank Frame on Initial Load)
   // ---------------------------------------------------------------------------
-  document.addEventListener('DOMContentLoaded', () => {
+  let appInitialized = false;
+  function bootApp() {
+    if (appInitialized) return;
+    appInitialized = true;
+
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -41,7 +45,15 @@
 
     handleHashNavigation();
     window.addEventListener('hashchange', handleHashNavigation);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApp);
+  } else {
+    bootApp();
+  }
+  // Also run synchronously right away since scripts are placed at bottom of <body>
+  bootApp();
 
   // ---------------------------------------------------------------------------
   // 2. Helpers for App Logo / Icon Rendering
