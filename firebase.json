@@ -10,6 +10,8 @@
       ".github/**",
       "netlify.toml",
       "vercel.json",
+      "tailwind.config.js",
+      "tailwind.input.css",
       "DEPLOYMENT.md",
       "SYSTS_REDIRECT_SNIPPET.html",
       "assets/README.md",

@@ -61,28 +61,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            sybg: '#060913',
-            sycard: '#0b1120',
-            sycyan: '#00d2ff'
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Precompiled Standalone Tailwind CSS (zero external CDN dependency) -->
+  <link rel="stylesheet" href="./tailwind.css?v=20261214e" />
 
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Cache-Busted Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=20261214d" />
+  <link rel="stylesheet" href="./styles.css?v=20261214e" />
 </head>
 <body class="bg-sybg text-slate-100 bg-circuit-grid min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
 
@@ -1188,7 +1174,7 @@
   </div>
 
   <!-- Cache-Busted Scripts -->
-  <script src="./data.js?v=20261214d"></script>
-  <script src="./app.js?v=20261214d"></script>
+  <script src="./data.js?v=20261214e"></script>
+  <script src="./app.js?v=20261214e"></script>
 </body>
 </html>
