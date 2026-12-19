@@ -3,168 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Market 360 Interactive Demo — SyLogic Sandbox</title>
+  <title>Market 360 by SyLogic — Interactive Demo Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f3f6f9;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --ink: #111827;
-      --muted: #64748b;
+      --sub: #f1f5f9;
       --border: #e2e8f0;
-      --emerald: #007b46;
-      --emerald-dark: #065f46;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --forest: #264832;
+      --emerald: #008751;
+      --emerald-700: #047857;
+      --sky: #0ea5e9;
+      --navy: #1e3a8a;
+      --rose: #be123c;
+    }
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --sub: #1e293b;
+      --border: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --forest: #0f2418;
     }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 13px;
-      line-height: 1.45;
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background: var(--bg); color: var(--ink);
+      font-size: 13px; line-height: 1.45; min-height: 100vh; overflow-x: hidden;
     }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* Air-gapped Sandbox Strip */
     .sandbox-bar {
-      background: #064e3b;
-      color: #ecfdf5;
-      padding: 6px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      font-size: 11px;
-      border-bottom: 2px solid #34d399;
+      background: #020617; color: #d1fae5; padding: 5px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 10.5px; border-bottom: 1.5px solid #008751;
     }
-    .lang-pill {
-      display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 2px; gap: 2px;
-    }
-    .lang-btn {
-      border: none; background: transparent; color: #d1fae5; font-size: 10.5px; font-weight: 800;
-      padding: 2px 8px; border-radius: 999px; cursor: pointer;
-    }
-    .lang-btn.active { background: #ffffff; color: #065f46; }
-    .btn-reset {
-      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+    .btn-sb {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 12px 12px 24px; }
+    /* Real Market 360 2-Row Sticky Header (#264832 + #0f172a) */
+    .m360-header { position: sticky; top: 0; z-index: 35; }
+    .hdr-row1 {
+      background: var(--forest); color: #fff; padding: 8px 12px;
+      border-bottom: 1px solid rgba(6,78,59,0.7);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .hdr-row2 {
+      background: #0f172a; color: #f8fafc; padding: 7px 12px;
+      border-bottom: 1px solid #1e293b;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .staff-strip {
+      background: rgba(120,53,15,0.45); color: #fde68a; padding: 5px 12px;
+      border-bottom: 1px solid rgba(180,83,9,0.4); font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .lang-pill { display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 2px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #d1fae5; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: #fff; color: #065f46; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .hdr-btn-rose { background: rgba(136,19,55,0.65); border-color: rgba(244,63,94,0.45); color: #fecdd3; }
+
+    /* Sign-In Card (Exact Real SignInPage.tsx) */
+    .login-wrap { max-width: 430px; margin: 14px auto 24px; padding: 0 10px; }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 16px 36px -14px rgba(0,0,0,0.16);
+    }
+    .login-top {
+      background: var(--sub); padding: 16px; text-align: center; border-bottom: 1px solid var(--border);
+    }
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .role-card {
+      border: 1.5px solid var(--border); background: var(--surface); border-radius: 13px;
+      padding: 10px; text-align: left; cursor: pointer; color: var(--ink);
+    }
+    .role-card.owner-active { border-color: #008751; background: rgba(0,135,81,0.08); box-shadow: 0 0 0 2px rgba(0,135,81,0.22); }
+    .role-card.staff-active { border-color: #0ea5e9; background: rgba(14,165,233,0.08); box-shadow: 0 0 0 2px rgba(14,165,233,0.22); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 10px auto 12px; }
+    .key {
+      border: 1px solid var(--border); background: var(--sub); color: var(--ink);
+      font-weight: 800; font-size: 14px; padding: 8px; border-radius: 10px; cursor: pointer;
+    }
+
+    /* Main Content Container */
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 10px 10px 115px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px; box-shadow: 0 6px 20px -12px rgba(15,23,42,0.14); margin-bottom: 12px;
+      padding: 13px; margin-bottom: 10px; box-shadow: 0 2px 10px -6px rgba(0,0,0,0.08);
     }
-    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-lockup img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
-
-    .role-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px;
-    }
-    .role-tab {
-      border: none; background: transparent; color: #334155; padding: 8px 6px; border-radius: 9px;
-      font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .role-tab.active { background: #fff; color: var(--emerald-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
-
-    label { display: block; font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
     input, select {
-      width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff;
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--surface); color: var(--ink); font-size: 12.5px; outline: none;
     }
-    .keypad {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 10px auto 12px;
+    input:focus, select:focus { border-color: var(--emerald); }
+    .btn-em {
+      border: none; border-radius: 11px; padding: 10px 14px;
+      background: #047857; color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer;
     }
-    .key {
-      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 14px;
-      padding: 8px; border-radius: 10px; cursor: pointer;
+    .btn-em:hover { background: #065f46; }
+    .btn-navy {
+      border: none; border-radius: 11px; padding: 9px 12px;
+      background: #1e3a8a; color: #fff; font-weight: 700; font-size: 11.5px; cursor: pointer;
     }
-    .key:hover { background: #e2e8f0; }
+    .btn-ghost {
+      border: 1px solid var(--border); background: var(--sub); color: var(--ink);
+      border-radius: 9px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
 
-    .btn-primary {
-      width: 100%; border: none; border-radius: 11px; padding: 11px 14px;
-      background: linear-gradient(135deg, #007b46, #065f46); color: #fff;
-      font-weight: 700; font-size: 13px; cursor: pointer;
+    /* Category Pills */
+    .cat-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .cat-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .btn-outline {
-      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
-      border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-outline:hover { background: #f1f5f9; }
+    .cat-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    html.dark .cat-pill.active { background: #059669; border-color: #059669; }
 
-    .sku-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 540px) { .sku-grid { grid-template-columns: repeat(3, 1fr); } }
-    .sku-card {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: #f8fafc;
-      text-align: left; cursor: pointer; transition: 0.14s;
+    /* Real 3-Tier Multi-Unit Product Grid */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    @media (min-width: 560px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
+    .prod-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
     }
-    .sku-card:hover { border-color: var(--emerald); background: #ecfdf5; }
-    .sku-price { color: var(--emerald-dark); font-weight: 800; font-size: 13px; margin-top: 4px; }
-    .sku-stock { font-size: 10.5px; color: var(--muted); }
-    .low-stock { color: #dc2626 !important; font-weight: 700; }
+    .unit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .unit-btn {
+      border: 1px solid var(--border); background: var(--sub); color: var(--ink);
+      border-radius: 8px; padding: 5px 3px; text-align: center; cursor: pointer; font-size: 10px;
+    }
+    .unit-btn:hover { border-color: var(--emerald); background: rgba(0,135,81,0.1); }
+    .unit-btn strong { display: block; color: #047857; font-size: 10.5px; }
+    html.dark .unit-btn strong { color: #34d399; }
 
-    .cart-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px;
-    }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    .kpi strong { display: block; font-size: 15px; color: var(--emerald-dark); }
-    .kpi span { font-size: 10.5px; color: var(--muted); }
+    .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .b-em { background: rgba(16,185,129,0.14); color: #047857; }
+    html.dark .b-em { color: #34d399; }
+    .b-am { background: rgba(245,158,11,0.16); color: #b45309; }
+    html.dark .b-am { color: #fcd34d; }
+    .b-ro { background: rgba(225,29,72,0.15); color: #be123c; }
+    html.dark .b-ro { color: #fda4af; }
 
-    .receipt-box {
-      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 12px; margin-top: 10px;
-      font-family: monospace; font-size: 11.5px;
+    /* Sticky Dark Cart Bar (Floating above 6-Tab BottomNav) */
+    .sticky-cart {
+      position: fixed; bottom: 62px; left: 10px; right: 10px; z-index: 38;
+      max-width: 760px; margin: 0 auto;
+      background: #0f172a; color: #fff; border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4); border: 1px solid #1e293b;
     }
+
+    /* Real Fixed 6-Tab BottomNav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 5px 4px;
+    }
+    html.dark .bottom-nav { background: rgba(15,23,42,0.96); }
+    .bnav-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+    .bnav-btn {
+      position: relative; border: none; background: transparent; color: var(--muted);
+      padding: 5px 2px; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 700;
+    }
+    .bnav-btn.active { color: #047857; background: rgba(16,185,129,0.1); }
+    html.dark .bnav-btn.active { color: #34d399; }
+    .bnav-dot { width: 5px; height: 5px; border-radius: 50%; background: #059669; display: none; }
+    .bnav-btn.active .bnav-dot { display: block; }
+    .nav-badge {
+      position: absolute; top: 2px; right: 8px; font-size: 9px; font-weight: 800;
+      padding: 0 4px; border-radius: 999px; color: #fff;
+    }
+
+    /* KPI Grids & Progress Bar */
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
+    .kpi-box strong { display: block; font-size: 15px; }
+    .kpi-box span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .prog-track { height: 6px; border-radius: 999px; background: var(--sub); overflow: hidden; margin-top: 5px; }
+    .prog-fill { height: 100%; border-radius: 999px; }
+
+    /* Checkout & Thermal Receipt Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; overflow-x: hidden;
+    }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+    .pay-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 10px; padding: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .pay-btn.active { border-color: #047857; background: rgba(4,120,87,0.12); color: #047857; }
+    .pay-btn.credit-active { border-color: #be123c; background: #9f1239; color: #fff; }
+    .thermal-body {
+      background: #fafaf9; color: #1c1917; font-family: 'JetBrains Mono', monospace;
+      padding: 16px; font-size: 11.5px;
+    }
+    .dashed { border-top: 1px dashed #a8a29e; margin: 8px 0; }
     .toast {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 122px; left: 50%; transform: translateX(-50%);
       background: #064e3b; color: #ecfdf5; padding: 8px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.3); display: none; z-index: 99;
+      font-size: 11.5px; font-weight: 700; z-index: 80; display: none; white-space: nowrap;
     }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="sandbox-bar">
-    <span style="font-weight:700;">● INTERACTIVE DEMO &bull; Offline POS Simulation (No Live DB)</span>
+    <span style="font-weight:700;">● MARKET 360 INTERACTIVE SANDBOX &bull; Offline Sample Data (Zero Live DB)</span>
     <div style="display:flex;align-items:center;gap:6px;">
       <div class="lang-pill">
-        <button type="button" id="lang-en" class="lang-btn active" onclick="setLang('en')">EN</button>
-        <button type="button" id="lang-ha" class="lang-btn" onclick="setLang('ha')">HA</button>
+        <button type="button" id="sb-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button type="button" id="sb-ha" class="lang-btn" onclick="setLang('ha')">HA</button>
       </div>
-      <button type="button" class="btn-reset" onclick="resetDemo()">↻ Reset</button>
+      <button type="button" class="btn-sb" onclick="toggleDark()">◐</button>
+      <button type="button" class="btn-sb" onclick="resetDemo()">↻ Reset</button>
     </div>
   </div>
 
-  <div class="container">
-    <!-- LOGIN SCREEN -->
-    <div id="login-screen">
-      <div class="card">
-        <div class="header-row">
-          <div class="brand-lockup">
-            <img src="../assets/market360-logo.jpg" alt="Market 360 Logo" />
-            <div>
-              <div style="font-weight:800;font-size:14px;">Market 360 <span style="color:var(--emerald)">by SyLogic</span></div>
-              <div id="t-subtitle" style="font-size:11px;color:var(--muted);">Retail Terminal Sign In (Bilingual EN / HA)</div>
-            </div>
-          </div>
-          <span style="font-size:10.5px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;">Demo Store</span>
+  <!-- =========================================================
+       SCREEN 1: REAL MARKET 360 SIGN-IN PAGE
+       ========================================================= -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <img src="../assets/market360-logo.jpg" alt="Market 360 Logo" style="width:54px;height:54px;border-radius:14px;margin:0 auto 8px;display:block;" />
+        <div style="font-weight:800;font-size:17px;">Market 360 <span style="color:var(--emerald)">by SyLogic</span></div>
+        <div id="l-tagline" style="font-size:12px;font-weight:700;margin-top:3px;">Smart Shop POS. Instant Stock &amp; Credit Control.</div>
+        <div id="l-lock" style="font-size:10.5px;color:var(--muted);margin-top:3px;">🔒 Pre-Approved Merchant Sign-In Only</div>
+      </div>
+
+      <div style="padding:16px;">
+        <div style="background:rgba(0,135,81,0.08);border:1px solid rgba(0,135,81,0.3);border-radius:11px;padding:8px 10px;margin-bottom:12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>Shagon Kasuwa Kano (Demo)</strong><div style="color:var(--muted);">Sabon Gari Market &bull; Kano State</div></div>
+          <span class="badge b-em">✓ Onboarded</span>
         </div>
 
-        <label id="t-select-role">Select Authorized Demo Role</label>
-        <div class="role-tabs">
-          <button type="button" id="login-sales" class="role-tab active" onclick="pickLoginRole('sales')">🧾 Sales Boy (POS)</button>
-          <button type="button" id="login-owner" class="role-tab" onclick="pickLoginRole('owner')">🏪 Shop Owner (Admin)</button>
+        <div id="l-role-lbl" style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">Select Authorized Role</div>
+        <div class="role-grid">
+          <button type="button" id="pick-owner" class="role-card owner-active" onclick="pickRole('owner')">
+            <div style="font-weight:800;font-size:12.5px;" id="l-owner-t">🛡️ Shop Owner</div>
+            <div style="font-size:10px;color:var(--muted);" id="l-owner-s">Pre-approved Admin</div>
+          </button>
+          <button type="button" id="pick-staff" class="role-card" onclick="pickRole('staff')">
+            <div style="font-weight:800;font-size:12.5px;" id="l-staff-t">🛍️ Sales Boy</div>
+            <div style="font-size:10px;color:var(--muted);" id="l-staff-s">Authorized Staff</div>
+          </button>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
           <div>
-            <label id="t-phone-lbl">Demo Phone / ID</label>
-            <input type="text" id="demo-phone" value="08031234567" />
+            <div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px;">REGISTERED PHONE</div>
+            <input type="text" id="l-phone" value="08031234567" />
           </div>
           <div>
-            <label id="t-pin-lbl">4-Digit PIN (Demo: 1234)</label>
-            <input type="password" id="demo-pin" value="1234" maxlength="4" />
+            <div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px;">4-DIGIT PIN (1234)</div>
+            <input type="password" id="l-pin" value="1234" maxlength="4" />
           </div>
         </div>
 
-        <!-- Touch PIN Keypad -->
         <div class="keypad">
           <button type="button" class="key" onclick="tapKey('1')">1</button>
           <button type="button" class="key" onclick="tapKey('2')">2</button>
@@ -175,75 +290,203 @@
           <button type="button" class="key" onclick="tapKey('7')">7</button>
           <button type="button" class="key" onclick="tapKey('8')">8</button>
           <button type="button" class="key" onclick="tapKey('9')">9</button>
-          <button type="button" class="key" style="font-size:11px;" onclick="clearPin()">Clear</button>
+          <button type="button" class="key" style="font-size:11px;" onclick="document.getElementById('l-pin').value=''">Clear</button>
           <button type="button" class="key" onclick="tapKey('0')">0</button>
-          <button type="button" class="key" style="font-size:11px;color:#007b46;" onclick="enterDemo()">OK ✓</button>
+          <button type="button" class="key" style="font-size:11px;color:#008751;" onclick="enterApp()">OK ✓</button>
         </div>
 
-        <button type="button" id="t-login-btn" class="btn-primary" onclick="enterDemo()">Sign In to Market 360 Demo →</button>
+        <button type="button" id="l-submit" class="btn-em" style="width:100%;" onclick="enterApp()">Sign In as Shop Owner →</button>
+        <button type="button" class="btn-ghost" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;" onclick="enterApp()">
+          <span>👆 Biometric Login (Touch ID / Face ID)</span>
+          <span class="badge b-em">HQ Authorized</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 2: REAL MARKET 360 MERCHANT POS SHELL
+       ========================================================= -->
+  <div id="app-shell" class="hidden">
+    <header class="m360-header">
+      <div class="hdr-row1">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="../assets/market360-logo.jpg" alt="Market 360" style="width:30px;height:30px;border-radius:8px;" />
+          <div>
+            <div style="font-weight:800;font-size:13.5px;line-height:1.1;">Market 360 <span style="font-weight:500;opacity:0.8;font-size:11px;">by SyLogic</span></div>
+            <div id="h-sub" style="font-size:10px;opacity:0.85;">Shop Management POS</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button type="button" class="hdr-btn" onclick="switchRole()">⇄ <span id="h-switch-role">Switch to Sales Boy</span></button>
+          <button type="button" class="hdr-btn hdr-btn-rose" onclick="signOut()" id="h-signout">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="hdr-row2">
+        <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <span style="font-size:15px;">🏪</span>
+          <div style="min-width:0;">
+            <div style="font-weight:800;font-size:12px;display:flex;align-items:center;gap:6px;">
+              <span>Shagon Kasuwa</span>
+              <span id="h-role-pill" class="badge b-em">Owner</span>
+            </div>
+            <div style="font-size:10px;color:#94a3b8;">📍 Sabon Gari Market, Kano &bull; Online Synced (Demo)</div>
+          </div>
+        </div>
+        <button type="button" class="hdr-btn hdr-btn-rose" onclick="showToast('🛡️ Simulated Shop SOS Alert sent to Owner & Security!')">🚨 SOS</button>
+      </div>
+
+      <div id="staff-shift-strip" class="staff-strip hidden">
+        <span id="staff-strip-txt">🔒 Sales Boy Active Shift • Profit &amp; Reports Redacted</span>
+        <button type="button" class="btn-sb" style="background:#059669;" onclick="switchRole()">🔑 Owner PIN</button>
+      </div>
+    </header>
+
+    <div class="main-wrap">
+      <!-- TAB 1: SALES (POS) -->
+      <div id="tab-sales">
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="pos-search" placeholder="Search product by name or category..." oninput="render()" />
+          <button type="button" class="btn-em" style="white-space:nowrap;padding:8px 11px;font-size:11.5px;" onclick="quickCustomItem()">+ Quick Item</button>
+        </div>
+        <div class="cat-strip" id="cat-strip"></div>
+        <div class="prod-grid" id="prod-grid"></div>
+      </div>
+
+      <!-- TAB 2: STOCK / INVENTORY -->
+      <div id="tab-stock" class="hidden">
+        <div class="kpi-3">
+          <div class="kpi-box"><strong id="inv-total">0</strong><span id="lbl-inv-total">Total Items</span></div>
+          <div class="kpi-box"><strong id="inv-val" style="color:#047857;">₦0</strong><span id="lbl-inv-val">Stock Value</span></div>
+          <div class="kpi-box"><strong id="inv-low" style="color:#b45309;">0</strong><span id="lbl-inv-low">Low Stock Alerts</span></div>
+        </div>
+        <div class="card" style="background:#047857;color:#fff;border:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><strong style="font-size:12.5px;">Automated Low Stock Reorder List</strong><div style="font-size:11px;opacity:0.9;">Tap +10 Restock below to replenish any low item</div></div>
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="inv-low-pill">0 Low</span>
+        </div>
+        <div id="inv-list"></div>
+      </div>
+
+      <!-- TAB 3: CREDIT LEDGER (Lissafin Bashi) -->
+      <div id="tab-credit" class="hidden">
+        <div class="kpi-2">
+          <div class="kpi-box"><strong id="cr-owed" style="color:#be123c;">₦0</strong><span id="lbl-cr-owed">Customers Owe Us (Bikii)</span></div>
+          <div class="kpi-box"><strong id="cr-pending" style="color:#b45309;">0</strong><span>Pending Staff Approvals</span></div>
+        </div>
+        <div id="credit-approvals-box"></div>
+        <div class="card">
+          <strong style="font-size:13px;" id="lbl-cr-list">Customer Credit Accounts (Bikii)</strong>
+          <div id="credit-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REPORTS -->
+      <div id="tab-reports" class="hidden">
+        <div id="reports-body"></div>
+      </div>
+
+      <!-- TAB 5: HELP -->
+      <div id="tab-help" class="hidden">
+        <div class="card">
+          <strong style="font-size:14px;">Market 360 Help &amp; Support (Demo)</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+            Try switching between <strong>Shop Owner (Mai Shago)</strong> and <strong>Sales Boy (Yaron Shago)</strong> using the top bar, switch languages with <strong>EN / HA</strong>, ring up multi-unit items (Carton / Pack / Piece), apply quick Bargain discounts, or submit a Credit (Bashi) approval request!
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 6: SETTINGS -->
+      <div id="tab-settings" class="hidden">
+        <div class="card">
+          <strong style="font-size:14px;">Shop Settings &amp; Role Mode (Demo)</strong>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:9px;border:1px solid var(--border);border-radius:11px;">
+            <div><strong>Active Session Role</strong><div style="font-size:11px;color:var(--muted);">Toggle Owner vs Staff (Sales Boy) privileges</div></div>
+            <button type="button" class="btn-em" style="padding:6px 11px;font-size:11px;" onclick="switchRole()">Switch Role</button>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;padding:9px;border:1px solid var(--border);border-radius:11px;">
+            <div><strong>Language / Harshe</strong><div style="font-size:11px;color:var(--muted);">Instant English &amp; Hausa switch</div></div>
+            <button type="button" class="btn-navy" onclick="setLang(lang==='en'?'ha':'en')">Toggle EN / HA</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- APP WORKSPACE -->
-    <div id="app-screen" class="hidden">
-      <div class="header-row">
-        <div class="brand-lockup">
-          <img src="../assets/market360-logo.jpg" alt="Market 360" />
-          <div>
-            <div style="font-weight:800;font-size:13.5px;">Al-Baraka Mart Kano <span style="color:var(--emerald)">(Demo)</span></div>
-            <div id="active-role-sub" style="font-size:11px;color:var(--muted);"></div>
+    <!-- Sticky Dark Bottom Cart Bar -->
+    <div id="sticky-cart" class="sticky-cart hidden">
+      <div>
+        <span class="badge" style="background:#059669;color:#fff;" id="sc-count">0 items</span>
+        <span style="margin-left:6px;font-size:14px;font-weight:800;color:#34d399;" id="sc-total">₦0</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="hdr-btn" onclick="clearCart()">Clear</button>
+        <button type="button" class="btn-em" style="padding:7px 13px;font-size:12px;" onclick="openCheckout()" id="sc-cta">Complete Sale →</button>
+      </div>
+    </div>
+
+    <!-- Real Fixed 6-Tab BottomNav -->
+    <nav class="bottom-nav">
+      <div class="bnav-inner">
+        <button type="button" class="bnav-btn active" id="bn-sales" onclick="setTab('sales')"><span>🛒</span><span id="n-sales">Sales</span><span class="bnav-dot"></span></button>
+        <button type="button" class="bnav-btn" id="bn-stock" onclick="setTab('stock')"><span>📦</span><span id="n-stock">Stock</span><span class="nav-badge" style="background:#d97706;" id="nb-low"></span><span class="bnav-dot"></span></button>
+        <button type="button" class="bnav-btn" id="bn-credit" onclick="setTab('credit')"><span>📖</span><span id="n-credit">Credit</span><span class="nav-badge" style="background:#be123c;" id="nb-cr"></span><span class="bnav-dot"></span></button>
+        <button type="button" class="bnav-btn" id="bn-reports" onclick="setTab('reports')"><span id="ni-rep">📊</span><span id="n-reports">Reports</span><span class="bnav-dot"></span></button>
+        <button type="button" class="bnav-btn" id="bn-help" onclick="setTab('help')"><span>❓</span><span id="n-help">Help</span><span class="bnav-dot"></span></button>
+        <button type="button" class="bnav-btn" id="bn-settings" onclick="setTab('settings')"><span>⚙️</span><span id="n-settings">Settings</span><span class="bnav-dot"></span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Checkout Modal (Bargain Discount + 4 Payment Methods incl. Credit Bashi) -->
+  <div id="checkout-modal" class="modal-bg hidden" onclick="if(event.target===this) closeCheckout()">
+    <div class="modal-box">
+      <div style="background:#0f172a;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;">
+        <strong id="co-title">Items in Cart</strong>
+        <button type="button" class="hdr-btn" onclick="closeCheckout()">✕</button>
+      </div>
+      <div style="padding:14px;">
+        <div id="co-items"></div>
+        <div style="margin:10px 0;padding:8px;background:var(--sub);border-radius:10px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:5px;">Bargain / Quick Discount (Ciniki)</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" onclick="applyDiscount(0)">Reset</button>
+            <button type="button" class="btn-ghost" onclick="applyDiscount(100)">-₦100</button>
+            <button type="button" class="btn-ghost" onclick="applyDiscount(200)">-₦200</button>
+            <button type="button" class="btn-ghost" onclick="applyDiscount(500)">-₦500</button>
           </div>
         </div>
-        <button type="button" class="btn-outline" onclick="signOut()">Sign Out</button>
+
+        <div style="font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;">Payment Method</div>
+        <div class="pay-grid">
+          <button type="button" id="pm-cash" class="pay-btn active" onclick="setPay('cash')">💵 Cash</button>
+          <button type="button" id="pm-transfer" class="pay-btn" onclick="setPay('transfer')">📱 Bank Transfer</button>
+          <button type="button" id="pm-pos" class="pay-btn" onclick="setPay('pos')">💳 POS / Card</button>
+          <button type="button" id="pm-credit" class="pay-btn" onclick="setPay('credit')">📖 Credit (Bashi)</button>
+        </div>
+
+        <input type="text" id="co-cust" placeholder="Customer Name (required for Credit/Bashi)" style="margin:6px 0 10px;" />
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:10px;">
+          <span>Total Payable</span>
+          <span id="co-total" style="color:#047857;">₦0</span>
+        </div>
+
+        <button type="button" id="co-submit" class="btn-em" style="width:100%;" onclick="confirmSale()">Confirm &amp; Save Sale</button>
       </div>
+    </div>
+  </div>
 
-      <div class="role-tabs">
-        <button type="button" id="tab-sales" class="role-tab active" onclick="switchRole('sales')">🧾 Counter POS</button>
-        <button type="button" id="tab-owner" class="role-tab" onclick="switchRole('owner')">📊 Shop Owner Inventory</button>
+  <!-- Thermal Paper Receipt Modal (Exact ReceiptModal.tsx) -->
+  <div id="receipt-modal" class="modal-bg hidden" onclick="if(event.target===this) closeReceipt()">
+    <div class="modal-box">
+      <div style="background:#065f46;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;">
+        <strong>✓ RECEIPT / RASIT</strong>
+        <button type="button" class="hdr-btn" onclick="closeReceipt()">✕</button>
       </div>
-
-      <!-- SALES BOY POS -->
-      <div id="view-sales">
-        <div class="card">
-          <div id="t-tap-hint" style="font-weight:800;font-size:13px;margin-bottom:8px;">Tap Any Product to Ring Up Sale (₦)</div>
-          <div id="sku-grid" class="sku-grid"></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong id="t-cart-title">Current Counter Cart</strong>
-            <select id="pay-method" style="width:auto;padding:5px 8px;font-size:11.5px;">
-              <option value="Cash">Cash</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="POS Card">POS Card</option>
-            </select>
-          </div>
-          <div id="cart-list"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1.5px solid #e2e8f0;">
-            <strong style="font-size:15px;"><span id="t-total-lbl">Total</span>: <span id="cart-total" style="color:var(--emerald-dark)">₦0</span></strong>
-            <button type="button" id="t-checkout-btn" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="completeSale()">Complete Sale ✓</button>
-          </div>
-          <div id="receipt-box" class="receipt-box hidden"></div>
-        </div>
-      </div>
-
-      <!-- SHOP OWNER INVENTORY -->
-      <div id="view-owner" class="hidden">
-        <div class="kpi-grid">
-          <div class="kpi"><strong id="kpi-sales">₦0</strong><span id="t-kpi-rev">Today's Revenue</span></div>
-          <div class="kpi"><strong id="kpi-tx">0</strong><span id="t-kpi-tx">Receipts Issued</span></div>
-          <div class="kpi"><strong id="kpi-low">0</strong><span id="t-kpi-low">Low Stock SKUs</span></div>
-        </div>
-
-        <div class="card">
-          <div id="t-stock-title" style="font-weight:800;font-size:13px;margin-bottom:8px;">Live Stock Ledger (Updates Instantly from POS)</div>
-          <div id="owner-stock-list"></div>
-        </div>
-
-        <div class="card">
-          <div id="t-shift-title" style="font-weight:800;font-size:13px;margin-bottom:6px;">Recent Cashier Shift Sales</div>
-          <div id="owner-tx-list"></div>
-        </div>
+      <div class="thermal-body" id="receipt-body"></div>
+      <div style="padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface);">
+        <button type="button" class="btn-em" onclick="showToast('✓ Simulated WhatsApp receipt shared!'); closeReceipt();">WhatsApp</button>
+        <button type="button" class="btn-ghost" onclick="showToast('🖨️ Print preview triggered (Demo)'); closeReceipt();">Print Receipt</button>
       </div>
     </div>
   </div>
@@ -251,250 +494,430 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const I18N = {
+    const DICT = {
       en: {
-        subtitle: 'Retail Terminal Sign In (Bilingual EN / HA)',
-        selectRole: 'Select Authorized Demo Role',
-        salesRole: '🧾 Sales Boy (POS)',
-        ownerRole: '🏪 Shop Owner (Admin)',
-        loginBtn: 'Sign In to Market 360 Demo →',
-        tapHint: 'Tap Any Product to Ring Up Sale (₦)',
-        cartTitle: 'Current Counter Cart',
-        total: 'Total',
-        checkout: 'Complete Sale ✓',
-        kpiRev: "Today's Revenue",
-        kpiTx: 'Receipts Issued',
-        kpiLow: 'Low Stock SKUs',
-        stockTitle: 'Live Stock Ledger (Updates Instantly from POS)',
-        shiftTitle: 'Recent Cashier Shift Sales',
-        emptyCart: 'Cart is empty — tap any item above to begin.'
+        tagline: 'Smart Shop POS. Instant Stock & Credit Control.',
+        lock: '🔒 Pre-Approved Merchant Sign-In Only',
+        roleLbl: 'Select Authorized Role',
+        ownerT: '🛡️ Shop Owner', ownerS: 'Pre-approved Admin',
+        staffT: '🛍️ Sales Boy', staffS: 'Authorized Staff',
+        hSub: 'Shop Management POS', signout: 'Sign Out',
+        nSales: 'Sales', nStock: 'Stock', nCredit: 'Credit', nReports: 'Reports', nHelp: 'Help', nSettings: 'Settings',
+        scCta: 'Complete Sale →'
       },
       ha: {
-        subtitle: 'Shigar Kanti (Turanci / Hausa)',
-        selectRole: 'Zaɓi Matsayin Gwaji',
-        salesRole: '🧾 Yaron Shago (POS)',
-        ownerRole: '🏪 Mai Shago (Admin)',
-        loginBtn: 'Shiga Gwajin Market 360 →',
-        tapHint: 'Danna Kaya Domin Yin Ciniki (₦)',
-        cartTitle: 'Kayan Cikin Kwando',
-        total: 'Jimilla',
-        checkout: 'Kammala Ciniki ✓',
-        kpiRev: 'Kudin Cinikin Yau',
-        kpiTx: 'Rasit Da Aka Fitar',
-        kpiLow: 'Kayan Da Suka Rage',
-        stockTitle: 'Jerin Kayan Shago (Yana Sabuntawa Nan Take)',
-        shiftTitle: 'Tarihin Cinikin Yaron Shago',
-        emptyCart: 'Kwando ba komai — danna wani kaya a sama.'
+        tagline: 'Kayan Shago, Ciniki da Lissafin Bashi.',
+        lock: '🔒 Masu Rajista Kaɗai • Public Registration Closed',
+        roleLbl: 'Zaɓi Matsayi',
+        ownerT: '🛡️ Mai Shago', ownerS: 'HQ Onboarded',
+        staffT: '🛍️ Yaron Shago', staffS: 'Owner Authorized',
+        hSub: 'Kayan Shago & Ciniki', signout: 'Fita',
+        nSales: 'Ciniki', nStock: 'Kaya', nCredit: 'Bashi', nReports: 'Rahoto', nHelp: 'Taimako', nSettings: 'Saiti',
+        scCta: 'Kammala Sayarwa →'
       }
     };
 
     let lang = 'en';
-    let loginRole = 'sales';
-    let currentRole = 'sales';
+    let userRole = 'owner';
+    let activeTab = 'sales';
+    let activeCat = 'All';
+    let payMethod = 'cash';
+    let discount = 0;
     let state = null;
+    const fmt = (n) => '₦' + Number(n).toLocaleString();
 
-    function fmtNaira(n) { return '₦' + Number(n).toLocaleString(); }
-
-    function initData() {
+    function initState() {
       return {
-        skus: [
-          { id: 'pet', name: 'SES PET Water (12pk)', price: 2400, stock: 18 },
-          { id: 'semo', name: 'Semovita 5kg Bag', price: 8500, stock: 7 },
-          { id: 'oil', name: 'SES 4L Vegetable Oil', price: 11500, stock: 5 },
-          { id: 'milk', name: 'Peak Milk Pack', price: 6800, stock: 12 },
-          { id: 'noodles', name: 'Indomie Carton', price: 12200, stock: 4 },
-          { id: 'drape', name: 'S-DRAPE Medical Pack', price: 4200, stock: 15 }
+        products: [
+          {
+            id: 'p1', cat: 'Drinks & Beverages', name: 'SES PET Water', nameHa: 'Ruwan Gora SES',
+            cost: 1900, stock: 22, min: 8,
+            units: [{ lbl: 'Pack', p: 2400, q: 1 }, { lbl: 'Half', p: 1300, q: 0.5 }, { lbl: 'Bottle', p: 250, q: 0.1 }]
+          },
+          {
+            id: 'p2', cat: 'Grains & Foodstuffs', name: 'Golden Semovita', nameHa: 'Garin Semovita',
+            cost: 7600, stock: 6, min: 8,
+            units: [{ lbl: '5kg Bag', p: 8500, q: 1 }, { lbl: '2kg', p: 3600, q: 0.4 }, { lbl: 'Mudu', p: 1900, q: 0.2 }]
+          },
+          {
+            id: 'p3', cat: 'Provisions', name: 'Peak Evaporated Milk', nameHa: 'Madarar Peak',
+            cost: 5900, stock: 14, min: 6,
+            units: [{ lbl: 'Pack(6)', p: 6800, q: 1 }, { lbl: '3 Tins', p: 3500, q: 0.5 }, { lbl: '1 Tin', p: 1200, q: 0.2 }]
+          },
+          {
+            id: 'p4', cat: 'Grains & Foodstuffs', name: 'Indomie Super Pack', nameHa: 'Taliya Indomie',
+            cost: 10900, stock: 4, min: 6,
+            units: [{ lbl: 'Carton', p: 12200, q: 1 }, { lbl: 'Half', p: 6200, q: 0.5 }, { lbl: '1 Pack', p: 350, q: 0.05 }]
+          },
+          {
+            id: 'p5', cat: 'Provisions', name: 'SES 4L Cooking Oil', nameHa: 'Man Girki 4L',
+            cost: 10100, stock: 9, min: 5,
+            units: [{ lbl: '4L Can', p: 11500, q: 1 }, { lbl: '2L', p: 6000, q: 0.5 }, { lbl: '1L', p: 3100, q: 0.25 }]
+          },
+          {
+            id: 'p6', cat: 'Spices & Cooking', name: 'Maggi Star Seasoning', nameHa: 'Maggi Star',
+            cost: 2800, stock: 18, min: 6,
+            units: [{ lbl: 'Pack', p: 3400, q: 1 }, { lbl: 'Half', p: 1750, q: 0.5 }, { lbl: 'Roll', p: 600, q: 0.2 }]
+          }
         ],
-        cart: {},
+        cart: [],
         sales: [
-          { id: 'RCP-1041', total: 10900, method: 'Bank Transfer', items: 2, time: '09:10 AM' }
-        ]
+          { id: 'M360-1041', total: 10900, profit: 1400, method: 'transfer', customer: 'Walk-in', items: 2, time: '09:14 AM' }
+        ],
+        debts: [
+          { id: 'DB-01', customer: 'Alh. Sani Provision', amount: 18500, paid: 5000, status: 'Partial', due: 'Dec 22' },
+          { id: 'DB-02', customer: 'Hajiya Maryam Kitchen', amount: 11500, paid: 0, status: 'Unpaid', due: 'Dec 25' }
+        ],
+        pendingCreditReqs: []
       };
     }
 
-    function showToast(msg) {
+    function showToast(m) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(window._mt);
-      window._mt = setTimeout(() => { t.style.display = 'none'; }, 2400);
+      t.textContent = m; t.style.display = 'block';
+      clearTimeout(window._m3t);
+      window._m3t = setTimeout(() => { t.style.display = 'none'; }, 2500);
     }
+    function toggleDark() { document.documentElement.classList.toggle('dark'); }
 
-    function setLang(code) {
-      lang = code;
-      document.getElementById('lang-en').classList.toggle('active', code === 'en');
-      document.getElementById('lang-ha').classList.toggle('active', code === 'ha');
-      const d = I18N[lang];
-      document.getElementById('t-subtitle').textContent = d.subtitle;
-      document.getElementById('t-select-role').textContent = d.selectRole;
-      document.getElementById('login-sales').textContent = d.salesRole;
-      document.getElementById('login-owner').textContent = d.ownerRole;
-      document.getElementById('tab-sales').textContent = d.salesRole;
-      document.getElementById('tab-owner').textContent = d.ownerRole;
-      document.getElementById('t-login-btn').textContent = d.loginBtn;
-      document.getElementById('t-tap-hint').textContent = d.tapHint;
-      document.getElementById('t-cart-title').textContent = d.cartTitle;
-      document.getElementById('t-total-lbl').textContent = d.total;
-      document.getElementById('t-checkout-btn').textContent = d.checkout;
-      document.getElementById('t-kpi-rev').textContent = d.kpiRev;
-      document.getElementById('t-kpi-tx').textContent = d.kpiTx;
-      document.getElementById('t-kpi-low').textContent = d.kpiLow;
-      document.getElementById('t-stock-title').textContent = d.stockTitle;
-      document.getElementById('t-shift-title').textContent = d.shiftTitle;
+    function setLang(l) {
+      lang = l;
+      document.getElementById('sb-en').classList.toggle('active', l === 'en');
+      document.getElementById('sb-ha').classList.toggle('active', l === 'ha');
+      const d = DICT[l];
+      document.getElementById('l-tagline').textContent = d.tagline;
+      document.getElementById('l-lock').textContent = d.lock;
+      document.getElementById('l-role-lbl').textContent = d.roleLbl;
+      document.getElementById('l-owner-t').textContent = d.ownerT;
+      document.getElementById('l-owner-s').textContent = d.ownerS;
+      document.getElementById('l-staff-t').textContent = d.staffT;
+      document.getElementById('l-staff-s').textContent = d.staffS;
+      document.getElementById('h-sub').textContent = d.hSub;
+      document.getElementById('h-signout').textContent = d.signout;
+      document.getElementById('n-sales').textContent = d.nSales;
+      document.getElementById('n-stock').textContent = d.nStock;
+      document.getElementById('n-credit').textContent = d.nCredit;
+      document.getElementById('n-reports').textContent = d.nReports;
+      document.getElementById('n-help').textContent = d.nHelp;
+      document.getElementById('n-settings').textContent = d.nSettings;
+      document.getElementById('sc-cta').textContent = d.scCta;
+      updateLoginSubmitLabel();
       render();
     }
 
-    function pickLoginRole(r) {
-      loginRole = r;
-      document.getElementById('login-sales').classList.toggle('active', r === 'sales');
-      document.getElementById('login-owner').classList.toggle('active', r === 'owner');
+    function pickRole(r) {
+      userRole = r;
+      document.getElementById('pick-owner').className = 'role-card ' + (r === 'owner' ? 'owner-active' : '');
+      document.getElementById('pick-staff').className = 'role-card ' + (r === 'staff' ? 'staff-active' : '');
+      updateLoginSubmitLabel();
     }
-
+    function updateLoginSubmitLabel() {
+      const btn = document.getElementById('l-submit');
+      if (lang === 'ha') btn.textContent = userRole === 'owner' ? 'Shiga a Matsayin Mai Shago →' : 'Shiga a Matsayin Yaron Shago →';
+      else btn.textContent = userRole === 'owner' ? 'Sign In as Shop Owner →' : 'Sign In as Sales Boy →';
+    }
     function tapKey(k) {
-      const inp = document.getElementById('demo-pin');
+      const inp = document.getElementById('l-pin');
       if (inp.value.length < 4) inp.value += k;
     }
-    function clearPin() { document.getElementById('demo-pin').value = ''; }
 
-    function enterDemo() {
+    function enterApp() {
       document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      switchRole(loginRole);
-      showToast(lang === 'ha' ? 'An shiga gwajin Market 360!' : 'Signed into offline Market 360 Sandbox');
+      document.getElementById('app-shell').classList.remove('hidden');
+      render();
+      showToast(lang === 'ha' ? 'An shiga Market 360 (Gwaji)!' : 'Signed into Market 360 Sandbox');
     }
     function signOut() {
-      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
     }
-
-    function switchRole(r) {
-      currentRole = r;
-      document.getElementById('view-sales').classList.toggle('hidden', r !== 'sales');
-      document.getElementById('view-owner').classList.toggle('hidden', r !== 'owner');
-      document.getElementById('tab-sales').classList.toggle('active', r === 'sales');
-      document.getElementById('tab-owner').classList.toggle('active', r === 'owner');
-      document.getElementById('active-role-sub').textContent = r === 'sales'
-        ? (lang === 'ha' ? 'Yaron Shago • POS Counter 1' : 'Sales Boy • POS Counter 1 (Demo)')
-        : (lang === 'ha' ? 'Mai Shago • Gudanarwar Kanti' : 'Shop Owner • Live Stock & Revenue (Demo)');
+    function switchRole() {
+      userRole = userRole === 'owner' ? 'staff' : 'owner';
       render();
+      showToast(userRole === 'owner' ? 'Switched to Shop Owner (Mai Shago — Full Profit & Approvals)' : 'Switched to Sales Boy (Yaron Shago — Profit Redacted)');
     }
 
-    function addToCart(id) {
-      const sku = state.skus.find((s) => s.id === id);
-      if (!sku) return;
-      const inCart = state.cart[id] || 0;
-      if (inCart >= sku.stock) { showToast('Out of demo stock — restock in Shop Owner tab!'); return; }
-      state.cart[id] = inCart + 1;
-      document.getElementById('receipt-box').classList.add('hidden');
-      render();
-    }
-
-    function decCart(id) {
-      if (!state.cart[id]) return;
-      state.cart[id] -= 1;
-      if (state.cart[id] <= 0) delete state.cart[id];
-      render();
-    }
-
-    function completeSale() {
-      const entries = Object.entries(state.cart);
-      if (!entries.length) { showToast(I18N[lang].emptyCart); return; }
-      let total = 0;
-      let count = 0;
-      const lines = [];
-      entries.forEach(([id, qty]) => {
-        const sku = state.skus.find((s) => s.id === id);
-        if (sku) {
-          sku.stock = Math.max(0, sku.stock - qty);
-          total += sku.price * qty;
-          count += qty;
-          lines.push(`${qty}x ${sku.name} — ${fmtNaira(sku.price * qty)}`);
-        }
+    function setTab(t) {
+      activeTab = t;
+      ['sales','stock','credit','reports','help','settings'].forEach((k) => {
+        document.getElementById('tab-' + k).classList.toggle('hidden', k !== t);
+        document.getElementById('bn-' + k).classList.toggle('active', k === t);
       });
-      const rcp = 'RCP-' + Math.floor(1050 + Math.random() * 8900);
-      const method = document.getElementById('pay-method').value;
-      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      state.sales.unshift({ id: rcp, total, method, items: count, time });
-      state.cart = {};
-
-      const box = document.getElementById('receipt-box');
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div style="color:#34d399;font-weight:800;margin-bottom:4px;">✓ DIGITAL RECEIPT ${rcp} (${method})</div>
-        <div>${lines.join('<br/>')}</div>
-        <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;font-weight:800;">TOTAL PAID: ${fmtNaira(total)} &bull; ${time}</div>
-      `;
       render();
-      showToast('Sale ' + rcp + ' recorded & stock updated!');
     }
 
-    function restockSku(id) {
-      const sku = state.skus.find((s) => s.id === id);
-      if (sku) { sku.stock += 10; render(); showToast('+10 added to ' + sku.name); }
+    function addUnit(prodId, unitIdx) {
+      const prod = state.products.find((p) => p.id === prodId);
+      if (!prod || prod.stock <= 0) { showToast('Out of stock — restock in Stock tab'); return; }
+      const u = prod.units[unitIdx];
+      const existing = state.cart.find((c) => c.prodId === prodId && c.unitLbl === u.lbl);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ prodId, name: prod.name, unitLbl: u.lbl, price: u.p, baseDeduct: u.q, costShare: Math.round(prod.cost * u.q), qty: 1 });
+      render();
+    }
+    function quickCustomItem() {
+      state.cart.push({ prodId: null, name: 'Custom Counter Item', unitLbl: 'Unit', price: 1500, baseDeduct: 0, costShare: 1100, qty: 1 });
+      render();
+      showToast('+ Quick Item (₦1,500) added to cart');
+    }
+    function clearCart() { state.cart = []; discount = 0; render(); }
+
+    function openCheckout() {
+      discount = 0; setPay('cash');
+      document.getElementById('co-cust').value = '';
+      renderCheckout();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+    function closeCheckout() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function applyDiscount(d) { discount = d; renderCheckout(); }
+    function setPay(m) {
+      payMethod = m;
+      ['cash','transfer','pos','credit'].forEach((k) => {
+        const el = document.getElementById('pm-' + k);
+        el.className = 'pay-btn' + (k === m ? (k === 'credit' ? ' credit-active' : ' active') : '');
+      });
+      renderCheckout();
+    }
+
+    function renderCheckout() {
+      const sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const total = Math.max(0, sub - discount);
+      document.getElementById('co-title').textContent = `Items in Cart (${state.cart.reduce((s,c)=>s+c.qty,0)})`;
+      document.getElementById('co-items').innerHTML = state.cart.map((c, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">
+          <div><strong>${c.name}</strong> <span class="badge b-em">${c.unitLbl}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="btn-ghost" style="padding:2px 7px;" onclick="chgQty(${idx},-1)">−</button>
+            <strong>${c.qty}</strong>
+            <button type="button" class="btn-ghost" style="padding:2px 7px;" onclick="chgQty(${idx},1)">+</button>
+            <strong style="min-width:60px;text-align:right;">${fmt(c.price * c.qty)}</strong>
+          </div>
+        </div>`).join('');
+      document.getElementById('co-total').textContent = fmt(total) + (discount ? ` (Saved ${fmt(discount)})` : '');
+      const btn = document.getElementById('co-submit');
+      if (payMethod === 'credit' && userRole === 'staff') {
+        btn.style.background = '#d97706';
+        btn.textContent = `Request Owner Credit Approval (${fmt(total)})`;
+      } else {
+        btn.style.background = payMethod === 'credit' ? '#9f1239' : '#047857';
+        btn.textContent = `Confirm & Save Sale (${fmt(total)})`;
+      }
+    }
+    function chgQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      if (!state.cart.length) { closeCheckout(); render(); return; }
+      renderCheckout(); render();
+    }
+
+    function confirmSale() {
+      const sub = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const total = Math.max(0, sub - discount);
+      const cost = state.cart.reduce((s, c) => s + c.costShare * c.qty, 0);
+      const profit = Math.max(0, total - cost);
+      const customer = document.getElementById('co-cust').value.trim() || 'Walk-in Customer';
+
+      if (payMethod === 'credit' && userRole === 'staff') {
+        state.pendingCreditReqs.unshift({
+          id: 'CRQ-' + Math.floor(100 + Math.random() * 899),
+          customer, total, items: state.cart.map(c => `${c.qty}x ${c.name} (${c.unitLbl})`).join(', ')
+        });
+        state.cart = []; discount = 0; closeCheckout(); render();
+        showToast('📨 Credit Approval Request sent to Shop Owner (Switch to Owner → Credit)!');
+        return;
+      }
+
+      // Deduct stock
+      state.cart.forEach((c) => {
+        const p = state.products.find((x) => x.id === c.prodId);
+        if (p) p.stock = Math.max(0, Math.round((p.stock - c.baseDeduct * c.qty) * 10) / 10);
+      });
+      const rcpId = 'M360-' + Math.floor(1050 + Math.random() * 8900);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const itemsCopy = [...state.cart];
+      state.sales.unshift({ id: rcpId, total, profit, method: payMethod, customer, items: itemsCopy.reduce((a,b)=>a+b.qty,0), time });
+      if (payMethod === 'credit') {
+        state.debts.unshift({ id: 'DB-' + Math.floor(10+Math.random()*89), customer, amount: total, paid: 0, status: 'Unpaid', due: 'In 7 Days' });
+      }
+      state.cart = []; discount = 0; closeCheckout(); render();
+
+      // Open Thermal Receipt Modal
+      document.getElementById('receipt-body').innerHTML = `
+        <div style="text-align:center;">
+          <strong style="font-size:14px;">SHAGON KASUWA (DEMO)</strong><br/>
+          Sabon Gari Market, Kano<br/>
+          Receipt #${rcpId} &bull; ${time}
+        </div>
+        <div class="dashed"></div>
+        ${itemsCopy.map(c => `<div style="display:flex;justify-content:space-between;"><span>${c.qty}x ${c.name} (${c.unitLbl})</span><strong>${fmt(c.price*c.qty)}</strong></div>`).join('')}
+        <div class="dashed"></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#047857;"><span>TOTAL AMOUNT</span><span>${fmt(total)}</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:3px;"><span>Payment</span><span>${payMethod.toUpperCase()}</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Customer</span><span>${customer}</span></div>
+        ${userRole === 'owner' ? `<div style="display:flex;justify-content:space-between;color:#047857;margin-top:3px;"><span>Est. Profit (Owner)</span><span>+${fmt(profit)}</span></div>` : ''}
+        <div class="dashed"></div>
+        <div style="text-align:center;font-size:10.5px;">${lang === 'ha' ? 'Mun gode da kasuwanci! Allah ya bada sa’a.' : 'Thank you for your patronage!'}</div>
+      `;
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+    function closeReceipt() { document.getElementById('receipt-modal').classList.add('hidden'); }
+
+    function restock(id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) { p.stock += 10; render(); showToast('+10 units restocked to ' + p.name); }
+    }
+    function approveCreditReq(id, ok) {
+      const idx = state.pendingCreditReqs.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const req = state.pendingCreditReqs.splice(idx, 1)[0];
+      if (ok) {
+        state.debts.unshift({ id: 'DB-' + Math.floor(10+Math.random()*89), customer: req.customer, amount: req.total, paid: 0, status: 'Unpaid', due: 'Approved Today' });
+        showToast('✓ Credit approved & logged in Bashi Ledger');
+      } else showToast('Credit request declined');
+      render();
+    }
+    function payDebt(id) {
+      const d = state.debts.find(x => x.id === id);
+      if (!d) return;
+      d.paid = d.amount; d.status = 'Fully Paid';
+      render();
+      showToast('✓ Full Bashi payment recorded for ' + d.customer);
     }
 
     function render() {
-      document.getElementById('sku-grid').innerHTML = state.skus.map((s) => `
-        <button type="button" class="sku-card" onclick="addToCart('${s.id}')">
-          <div style="font-weight:700;font-size:12px;">${s.name}</div>
-          <div class="sku-price">${fmtNaira(s.price)}</div>
-          <div class="sku-stock ${s.stock <= 5 ? 'low-stock' : ''}">Stock: ${s.stock} ${s.stock <= 5 ? '(Low!)' : ''}</div>
-        </button>
-      `).join('');
+      const isOwner = userRole === 'owner';
+      document.getElementById('h-role-pill').textContent = isOwner ? (lang==='ha'?'Mai Shago':'Owner') : (lang==='ha'?'Yaron Shago':'Staff');
+      document.getElementById('h-role-pill').className = 'badge ' + (isOwner ? 'b-em' : 'b-am');
+      document.getElementById('h-switch-role').textContent = isOwner ? (lang==='ha'?'Yaron Shago':'Sales Boy') : (lang==='ha'?'Mai Shago':'Owner Mode');
+      document.getElementById('staff-shift-strip').classList.toggle('hidden', isOwner);
+      document.getElementById('ni-rep').textContent = isOwner ? '📊' : '🔒';
 
-      const entries = Object.entries(state.cart);
-      let total = 0;
-      if (!entries.length) {
-        document.getElementById('cart-list').innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px 0;">${I18N[lang].emptyCart}</div>`;
-      } else {
-        document.getElementById('cart-list').innerHTML = entries.map(([id, qty]) => {
-          const s = state.skus.find((x) => x.id === id);
-          total += s.price * qty;
-          return `
-            <div class="cart-row">
-              <span><strong>${qty}×</strong> ${s.name}</span>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <strong>${fmtNaira(s.price * qty)}</strong>
-                <button type="button" class="btn-outline" style="padding:2px 7px;" onclick="decCart('${id}')">−</button>
+      // Categories
+      const cats = ['All', 'Provisions', 'Grains & Foodstuffs', 'Drinks & Beverages', 'Spices & Cooking'];
+      document.getElementById('cat-strip').innerHTML = cats.map(c =>
+        `<button type="button" class="cat-pill ${activeCat===c?'active':''}" onclick="activeCat='${c}';render()">${c}</button>`
+      ).join('');
+
+      // Product Grid
+      const q = (document.getElementById('pos-search').value || '').toLowerCase();
+      const filtered = state.products.filter(p => (activeCat === 'All' || p.cat === activeCat) && (p.name.toLowerCase().includes(q) || p.nameHa.toLowerCase().includes(q)));
+      document.getElementById('prod-grid').innerHTML = filtered.map(p => {
+        const isLow = p.stock <= p.min;
+        const displayName = lang === 'ha' ? p.nameHa : p.name;
+        const subName = lang === 'ha' ? p.name : p.cat;
+        return `
+          <div class="prod-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+                <span style="font-size:15px;">📦</span>
+                <span class="badge ${p.stock<=0?'b-ro':isLow?'b-am':'b-em'}">${p.stock} ${lang==='ha'?'shago':'left'}</span>
               </div>
-            </div>`;
-        }).join('');
-      }
-      document.getElementById('cart-total').textContent = fmtNaira(total);
+              <div style="font-weight:800;font-size:12px;">${displayName}</div>
+              <div style="font-size:10px;color:var(--muted);">${subName}</div>
+            </div>
+            <div>
+              <div style="font-size:9.5px;font-weight:700;color:var(--muted);margin-bottom:3px;">${lang==='ha'?"Nau'in Awo:":'Multi-Unit Quick Add:'}</div>
+              <div class="unit-grid">
+                ${p.units.map((u, idx) => `<button type="button" class="unit-btn" onclick="addUnit('${p.id}',${idx})"><span>${u.lbl}</span><strong>${fmt(u.p)}</strong></button>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
 
-      // Owner KPIs
-      const rev = state.sales.reduce((sum, x) => sum + x.total, 0);
-      const lowCount = state.skus.filter((s) => s.stock <= 5).length;
-      document.getElementById('kpi-sales').textContent = fmtNaira(rev);
-      document.getElementById('kpi-tx').textContent = state.sales.length;
-      document.getElementById('kpi-low').textContent = lowCount;
+      // Sticky Cart Bar
+      const cCount = state.cart.reduce((s,c)=>s+c.qty,0);
+      const cTotal = state.cart.reduce((s,c)=>s+c.price*c.qty,0);
+      document.getElementById('sticky-cart').classList.toggle('hidden', cCount === 0 || activeTab !== 'sales');
+      document.getElementById('sc-count').textContent = `${cCount} item${cCount===1?'':'s'}`;
+      document.getElementById('sc-total').textContent = fmt(cTotal);
 
-      document.getElementById('owner-stock-list').innerHTML = state.skus.map((s) => `
-        <div class="cart-row">
+      // Inventory Tab
+      const lowItems = state.products.filter(p => p.stock <= p.min);
+      const stockVal = state.products.reduce((s,p) => s + p.stock * p.units[0].p, 0);
+      document.getElementById('inv-total').textContent = state.products.length;
+      document.getElementById('inv-val').textContent = fmt(stockVal);
+      document.getElementById('inv-low').textContent = lowItems.length;
+      document.getElementById('inv-low-pill').textContent = lowItems.length + ' Low';
+      document.getElementById('nb-low').textContent = lowItems.length || '';
+
+      document.getElementById('inv-list').innerHTML = state.products.map(p => {
+        const pct = Math.min(100, Math.round((p.stock / 25) * 100));
+        const fillCol = p.stock <= 3 ? '#ef4444' : p.stock <= p.min ? '#f97316' : '#10b981';
+        const profitPerUnit = p.units[0].p - p.cost;
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+              <div>
+                <strong>${lang==='ha'?p.nameHa:p.name}</strong>
+                <span class="badge ${p.stock<=p.min?'b-am':'b-em'}" style="margin-left:4px;">${p.stock} ${p.units[0].lbl}s</span>
+                ${isOwner ? `<span class="badge b-em" style="margin-left:4px;">+${fmt(profitPerUnit)} Profit/Unit</span>` : ''}
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Sell: ${fmt(p.units[0].p)} ${isOwner ? `&bull; Wholesale Cost: ${fmt(p.cost)}` : ''} &bull; Alert ≤ ${p.min}</div>
+              </div>
+              <button type="button" class="btn-navy" onclick="restock('${p.id}')">+10 Restock</button>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${fillCol};"></div></div>
+          </div>`;
+      }).join('');
+
+      // Credit Ledger Tab
+      const activeDebts = state.debts.filter(d => d.status !== 'Fully Paid');
+      const owedSum = activeDebts.reduce((s,d) => s + (d.amount - d.paid), 0);
+      document.getElementById('cr-owed').textContent = fmt(owedSum);
+      document.getElementById('cr-pending').textContent = state.pendingCreditReqs.length;
+      document.getElementById('nb-cr').textContent = (activeDebts.length + state.pendingCreditReqs.length) || '';
+
+      document.getElementById('credit-approvals-box').innerHTML = state.pendingCreditReqs.length ? `
+        <div class="card" style="border-color:#f59e0b;background:rgba(245,158,11,0.08);">
+          <strong style="font-size:12.5px;color:#b45309;">⏳ Pending Sales Boy Credit Approvals (${state.pendingCreditReqs.length})</strong>
+          ${state.pendingCreditReqs.map(r => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <div><strong>${r.customer}</strong> &bull; ${fmt(r.total)}<div style="font-size:11px;color:var(--muted);">${r.items}</div></div>
+              ${isOwner
+                ? `<div style="display:flex;gap:5px;"><button type="button" class="btn-em" style="padding:5px 9px;font-size:11px;" onclick="approveCreditReq('${r.id}',true)">Approve</button><button type="button" class="btn-ghost" onclick="approveCreditReq('${r.id}',false)">Decline</button></div>`
+                : `<span class="badge b-am">Awaiting Owner PIN</span>`}
+            </div>`).join('')}
+        </div>` : '';
+
+      document.getElementById('credit-list').innerHTML = state.debts.map(d => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;">
           <div>
-            <strong>${s.name}</strong>
-            <div style="font-size:11px;color:var(--muted);">${fmtNaira(s.price)} &bull; <span class="${s.stock <= 5 ? 'low-stock' : ''}">Qty: ${s.stock}</span></div>
+            <strong>${d.customer}</strong> <span class="badge ${d.status==='Fully Paid'?'b-em':'b-ro'}">${d.status}</span>
+            <div style="font-size:11px;color:var(--muted);">Balance: ${fmt(d.amount - d.paid)} &bull; Due: ${d.due}</div>
           </div>
-          <button type="button" class="btn-outline" style="color:#065f46;border-color:#a7f3d0;" onclick="restockSku('${s.id}')">+10 Restock</button>
-        </div>
-      `).join('');
+          ${d.status !== 'Fully Paid' ? `<button type="button" class="btn-em" style="padding:5px 10px;font-size:11px;" onclick="payDebt('${d.id}')">Record Payment</button>` : ''}
+        </div>`).join('');
 
-      document.getElementById('owner-tx-list').innerHTML = state.sales.map((t) => `
-        <div class="cart-row">
-          <span><strong>${t.id}</strong> &bull; ${t.items} items (${t.method})</span>
-          <strong style="color:var(--emerald-dark)">${fmtNaira(t.total)}</strong>
+      // Reports Tab (Owner 6 KPIs vs Staff Redacted)
+      const totRev = state.sales.reduce((s,x)=>s+x.total,0);
+      const totProf = state.sales.reduce((s,x)=>s+x.profit,0);
+      const totCash = state.sales.filter(x=>x.method!=='credit').reduce((s,x)=>s+x.total,0);
+      const totCred = state.sales.filter(x=>x.method==='credit').reduce((s,x)=>s+x.total,0);
+      document.getElementById('reports-body').innerHTML = isOwner ? `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div><strong style="font-size:14px;">Business Reports &amp; Profit Ledger</strong><div style="font-size:11px;color:var(--muted);">Owner Full Access Unlocked</div></div>
+          <span class="badge b-em">Mai Shago (Owner)</span>
         </div>
-      `).join('');
+        <div class="kpi-2">
+          <div class="kpi-box"><strong>${fmt(totRev)}</strong><span>Total Sales Revenue (${state.sales.length})</span></div>
+          <div class="kpi-box"><strong style="color:#047857;">${fmt(totCash)}</strong><span>Cash / Transfer Collected</span></div>
+          <div class="kpi-box"><strong style="color:#b45309;">${fmt(totCred)}</strong><span>Credit Issued (Bikii)</span></div>
+          <div class="kpi-box"><strong style="color:#047857;">+${fmt(totProf)}</strong><span>Total Net Profit (${totRev?Math.round(totProf/totRev*100):0}% margin)</span></div>
+        </div>
+        <div class="card">
+          <strong style="font-size:13px;">Detailed Sales Ledger</strong>
+          ${state.sales.map(s => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;"><span><strong>${s.id}</strong> &bull; ${s.customer} (${s.method})</span><strong style="color:#047857;">${fmt(s.total)} <span style="font-size:10.5px;">(+${fmt(s.profit)})</span></strong></div>`).join('')}
+        </div>`
+      : `
+        <div class="card" style="text-align:center;padding:24px;">
+          <div style="font-size:28px;margin-bottom:6px;">🔒</div>
+          <strong style="font-size:15px;">Financial Margins Redacted (Sales Boy Mode)</strong>
+          <p style="font-size:12px;color:var(--muted);margin:6px 0 12px;">In Market 360, profit margins and wholesale cost reports are strictly locked to Shop Owner (Mai Shago). Switch to Owner Mode to view full financials.</p>
+          <button type="button" class="btn-em" onclick="switchRole()">🔑 Unlock with Owner Mode</button>
+        </div>`;
     }
 
-    function resetDemo() {
-      state = initData();
-      document.getElementById('receipt-box').classList.add('hidden');
-      render();
-      showToast('Demo store reset cleanly');
-    }
-
-    state = initData();
+    function resetDemo() { state = initState(); render(); showToast('Market 360 Sandbox reset'); }
+    state = initState();
     setLang('en');
   </script>
 </body>

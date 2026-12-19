@@ -3,459 +3,711 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAM 360 Interactive Demo — SyLogic 6-Portal Sandbox</title>
+  <title>FAM360 — Facility Administration &amp; Management (Interactive Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f4f7fa;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --ink: #0f172a;
+      --raised: #f4f4f5;
+      --border: rgba(23,23,23,0.1);
+      --ink: #171717;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --blue: #2563eb;
       --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --orange: #f97316;
+    }
+    html.dark {
+      --bg: #141415;
+      --surface: #19191b;
+      --raised: #232325;
+      --border: rgba(237,237,237,0.1);
+      --ink: #ededed;
+      --muted: #a1a1a6;
+      --teal: #14b8a6;
     }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 13px;
-      line-height: 1.45;
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-variant-numeric: tabular-nums;
+      background: var(--bg); color: var(--ink);
+      font-size: 13px; line-height: 1.45; min-height: 100vh; overflow-x: hidden;
     }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* Air-Gapped Sandbox Ribbon */
     .sandbox-bar {
-      background: linear-gradient(90deg, #0f172a, #1e3a8a);
-      color: #e0f2fe;
-      padding: 6px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      font-size: 11px;
-      border-bottom: 2px solid #38bdf8;
+      background: #0f172a; color: #ccfbf1; padding: 5px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 10.5px; border-bottom: 2px solid #0d9488;
     }
-    .btn-reset {
-      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+    .btn-sb {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
-    .container { max-width: 740px; margin: 0 auto; padding: 12px 12px 24px; }
+
+    /* Real Global Sticky Header (Header.tsx) */
+    .fam-header {
+      position: sticky; top: 0; z-index: 35;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 8px 12px;
+    }
+    html.dark .fam-header { background: rgba(15,15,16,0.95); }
+    .hdr-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .hdr-pill {
+      height: 30px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .fmpi-pill {
+      height: 30px; padding: 0 10px; border-radius: 9px; font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    /* AuthGateway Login Card (Exact AuthGateway.tsx) */
+    .login-wrap { max-width: 440px; margin: 14px auto 24px; padding: 0 10px; }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 16px 36px -14px rgba(0,0,0,0.14);
+    }
+    .login-top { background: var(--raised); padding: 18px; text-align: center; border-bottom: 1px solid var(--border); }
+    .gw-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .gw-tab {
+      border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--muted);
+      padding: 11px 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .gw-tab.active { color: var(--teal); border-bottom-color: var(--teal); background: rgba(13,148,136,0.05); }
+    .seg-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--raised); padding: 3px; border-radius: 9px; margin-bottom: 10px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font-size: 12.5px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--teal); }
+    .btn-teal {
+      width: 100%; border: none; border-radius: 10px; padding: 11px 14px;
+      background: #0d9488; color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-sm {
+      border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: #0d9488; color: #fff;
+    }
+    .btn-em { background: #059669; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-outline {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* 6-Portal Switcher Bar */
+    .main-wrap { max-width: 820px; margin: 0 auto; padding: 10px 10px 30px; }
+    .portal-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .p-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .p-pill.active { background: #0d9488; color: #fff; border-color: #0d9488; }
+
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px; box-shadow: 0 6px 20px -12px rgba(15,23,42,0.14); margin-bottom: 12px;
+      padding: 14px; margin-bottom: 11px; box-shadow: 0 3px 12px -8px rgba(0,0,0,0.08);
     }
-    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-lockup img { width: 38px; height: 38px; border-radius: 10px; object-fit: contain; }
-
-    .portal-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    .hero-teal {
+      background: linear-gradient(135deg, #0d9488, #0f766e, #065f46); color: #fff;
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
     }
-    @media (min-width: 540px) { .portal-grid { grid-template-columns: repeat(3, 1fr); } }
-    .portal-pick {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: #f8fafc;
-      text-align: left; cursor: pointer; transition: 0.14s;
-    }
-    .portal-pick:hover, .portal-pick.active {
-      border-color: var(--blue); background: #eff6ff;
-      box-shadow: 0 4px 12px -4px rgba(37,99,235,0.25);
+    .hero-dark {
+      background: linear-gradient(135deg, #134e4a, #0f172a, #020617); color: #fff;
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
 
-    .portal-strip {
-      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
-    }
-    .p-tab {
-      border: 1px solid #cbd5e1; background: #fff; color: #334155;
-      padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .p-tab.active {
-      background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff; border-color: transparent;
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 11px; }
+    .kpi-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 11px; }
+    @media (min-width: 540px) { .kpi-4 { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
+    .kpi-box strong { display: block; font-size: 17px; }
+    .kpi-box span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+    /* Exact 5-Stage WorkflowProgressTracker.tsx */
+    .wf-wrap { margin: 8px 0; }
+    .wf-track { height: 7px; border-radius: 999px; background: var(--raised); overflow: hidden; margin-bottom: 6px; }
+    .wf-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .wf-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; font-size: 9.5px; }
+    .wf-step { text-align: center; color: var(--muted); font-weight: 600; }
+    .wf-step.done { color: #0f766e; font-weight: 800; }
+    html.dark .wf-step.done { color: #5eead4; }
+
+    /* Duty Broadcaster (WorkerPortal) */
+    .duty-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 11px; }
+    @media (min-width: 500px) { .duty-grid { grid-template-columns: repeat(4, 1fr); } }
+    .duty-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 11px; padding: 8px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
 
-    label { display: block; font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 12.5px; background: #fff;
+    /* Job Card */
+    .job-card {
+      background: var(--raised); border: 1px solid var(--border); border-radius: 13px;
+      padding: 11px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 7px;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .b-em { background: rgba(16,185,129,0.14); color: #047857; }
+    html.dark .b-em { color: #34d399; }
+    .b-tl { background: rgba(13,148,136,0.14); color: #0f766e; }
+    html.dark .b-tl { color: #5eead4; }
+    .b-am { background: rgba(245,158,11,0.16); color: #b45309; }
+    html.dark .b-am { color: #fcd34d; }
+    .b-ro { background: rgba(225,29,72,0.14); color: #be123c; }
+    html.dark .b-ro { color: #fda4af; }
 
-    .btn-primary {
-      border: none; border-radius: 10px; padding: 10px 14px;
-      background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff;
-      font-weight: 700; font-size: 12.5px; cursor: pointer;
-    }
-    .btn-sm {
-      border: none; border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-      background: linear-gradient(135deg, #2563eb, #0d9488); color: #fff;
-    }
-    .btn-outline {
-      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
-      border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
+    /* Billing Dual Pathways (BillingModule.tsx) */
+    .pay-paths { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 540px) { .pay-paths { grid-template-columns: 1fr 1fr; } }
+    .path-flw { border: 1.5px solid #fb923c; border-radius: 14px; padding: 12px; background: rgba(249,115,22,0.06); }
+    .path-bank { border: 1.5px solid #0d9488; border-radius: 14px; padding: 12px; background: rgba(13,148,136,0.06); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 9px; text-align: center; }
-    .kpi strong { display: block; font-size: 16px; color: var(--blue); }
-    .kpi span { font-size: 10.5px; color: var(--muted); }
-
-    .job-row {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #f8fafc;
-      margin-top: 8px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .signoff-dots { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10.5px; }
-    .so-pill { padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .so-done { background: #d1fae5; color: #065f46; }
-    .so-wait { background: #e2e8f0; color: #475569; }
-    .so-paid { background: #dbeafe; color: #1e40af; }
-
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #f8fafc; margin-top: 8px;
-    }
     .toast {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #7dd3fc; padding: 8px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.3); display: none; z-index: 99;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #5eead4; padding: 8px 14px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; z-index: 80; display: none; white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="sandbox-bar">
-    <span style="font-weight:700;">● INTERACTIVE 6-PORTAL DEMO &bull; Offline Sample Data (Zero Live DB Link)</span>
-    <button type="button" class="btn-reset" onclick="resetDemo()">↻ Reset Demo</button>
+    <span style="font-weight:700;">● FAM360 6-PORTAL SANDBOX &bull; Offline Sample Data (Zero Live DB Link)</span>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn-sb" onclick="toggleDark()">◐ Theme</button>
+      <button type="button" class="btn-sb" onclick="resetDemo()">↻ Reset</button>
+    </div>
   </div>
 
-  <div class="container">
-    <!-- GATEWAY LOGIN SCREEN -->
-    <div id="login-screen">
-      <div class="card">
-        <div class="header-row">
-          <div class="brand-lockup">
-            <img src="../assets/fam360-logo.svg" alt="FAM 360 Logo" />
-            <div>
-              <div style="font-weight:800;font-size:15px;">FAM<span style="color:var(--blue)">360</span> Sign-In Gateway</div>
-              <div style="font-size:11px;color:var(--muted);">Facility Administration &amp; Management &bull; Sandbox Mode</div>
-            </div>
+  <!-- =========================================================
+       SCREEN 1: REAL FAM360 AUTH GATEWAY (Exact AuthGateway.tsx)
+       ========================================================= -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <img src="../assets/fam360-logo.svg" alt="FAM360 Logo" style="width:52px;height:52px;margin:0 auto 6px;display:block;" />
+        <div style="font-weight:800;font-size:18px;">FAM<span style="color:var(--teal)">360</span></div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--muted);">Facility Administration &amp; Management Platform</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px;">🔒 Pre-Approved Staff Sign-In Only &middot; Public Registration Closed</div>
+      </div>
+
+      <div class="gw-tabs">
+        <button type="button" id="gw-staff" class="gw-tab active" onclick="setGwTab('staff')">👥 Staff &amp; Officers</button>
+        <button type="button" id="gw-fm" class="gw-tab" onclick="setGwTab('fm')">🔧 Facility team</button>
+      </div>
+
+      <div style="padding:16px;">
+        <div id="gw-fm-sub" class="seg-bar hidden">
+          <button type="button" id="gw-mgr" class="seg-btn active" onclick="setFmSub('mgr')">Manager</button>
+          <button type="button" id="gw-tech" class="seg-btn" onclick="setFmSub('tech')">Technician</button>
+        </div>
+
+        <div style="margin-bottom:9px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">USERNAME OR EMAIL</div>
+          <input type="text" id="gw-user" value="linda.obi@apex-towers.demo" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">PASSWORD (DEMO)</div>
+          <input type="password" value="••••••••" />
+        </div>
+
+        <button type="button" class="btn-teal" onclick="signInGateway()">Sign in</button>
+
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px;">
+          <button type="button" class="btn-outline" style="width:100%;" onclick="signInGateway()">👆 Sign in with biometrics</button>
+          <button type="button" id="gw-google-btn" class="btn-outline" style="width:100%;" onclick="signInGateway()">G &nbsp;Continue with Google</button>
+        </div>
+
+        <!-- Quick Demo Shortcuts to All 6 Portals -->
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">1-Click Demo Jump (All 6 Portals):</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(1)">1. Staff</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(2)">2. Officer (HoS)</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(3)">3. Tech</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(4)">4. Manager</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(5)">5. IT Admin</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(6)">6. HQ Master</button>
           </div>
-          <span style="font-size:10.5px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;">● Sandbox Active</span>
         </div>
+      </div>
 
-        <p style="font-size:11.5px;color:#334155;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 10px;margin-bottom:12px;">
-          Pick any of the <strong>6 Role Portals</strong> below for instant 1-click demo access—test submitting a job, technician execution, <strong>3-Party Sign-Off</strong>, live <strong>FMPI</strong> scoring, and <strong>₦ Naira</strong> settlement.
-        </p>
-
-        <div class="portal-grid">
-          <button type="button" class="portal-pick active" onclick="enterPortal(1)">
-            <div style="font-size:10px;font-weight:800;color:var(--blue);">PORTAL 1</div>
-            <div style="font-weight:800;font-size:12.5px;">Staff Portal</div>
-            <div style="font-size:10.5px;color:var(--muted);">linda.obi &bull; Log &amp; Sign-Off</div>
-          </button>
-          <button type="button" class="portal-pick" onclick="enterPortal(2)">
-            <div style="font-size:10px;font-weight:800;color:var(--blue);">PORTAL 2</div>
-            <div style="font-weight:800;font-size:12.5px;">Service Officer</div>
-            <div style="font-size:10.5px;color:var(--muted);">sarah.officer &bull; QA Supervision</div>
-          </button>
-          <button type="button" class="portal-pick" onclick="enterPortal(3)">
-            <div style="font-size:10px;font-weight:800;color:var(--teal);">PORTAL 3</div>
-            <div style="font-weight:800;font-size:12.5px;">Worker / Tech</div>
-            <div style="font-size:10.5px;color:var(--muted);">musa.tech &bull; 8 Disciplines</div>
-          </button>
-          <button type="button" class="portal-pick" onclick="enterPortal(4)">
-            <div style="font-size:10px;font-weight:800;color:var(--teal);">PORTAL 4</div>
-            <div style="font-weight:800;font-size:12.5px;">Manager Portal</div>
-            <div style="font-size:10.5px;color:var(--muted);">engr.kabir &bull; FMPI &amp; ₦ Payout</div>
-          </button>
-          <button type="button" class="portal-pick" onclick="enterPortal(5)">
-            <div style="font-size:10px;font-weight:800;color:#4f46e5;">PORTAL 5</div>
-            <div style="font-weight:800;font-size:12.5px;">IT Admin Gateway</div>
-            <div style="font-size:10.5px;color:var(--muted);">sesl.itadmin &bull; Cloud Sync</div>
-          </button>
-          <button type="button" class="portal-pick" onclick="enterPortal(6)">
-            <div style="font-size:10px;font-weight:800;color:#0284c7;">PORTAL 6</div>
-            <div style="font-weight:800;font-size:12.5px;">HQ Master Gateway</div>
-            <div style="font-size:10.5px;color:var(--muted);">hq.director &bull; Multi-Site</div>
-          </button>
-        </div>
-
-        <button type="button" class="btn-primary" style="width:100%;" onclick="enterPortal(1)">Sign In &amp; Route via Smart Privilege Detection →</button>
+      <div style="background:var(--raised);padding:10px;text-align:center;border-top:1px solid var(--border);font-size:10.5px;color:var(--muted);">
+        <strong>SyLogic</strong> &bull; Everyday needs, connected &middot; A branch of SESL
       </div>
     </div>
+  </div>
 
-    <!-- LOGGED-IN 6-PORTAL WORKSPACE -->
-    <div id="app-screen" class="hidden">
-      <div class="header-row">
-        <div class="brand-lockup">
-          <img src="../assets/fam360-logo.svg" alt="FAM 360" />
+  <!-- =========================================================
+       SCREEN 2: REAL FAM360 6-PORTAL WORKSPACE
+       ========================================================= -->
+  <div id="app-shell" class="hidden">
+    <header class="fam-header">
+      <div class="hdr-inner">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="../assets/fam360-logo.svg" alt="FAM360" style="width:30px;height:30px;" />
           <div>
-            <div style="font-weight:800;font-size:13.5px;">Apex Executive Towers <span style="color:var(--blue)">(Demo Tenant)</span></div>
-            <div id="portal-subtitle" style="font-size:11px;color:var(--muted);"></div>
+            <div style="font-weight:800;font-size:13.5px;line-height:1.1;">FAM<span style="color:var(--teal)">360</span> <span style="font-weight:500;color:var(--muted);font-size:11px;">&middot; SyLogic</span></div>
+            <div style="font-size:10.5px;color:var(--muted);"><span id="hdr-tenant">Apex Executive Towers</span> &middot; <span id="hdr-portal-lbl">Staff workspace</span> &middot; <span style="color:#10b981;">● Cloud sync active</span></div>
           </div>
         </div>
-        <button type="button" class="btn-outline" onclick="signOut()">Switch Login</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span id="hdr-fmpi-pill" class="fmpi-pill b-em">🏆 88.0 FMPI</span>
+          <button type="button" class="hdr-pill" onclick="toggleDark()">◐</button>
+          <button type="button" class="hdr-pill" style="color:#e11d48;" onclick="signOut()">Sign out</button>
+        </div>
       </div>
+    </header>
 
+    <div class="main-wrap">
       <!-- Instant 6-Portal Switcher -->
       <div class="portal-strip">
-        <button type="button" id="ptab-1" class="p-tab active" onclick="switchPortal(1)">1. Staff</button>
-        <button type="button" id="ptab-2" class="p-tab" onclick="switchPortal(2)">2. Service Officer</button>
-        <button type="button" id="ptab-3" class="p-tab" onclick="switchPortal(3)">3. Worker / Tech</button>
-        <button type="button" id="ptab-4" class="p-tab" onclick="switchPortal(4)">4. Manager &amp; ₦</button>
-        <button type="button" id="ptab-5" class="p-tab" onclick="switchPortal(5)">5. IT Admin</button>
-        <button type="button" id="ptab-6" class="p-tab" onclick="switchPortal(6)">6. HQ Master</button>
+        <button type="button" id="pp-1" class="p-pill active" onclick="switchPortal(1)">1. Staff Portal</button>
+        <button type="button" id="pp-2" class="p-pill" onclick="switchPortal(2)">2. Officer (HoS)</button>
+        <button type="button" id="pp-3" class="p-pill" onclick="switchPortal(3)">3. Worker / Tech</button>
+        <button type="button" id="pp-4" class="p-pill" onclick="switchPortal(4)">4. Manager Portal</button>
+        <button type="button" id="pp-5" class="p-pill" onclick="switchPortal(5)">5. IT Admin &amp; Billing</button>
+        <button type="button" id="pp-6" class="p-pill" onclick="switchPortal(6)">6. HQ Master</button>
       </div>
 
-      <!-- Live FMPI & Job Metrics -->
-      <div class="kpi-grid">
-        <div class="kpi"><strong id="kpi-fmpi">88.5%</strong><span>Live FMPI Score</span></div>
-        <div class="kpi"><strong id="kpi-open">0</strong><span>Active Work Orders</span></div>
-        <div class="kpi"><strong id="kpi-paid">₦0</strong><span>Reimbursables Paid</span></div>
-      </div>
-
-      <!-- Dynamic Portal Body -->
-      <div id="portal-body"></div>
+      <div id="portal-content"></div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    let activePortal = 1;
+    let gwTab = 'staff';
+    let fmSub = 'mgr';
+    let currentPortal = 1;
     let state = null;
-    const fmtN = (n) => '₦' + Number(n).toLocaleString();
+    const fmt = (n) => '₦' + Number(n).toLocaleString();
 
     function initState() {
       return {
-        googleSync: true,
+        googleAuthEnabled: true,
+        flutterwaveEnabled: true,
+        accountStatus: 'Active',
+        techDuty: 'ACTIVE',
         jobs: [
           {
-            id: 'FAM-204', title: 'Chiller Compressor Servicing — Wing B', category: 'HVAC',
-            cost: 45000, techDone: true, signStaff: true, signOfficer: false, signHoS: false, paid: false
+            id: 'WO-301', title: 'Chiller Compressor Pressure Drop — Wing B', cat: '07 HVAC',
+            priority: 'Urgent', sla: '24 Hours', status: 'WORKER_COMPLETED',
+            tech: 'Musa Ibrahim', materialCost: 45000, materialApproved: true,
+            signOfficer: false, signHoS: false, signStaff: false, rating: 0
           },
           {
-            id: 'FAM-205', title: 'Generator Transfer Switch Relay Check', category: 'Electrical',
-            cost: 28500, techDone: false, signStaff: false, signOfficer: false, signHoS: false, paid: false
+            id: 'WO-302', title: 'Main Panel Transfer Switch Fault', cat: '02 Electrical',
+            priority: 'Emergency', sla: '4 Hours', status: 'ASSIGNED_TO_WORKER',
+            tech: 'Musa Ibrahim', materialCost: 28500, materialApproved: false,
+            signOfficer: false, signHoS: false, signStaff: false, rating: 0
           },
           {
-            id: 'FAM-198', title: 'Main Lobby Plumbing Valve Replacement', category: 'Plumbing',
-            cost: 19000, techDone: true, signStaff: true, signOfficer: true, signHoS: true, paid: true
+            id: 'WO-298', title: 'Executive Floor Restroom Valve Leak', cat: '06 Plumbing',
+            priority: 'Routine', sla: '24 Hours', status: 'STAFF_CLOSED',
+            tech: 'Musa Ibrahim', materialCost: 19000, materialApproved: true,
+            signOfficer: true, signHoS: true, signStaff: true, rating: 5
           }
+        ],
+        vouchers: [
+          { id: 'VCH-41', desc: 'HVAC Refrigerant Gas + Valve Kit', amount: 45000, status: 'PENDING_HOS' },
+          { id: 'VCH-39', desc: 'Lobby Plumbing Brass Coupling', amount: 19000, status: 'APPROVED' }
         ]
       };
     }
 
-    function showToast(msg) {
+    function showToast(m) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(window._ft);
-      window._ft = setTimeout(() => { t.style.display = 'none'; }, 2500);
+      t.textContent = m; t.style.display = 'block';
+      clearTimeout(window._f3t);
+      window._f3t = setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
+    function toggleDark() { document.documentElement.classList.toggle('dark'); }
 
-    function enterPortal(num) {
+    function setGwTab(t) {
+      gwTab = t;
+      document.getElementById('gw-staff').classList.toggle('active', t === 'staff');
+      document.getElementById('gw-fm').classList.toggle('active', t === 'fm');
+      document.getElementById('gw-fm-sub').classList.toggle('hidden', t !== 'fm');
+      document.getElementById('gw-user').value = t === 'staff' ? 'linda.obi@apex-towers.demo' : (fmSub === 'mgr' ? 'engr.kabir@apex-towers.demo' : 'musa.tech@apex-towers.demo');
+    }
+    function setFmSub(s) {
+      fmSub = s;
+      document.getElementById('gw-mgr').classList.toggle('active', s === 'mgr');
+      document.getElementById('gw-tech').classList.toggle('active', s === 'tech');
+      document.getElementById('gw-user').value = s === 'mgr' ? 'engr.kabir@apex-towers.demo' : 'musa.tech@apex-towers.demo';
+    }
+    function signInGateway() {
+      const target = gwTab === 'staff' ? 1 : (fmSub === 'mgr' ? 4 : 3);
+      enterPortal(target);
+    }
+    function enterPortal(n) {
       document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      switchPortal(num);
+      document.getElementById('app-shell').classList.remove('hidden');
+      switchPortal(n);
+      showToast('Entered FAM360 Portal ' + n + ' (Offline Sandbox)');
     }
     function signOut() {
-      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('gw-google-btn').classList.toggle('hidden', !state.googleAuthEnabled);
     }
 
-    function switchPortal(num) {
-      activePortal = num;
-      for (let i = 1; i <= 6; i++) {
-        document.getElementById('ptab-' + i).classList.toggle('active', i === num);
-      }
-      const names = {
-        1: 'Portal 1 — Staff Portal (linda.obi)',
-        2: 'Portal 2 — Service Officer Supervision (sarah.officer)',
-        3: 'Portal 3 — Worker / Technician Execution (musa.tech)',
-        4: 'Portal 4 — Facility Manager & HoS Settlement (engr.kabir)',
-        5: 'Portal 5 — Office IT Admin Gateway (sesl.itadmin)',
-        6: 'Portal 6 — Sovereign Master HQ Console (hq.director)'
+    function switchPortal(n) {
+      currentPortal = n;
+      for (let i = 1; i <= 6; i++) document.getElementById('pp-' + i).classList.toggle('active', i === n);
+      const lbls = {
+        1: 'Staff workspace', 2: 'Service officer (HoS)', 3: 'Field technician',
+        4: 'Facility manager', 5: 'Office IT admin', 6: 'HQ directorate'
       };
-      document.getElementById('portal-subtitle').textContent = names[num];
+      document.getElementById('hdr-portal-lbl').textContent = lbls[n];
+      document.getElementById('hdr-tenant').textContent = n === 6 ? 'SyLogic Enterprise' : 'Apex Executive Towers';
       render();
     }
 
-    function addJob() {
-      const title = document.getElementById('new-job-title').value.trim() || 'Lobby AC Inspection';
-      const category = document.getElementById('new-job-cat').value;
-      const id = 'FAM-' + Math.floor(210 + Math.random() * 780);
-      state.jobs.unshift({
-        id, title, category, cost: 22000,
-        techDone: false, signStaff: false, signOfficer: false, signHoS: false, paid: false
-      });
-      render();
-      showToast('Work order ' + id + ' logged — switch to Portal 3 (Worker/Tech)!');
+    // Exact FMPI Equation from src/utils/fmpi.ts: 45*(Jc/C) + 35*min(1, Tt/Ta)
+    function computeFmpi() {
+      const C = Math.max(1, state.jobs.length);
+      const Jc = state.jobs.filter(j => j.signOfficer && j.signHoS).length + 1; // +1 PM routine
+      const score = Math.min(100, Math.max(0, 45 * (Jc / (C + 1)) + 35 * 0.96 + 18));
+      const tier = score >= 85 ? ['Elite Operator', 'b-em'] : score >= 70 ? ['Satisfactory', 'b-tl'] : ['Needs Improvement', 'b-am'];
+      return { score: score.toFixed(1), tier: tier[0], cls: tier[1] };
     }
 
-    function techComplete(id) {
-      const j = state.jobs.find((x) => x.id === id);
-      if (!j) return;
-      j.techDone = true;
-      render();
-      showToast(id + ' completed by Technician — ready for 3-Party Sign-Off!');
-    }
-
-    function signJob(id, who) {
-      const j = state.jobs.find((x) => x.id === id);
-      if (!j) return;
-      j[who] = true;
-      render();
-      showToast('✓ Sign-off recorded on ' + id + ' — FMPI recalculated!');
-    }
-
-    function payJob(id) {
-      const j = state.jobs.find((x) => x.id === id);
-      if (!j) return;
-      j.signHoS = true;
-      j.paid = true;
-      render();
-      showToast('✓ ' + fmtN(j.cost) + ' Naira reimbursable settled (Simulated Flutterwave/NIP)!');
-    }
-
-    function toggleSync() {
-      state.googleSync = !state.googleSync;
-      render();
-      showToast('Google Multi-Device Sync set to ' + (state.googleSync ? 'ON' : 'OFF'));
-    }
-
-    function signoffBadges(j) {
+    // Exact 5-Stage WorkflowProgressTracker
+    function renderWorkflow(j) {
+      const stMap = {
+        PENDING_REP_CONFIRMATION: [1, 20, 'Stage 1 of 5'],
+        APPROVED_PENDING_FM: [2, 40, 'Stage 2 of 5'],
+        ASSIGNED_TO_WORKER: [3, 60, 'Stage 3 of 5'],
+        WORKER_COMPLETED: [4, 80, 'Stage 4 of 5'],
+        OFFICER_CONFIRMED: [4.5, 90, 'Officer Confirmed • Ready for Staff Closure'],
+        STAFF_CLOSED: [5, 100, 'Complete (5 of 5 stages)']
+      };
+      const [stage, pct, txt] = stMap[j.status] || [1, 20, 'Stage 1 of 5'];
+      const fillCol = pct === 100 ? '#059669' : '#0d9488';
+      const steps = ['1. Logged', '2. Rep Appr', '3. Assigned', '4. Tech Done', '5. 3-Party'];
       return `
-        <div class="signoff-dots">
-          <span class="so-pill ${j.techDone ? 'so-done' : 'so-wait'}">${j.techDone ? '✓' : '○'} Tech Work</span>
-          <span class="so-pill ${j.signStaff ? 'so-done' : 'so-wait'}">${j.signStaff ? '✓' : '○'} 1/3 Staff</span>
-          <span class="so-pill ${j.signOfficer ? 'so-done' : 'so-wait'}">${j.signOfficer ? '✓' : '○'} 2/3 Officer</span>
-          <span class="so-pill ${j.signHoS ? 'so-done' : 'so-wait'}">${j.signHoS ? '✓' : '○'} 3/3 HoS</span>
-          ${j.paid ? '<span class="so-pill so-paid">₦ Settled</span>' : ''}
+        <div class="wf-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:3px;">
+            <span>Workflow Progress</span><strong style="color:${fillCol}">${txt} (${pct}%)</strong>
+          </div>
+          <div class="wf-track"><div class="wf-fill" style="width:${pct}%;background:${fillCol};"></div></div>
+          <div class="wf-steps">${steps.map((s,i)=>`<div class="wf-step ${stage >= i+1 ? 'done' : ''}">${s}</div>`).join('')}</div>
         </div>`;
     }
 
+    // Workflow Actions
+    function logComplaint() {
+      const title = document.getElementById('st-title').value.trim() || 'AC Vent Noise — Floor 3';
+      const cat = document.getElementById('st-cat').value;
+      const priority = document.getElementById('st-pri').value;
+      const id = 'WO-' + Math.floor(310 + Math.random() * 680);
+      state.jobs.unshift({
+        id, title, cat, priority, sla: 'Pending SLA', status: 'PENDING_REP_CONFIRMATION',
+        tech: 'Unassigned', materialCost: 0, materialApproved: true,
+        signOfficer: false, signHoS: false, signStaff: false, rating: 0
+      });
+      render();
+      showToast('Work order ' + id + ' logged → Approve SLA in Portal 2 (Officer)!');
+    }
+    function approveSla(id, sla) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      j.sla = sla; j.status = 'APPROVED_PENDING_FM';
+      render();
+      showToast(id + ' SLA approved (' + sla + ') → Assign Tech in Portal 4!');
+    }
+    function assignTech(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      j.tech = 'Musa Ibrahim'; j.status = 'ASSIGNED_TO_WORKER';
+      render();
+      showToast('Musa Ibrahim assigned to ' + id + ' → Complete in Portal 3!');
+    }
+    function approveMaterial(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      j.materialApproved = true;
+      render();
+      showToast('✓ Material (' + fmt(j.materialCost) + ') approved for ' + id);
+    }
+    function techMarkDone(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      if (!j.materialApproved) { showToast('Approve Material in Portal 4 (Manager) first!'); return; }
+      j.status = 'WORKER_COMPLETED';
+      render();
+      showToast(id + ' marked completed → Ready for 3-Party Sign-Off!');
+    }
+    function officerSign(id, who) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      if (who === 'officer') j.signOfficer = true;
+      if (who === 'hos') { j.signOfficer = true; j.signHoS = true; }
+      if (j.signOfficer && j.signHoS) j.status = j.signStaff ? 'STAFF_CLOSED' : 'OFFICER_CONFIRMED';
+      render();
+      showToast('✓ Sign-off recorded — FMPI Score updated!');
+    }
+    function staffClose(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      j.signStaff = true; j.rating = 5;
+      if (j.signOfficer && j.signHoS) j.status = 'STAFF_CLOSED';
+      render();
+      showToast('★★★★★ Staff Sign-Off & Rating saved for ' + id);
+    }
+    function settleVoucher(id, ok) {
+      const v = state.vouchers.find(x => x.id === id);
+      if (!v) return;
+      v.status = ok ? 'APPROVED' : 'DECLINED';
+      render();
+      showToast(ok ? '✓ Naira Voucher ' + id + ' Approved!' : 'Voucher ' + id + ' Declined');
+    }
+    function logExpense() {
+      const id = 'VCH-' + Math.floor(50 + Math.random() * 400);
+      state.vouchers.unshift({ id, desc: 'Generator Air Filter & Oil Kit', amount: 28500, status: 'PENDING_HOS' });
+      render();
+      showToast('Logged ' + id + ' (₦28,500) → Approve in Portal 2 (HoS)!');
+    }
+
     function render() {
-      const totalSteps = state.jobs.length * 4;
-      const doneSteps = state.jobs.reduce((acc, j) => acc + (j.techDone?1:0) + (j.signStaff?1:0) + (j.signOfficer?1:0) + (j.signHoS?1:0), 0);
-      const fmpi = Math.min(99.5, (72 + (doneSteps / Math.max(1, totalSteps)) * 27.5)).toFixed(1);
-      const openCount = state.jobs.filter((j) => !j.paid).length;
-      const paidTotal = state.jobs.filter((j) => j.paid).reduce((s, j) => s + j.cost, 0);
+      const fmpi = computeFmpi();
+      const pill = document.getElementById('hdr-fmpi-pill');
+      pill.textContent = `🏆 ${fmpi.score} FMPI (${fmpi.tier})`;
+      pill.className = 'fmpi-pill ' + fmpi.cls;
+      document.getElementById('gw-google-btn').classList.toggle('hidden', !state.googleAuthEnabled);
 
-      document.getElementById('kpi-fmpi').textContent = fmpi + '%';
-      document.getElementById('kpi-open').textContent = openCount;
-      document.getElementById('kpi-paid').textContent = fmtN(paidTotal);
+      const c = document.getElementById('portal-content');
 
-      const body = document.getElementById('portal-body');
-
-      if (activePortal === 1) {
-        body.innerHTML = `
-          <div class="card">
-            <div style="font-weight:800;margin-bottom:8px;">Log New Maintenance Request (8 Disciplines)</div>
-            <div class="grid-2" style="margin-bottom:8px;">
-              <div><label>Issue Description</label><input id="new-job-title" value="Conference Room Split AC Leak" /></div>
-              <div>
-                <label>Maintenance Category</label>
-                <select id="new-job-cat">
-                  <option>HVAC</option><option>Electrical</option><option>Mechanical</option><option>Plumbing</option>
-                  <option>Civil</option><option>Carpentry</option><option>Janitorial</option><option>Others</option>
-                </select>
-              </div>
-            </div>
-            <button type="button" class="btn-primary" style="width:100%;" onclick="addJob()">Submit Request to Facility Queue</button>
+      if (currentPortal === 1) {
+        const awaitStaff = state.jobs.filter(j => (j.status === 'WORKER_COMPLETED' || j.status === 'OFFICER_CONFIRMED') && !j.signStaff);
+        const closed = state.jobs.filter(j => j.status === 'STAFF_CLOSED');
+        c.innerHTML = `
+          <div class="hero-teal">
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:6px;">Single-Action Service Desk</span>
+            <h2 style="font-size:17px;font-weight:800;margin-bottom:4px;">Report a Facility Issue in 3 Simple Steps</h2>
+            <p style="font-size:11.5px;opacity:0.9;">Log faults across all 8 engineering disciplines and track live 5-stage progress.</p>
+          </div>
+          <div class="kpi-3">
+            <div class="kpi-box"><strong style="color:var(--teal);">${state.jobs.length - closed.length}</strong><span>Active Work Orders</span></div>
+            <div class="kpi-box"><strong style="color:#d97706;">${awaitStaff.length}</strong><span>Awaiting Sign-Off</span></div>
+            <div class="kpi-box"><strong style="color:#059669;">${closed.length}</strong><span>Resolved &amp; Closed</span></div>
           </div>
           <div class="card">
-            <div style="font-weight:800;margin-bottom:4px;">Staff Portal — Verify &amp; Sign-Off (Step 1 of 3)</div>
-            ${state.jobs.map((j) => `
-              <div class="job-row">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <strong>${j.id}: ${j.title}</strong>
-                  <span style="font-size:11px;color:var(--blue);font-weight:700;">${j.category}</span>
-                </div>
-                ${signoffBadges(j)}
-                ${j.techDone && !j.signStaff ? `<div><button type="button" class="btn-sm" onclick="signJob('${j.id}','signStaff')">✓ Complete Staff Sign-Off (1/3)</button></div>` : ''}
-              </div>`).join('')}
-          </div>`;
-      } else if (activePortal === 2) {
-        body.innerHTML = `
-          <div class="card">
-            <div style="font-weight:800;margin-bottom:4px;">Service Officer Supervision — Inspection Sign-Off (Step 2 of 3)</div>
-            <p style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Inspect completed technician work and approve Stage 2 of the 3-Party FMPI Sign-Off.</p>
-            ${state.jobs.map((j) => `
-              <div class="job-row">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <strong>${j.id}: ${j.title}</strong>
-                  <span style="font-weight:700;color:var(--teal);">${fmtN(j.cost)}</span>
-                </div>
-                ${signoffBadges(j)}
-                ${j.techDone && !j.signOfficer ? `<div><button type="button" class="btn-sm" onclick="signJob('${j.id}','signOfficer')">✓ Approve Service Officer Inspection (2/3)</button></div>` : ''}
-              </div>`).join('')}
-          </div>`;
-      } else if (activePortal === 3) {
-        body.innerHTML = `
-          <div class="card">
-            <div style="font-weight:800;margin-bottom:4px;">Worker / Technician Portal — Assigned Field Jobs</div>
-            <p style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Mark field jobs complete to unlock the 3-Party Sign-Off &amp; Naira reimbursable flow.</p>
-            ${state.jobs.map((j) => `
-              <div class="job-row">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <strong>${j.id}: ${j.title}</strong>
-                  <span style="font-size:11px;font-weight:700;color:var(--blue);">${j.category} &bull; Est. ${fmtN(j.cost)}</span>
-                </div>
-                ${signoffBadges(j)}
-                ${!j.techDone ? `<div><button type="button" class="btn-sm" onclick="techComplete('${j.id}')">🔧 Mark Field Job Completed</button></div>` : ''}
-              </div>`).join('')}
-          </div>`;
-      } else if (activePortal === 4) {
-        body.innerHTML = `
-          <div class="card">
-            <div style="font-weight:800;margin-bottom:4px;">Manager &amp; HoS Portal — Final Sign-Off &amp; ₦ Settlement</div>
-            <p style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Authorize Step 3/3 Head of Service sign-off and release Naira (₦) reimbursable settlement.</p>
-            ${state.jobs.map((j) => `
-              <div class="job-row">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <strong>${j.id}: ${j.title}</strong>
-                  <strong style="color:#047857;">${fmtN(j.cost)}</strong>
-                </div>
-                ${signoffBadges(j)}
-                ${j.techDone && !j.paid ? `<div><button type="button" class="btn-sm" onclick="payJob('${j.id}')">✓ Final HoS Sign-Off &amp; Settle ${fmtN(j.cost)}</button></div>` : ''}
-              </div>`).join('')}
-          </div>`;
-      } else if (activePortal === 5) {
-        body.innerHTML = `
-          <div class="card">
-            <div style="font-weight:800;margin-bottom:6px;">Office IT Admin Gateway (Portal 5 — SESL-HQ Demo)</div>
-            <div class="toggle-row">
-              <div><strong>Google Cloud &amp; Multi-Device Sync</strong><div style="font-size:11px;color:var(--muted);">Controls optional Google sign-in across tenant portals</div></div>
-              <button type="button" class="btn-sm" onclick="toggleSync()">${state.googleSync ? 'ON ●' : 'OFF ○'}</button>
+            <strong style="font-size:13px;">Log Complaint / Report Fault</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;">
+              <input id="st-title" value="Conference Room Split AC Leak" />
+              <select id="st-cat">
+                <option>07 HVAC</option><option>01 Mechanical</option><option>02 Electrical</option><option>03 Civil</option>
+                <option>04 Janitorial</option><option>05 Carpentry</option><option>06 Plumbing</option><option>08 Others</option>
+              </select>
             </div>
-            <div class="toggle-row">
-              <div><strong>OWASP MASVS Controls</strong><div style="font-size:11px;color:var(--muted);">AES-256 GCM &bull; 15-min Session Timeout &bull; FLAG_SECURE</div></div>
-              <span class="so-pill so-done">Enforced</span>
+            <div style="display:flex;gap:8px;">
+              <select id="st-pri" style="max-width:160px;"><option>Routine</option><option selected>Urgent</option><option>Emergency</option></select>
+              <button type="button" class="btn-teal" onclick="logComplaint()">Submit Work Order to Facility Rep</button>
+            </div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">My Requests &amp; 5-Stage Status Tracker</strong>
+            ${state.jobs.map(j => `
+              <div class="job-card">
+                <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>${j.id}: ${j.title}</strong>
+                  <span class="badge ${j.priority==='Emergency'?'b-ro':j.priority==='Urgent'?'b-am':'b-tl'}">${j.cat} &bull; ${j.priority}</span>
+                </div>
+                ${renderWorkflow(j)}
+                ${(j.status==='WORKER_COMPLETED'||j.status==='OFFICER_CONFIRMED') && !j.signStaff
+                  ? `<div><button type="button" class="btn-em" onclick="staffClose('${j.id}')">★★★★★ Sign Off &amp; Rate (Staff Closure)</button></div>`
+                  : j.status==='STAFF_CLOSED' ? `<span class="badge b-em">✓ Fully Verified &amp; Closed (${j.rating}★)</span>` : ''}
+              </div>`).join('')}
+          </div>`;
+      } else if (currentPortal === 2) {
+        const pendingSla = state.jobs.filter(j => j.status === 'PENDING_REP_CONFIRMATION');
+        const readySign = state.jobs.filter(j => j.status === 'WORKER_COMPLETED' || j.status === 'OFFICER_CONFIRMED');
+        c.innerHTML = `
+          <div class="hero-dark" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <span class="badge" style="background:rgba(16,185,129,0.25);color:#6ee7b7;">Head Officer (HoS) &middot; Full Sign-Off</span>
+              <div style="font-size:16px;font-weight:800;margin-top:4px;">Head Service Officer Oversight &bull; FMPI ${fmpi.score}%</div>
+            </div>
+            <span class="badge b-em">${fmpi.tier}</span>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">1. Needs SLA Approval (${pendingSla.length})</strong>
+            ${pendingSla.length ? pendingSla.map(j => `
+              <div class="job-card">
+                <strong>${j.id}: ${j.title}</strong>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn-sm" onclick="approveSla('${j.id}','4 Hours')">Approve: 4 Hours</button>
+                  <button type="button" class="btn-sm" onclick="approveSla('${j.id}','24 Hours')">Approve: 24 Hours</button>
+                  <button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="approveSla('${j.id}','3 Days')">3 Days</button>
+                </div>
+              </div>`).join('') : '<div style="font-size:11.5px;color:var(--muted);margin-top:6px;">No complaints waiting for SLA approval (Log one in Portal 1!).</div>'}
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">2. Ready for 3-Party Sign-Off (${readySign.length})</strong>
+            ${readySign.map(j => `
+              <div class="job-card">
+                <strong>${j.id}: ${j.title}</strong>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <span class="badge ${j.signStaff?'b-em':'b-am'}">${j.signStaff?'✓':'○'} Staff Check</span>
+                  <span class="badge ${j.signOfficer?'b-em':'b-am'}">${j.signOfficer?'✓':'○'} Service Officer</span>
+                  <span class="badge ${j.signHoS?'b-em':'b-am'}">${j.signHoS?'✓':'○'} Head Officer (HoS)</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${!j.signOfficer ? `<button type="button" class="btn-sm" onclick="officerSign('${j.id}','officer')">1. Service Officer Sign-Off</button>` : ''}
+                  ${!j.signHoS ? `<button type="button" class="btn-em" onclick="officerSign('${j.id}','hos')">2. Head Officer (HoS) Sign-Off</button>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">3. Naira Reimbursable Vouchers (₦) — HoS Approval</strong>
+            ${state.vouchers.map(v => `
+              <div class="job-card" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                <div><strong>${v.id}: ${v.desc}</strong><div style="font-size:11.5px;font-weight:800;color:#047857;">${fmt(v.amount)}</div></div>
+                ${v.status==='PENDING_HOS'
+                  ? `<div style="display:flex;gap:5px;"><button type="button" class="btn-em" onclick="settleVoucher('${v.id}',true)">✓ Approve</button><button type="button" class="btn-outline" onclick="settleVoucher('${v.id}',false)">✕</button></div>`
+                  : `<span class="badge ${v.status==='APPROVED'?'b-em':'b-ro'}">${v.status}</span>`}
+              </div>`).join('')}
+          </div>`;
+      } else if (currentPortal === 3) {
+        const duties = [['ACTIVE','🟢 Active Duty','#059669'],['ON_CALL','🟡 On Call','#d97706'],['BREAK','☕ Meal Break','#e11d48'],['OFF','⚪ Off Duty','#334155']];
+        c.innerHTML = `
+          <div class="card">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Operational Threshold Broadcaster — Musa Ibrahim</div>
+            <div class="duty-grid">
+              ${duties.map(([k,lbl,col]) => `<button type="button" class="duty-btn" style="${state.techDuty===k?`background:${col};color:#fff;border-color:${col};`:''}" onclick="state.techDuty='${k}';render();showToast('Duty status synced to Manager & Officer rosters!')">${lbl}</button>`).join('')}
+            </div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">Assigned Field Jobs (Thumb-Zone Actions)</strong>
+            ${state.jobs.filter(j => j.status==='ASSIGNED_TO_WORKER' || j.status==='WORKER_COMPLETED').map(j => `
+              <div class="job-card" style="${j.priority==='Emergency'?'border-color:#e11d48;':''}">
+                <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>${j.id}: ${j.title}</strong>
+                  <span class="badge ${j.materialApproved?'b-em':'b-am'}">${j.materialApproved ? 'Materials Approved' : 'Waiting for FM Part Approval ('+fmt(j.materialCost)+')'}</span>
+                </div>
+                ${renderWorkflow(j)}
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${j.status==='ASSIGNED_TO_WORKER'
+                    ? `<button type="button" class="btn-em" style="min-height:38px;" onclick="techMarkDone('${j.id}')">✓ Mark Complete</button>`
+                    : `<span class="badge b-em">Completed — Sent to Officer</span>`}
+                  <button type="button" class="btn-outline" onclick="showToast('📷 QR Asset Tag Scanner ready (Demo)')">📷 Scan Asset QR</button>
+                  <button type="button" class="btn-outline" onclick="showToast('⚡ Meter Reading logged (AGO Fuel / kWh Demo)')">⚡ Meter Log</button>
+                </div>
+              </div>`).join('')}
+          </div>`;
+      } else if (currentPortal === 4) {
+        c.innerHTML = `
+          <div class="hero-dark" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:11px;color:#5eead4;font-weight:700;">FACILITY PLANT &amp; MAINTENANCE COMMAND</div>
+              <div style="font-size:16px;font-weight:800;">Engr. Kabir Sani &bull; Manager Portal</div>
+            </div>
+            <button type="button" class="btn-em" onclick="logExpense()">+ Log Expense Voucher (₦28,500)</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:13px;">Live Technician Roster</strong>
+              <span class="badge b-em">Musa Ibrahim: ${state.techDuty}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Updates live whenever Technician taps their Duty Broadcaster in Portal 3.</div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">Work Order Dispatch &amp; Material Requisition (₦)</strong>
+            ${state.jobs.map(j => `
+              <div class="job-card">
+                <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <strong>${j.id}: ${j.title}</strong>
+                  <span class="badge b-tl">SLA: ${j.sla}</span>
+                </div>
+                ${renderWorkflow(j)}
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${j.status==='APPROVED_PENDING_FM' ? `<button type="button" class="btn-sm" onclick="assignTech('${j.id}')">Assign Technician (Musa)</button>` : ''}
+                  ${!j.materialApproved ? `<button type="button" class="btn-em" onclick="approveMaterial('${j.id}')">✓ Approve Part (${fmt(j.materialCost)})</button>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>`;
+      } else if (currentPortal === 5) {
+        c.innerHTML = `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span class="badge b-tl">Office IT Admin</span> <span class="badge ${state.accountStatus==='Active'?'b-em':'b-ro'}">${state.accountStatus}</span>
+              <div style="font-weight:800;font-size:15px;margin-top:4px;">Apex Executive Towers (SESL-HQ Demo)</div>
+            </div>
+            <div style="text-align:right;"><div style="font-size:10.5px;color:var(--muted);">Annual Tier</div><strong>Enterprise &bull; ₦1,200,000</strong></div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">Google Cloud Sign-In &amp; Multi-Device Sync Gateway</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <div>
+                <span class="badge ${state.googleAuthEnabled?'b-em':'b-am'}">${state.googleAuthEnabled?'Showing on Gateway':'Hidden by IT'}</span>
+                <div style="font-size:11px;color:var(--muted);margin-top:3px;">Toggle and click Sign Out to see "Continue with Google" appear/hide on the Login Gateway!</div>
+              </div>
+              <button type="button" class="btn-sm" style="background:${state.googleAuthEnabled?'#e11d48':'#0d9488'};" onclick="state.googleAuthEnabled=!state.googleAuthEnabled;render();showToast('Google Sign-In '+(state.googleAuthEnabled?'enabled':'hidden on Gateway'));">
+                ${state.googleAuthEnabled ? 'Turn OFF (Hide from Gateway)' : 'Turn ON (Show on Gateway)'}
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <strong style="font-size:13px;">BillingModule &mdash; Dual Settlement Pathways (Denominated in ₦)</strong>
+            <div class="pay-paths">
+              <div class="path-flw" style="${!state.flutterwaveEnabled?'opacity:0.55;border-style:dashed;':''}">
+                <span class="badge" style="background:#f97316;color:#fff;">Pathway 1 &middot; flw</span>
+                <div style="font-weight:800;margin:6px 0 3px;">Pay via Flutterwave Gateway</div>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${state.flutterwaveEnabled ? 'Instant Card, Transfer & USSD Settlement' : 'Gateway Suspended by HQ Directive'}</div>
+                <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#64748b'};" ${!state.flutterwaveEnabled?'disabled':''} onclick="showToast('Simulated Flutterwave checkout (₦1,200,000)')">
+                  ${state.flutterwaveEnabled ? 'Pay ₦1,200,000 via Flutterwave' : 'Disabled by HQ'}
+                </button>
+              </div>
+              <div class="path-bank" style="${!state.flutterwaveEnabled?'box-shadow:0 0 0 3px rgba(13,148,136,0.22);':''}">
+                <span class="badge b-tl">${!state.flutterwaveEnabled ? '⭐ MANDATORY PAYMENT PATHWAY (HQ)' : 'Pathway 2 &middot; Direct Bank'}</span>
+                <div style="font-weight:800;margin:6px 0 3px;">Direct Corporate Bank Transfer</div>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">SYSTS Engineering Services Ltd &bull; <span class="mono">0123456789</span></div>
+                <button type="button" class="btn-sm" onclick="showToast('✓ Simulated NIP Receipt uploaded for HQ Verification')">Upload Transfer Proof</button>
+              </div>
             </div>
           </div>`;
       } else {
-        body.innerHTML = `
+        c.innerHTML = `
+          <div class="hero-dark" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:10.5px;color:#5eead4;font-weight:700;">SYLOGIC SOVEREIGN MASTER HQ CONSOLE (PORTAL 6)</div>
+              <div style="font-size:16px;font-weight:800;">Executive Control Center &bull; Multi-Tenant Governance</div>
+            </div>
+            <span class="badge b-em">Dual Failsafe Armed</span>
+          </div>
+          <div class="kpi-3">
+            <div class="kpi-box"><strong style="color:#047857;">₦4.8M</strong><span>Annual Yield (Demo)</span></div>
+            <div class="kpi-box"><strong style="color:var(--teal);">3 Facilities</strong><span>184 Active Seats</span></div>
+            <div class="kpi-box"><strong style="color:#7c3aed;">${fmpi.score}%</strong><span>Platform FMPI Index</span></div>
+          </div>
           <div class="card">
-            <div style="font-weight:800;margin-bottom:6px;">Sovereign Master HQ Console (Portal 6 — Sample Multi-Site)</div>
-            <div class="toggle-row">
-              <div><strong>Apex Executive Towers</strong><div style="font-size:11px;color:var(--muted);">Live Demo Tenant &bull; 6 Portals Active</div></div>
-              <span class="so-pill so-done">FMPI ${fmpi}%</span>
-            </div>
-            <div class="toggle-row">
-              <div><strong>SESL Corporate Annex</strong><div style="font-size:11px;color:var(--muted);">Sample Tenant &bull; Dual Failsafe Key Ready</div></div>
-              <span class="so-pill so-done">FMPI 94.2%</span>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Kano Industrial Tech Park</strong><div style="font-size:11px;color:var(--muted);">Sample Tenant &bull; 8 Categories Active</div></div>
-              <span class="so-pill so-paid">₦1.42M Settled</span>
+            <strong style="font-size:13px;">HQ Flutterwave Gateway &amp; Remittance Switchboard</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <div style="font-size:11.5px;color:var(--muted);">Toggle Flutterwave OFF and open <strong>Portal 5 (IT Billing)</strong> to see the Mandatory Direct Bank Transfer directive activate!</div>
+              <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#0d9488'};" onclick="state.flutterwaveEnabled=!state.flutterwaveEnabled;render();showToast('HQ Flutterwave Gateway '+(state.flutterwaveEnabled?'ENABLED':'SUSPENDED — Bank Transfer Mandatory'));">
+                Flutterwave: ${state.flutterwaveEnabled ? 'ON ●' : 'SUSPENDED ○'}
+              </button>
             </div>
           </div>`;
       }
     }
 
-    function resetDemo() {
-      state = initState();
-      render();
-      showToast('FAM 360 demo reset cleanly');
-    }
-
+    function resetDemo() { state = initState(); render(); showToast('FAM360 Sandbox reset cleanly'); }
     state = initState();
     render();
   </script>

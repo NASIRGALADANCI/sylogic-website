@@ -3,24 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tsaro Interactive Demo — SyLogic Sandbox</title>
+  <title>Tsaro — Smart Access &amp; Emergency Response OS (Interactive Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f1f5f9;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --charcoal: #373435;
+      --sub: #f4f4f5;
+      --border: #e4e4e7;
+      --ink: #18181b;
+      --muted: #71717a;
+      --emerald: #10b981;
+      --emerald-600: #059669;
       --sage: #b0c98a;
-      --emerald: #059669;
-      --emerald-dark: #064e3b;
-      --danger: #dc2626;
-      --amber: #d97706;
+      --rose: #ef4444;
+      --amber: #f59e0b;
+      --indigo: #4f46e5;
+    }
+    html.dark {
+      --bg: #09090b;
+      --surface: #18181b;
+      --sub: #0f172a;
+      --border: #27272a;
+      --ink: #f4f4f5;
+      --muted: #a1a1aa;
     }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
@@ -28,341 +40,580 @@
       line-height: 1.45;
       overflow-x: hidden;
     }
-    /* Sandbox Banner */
-    .sandbox-bar {
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .hidden { display: none !important; }
+
+    /* Top Air-Gapped Sandbox Ribbon */
+    .sandbox-ribbon {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      border-bottom: 2px solid var(--sage);
-      flex-wrap: wrap;
+      padding: 5px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 10.5px;
+      border-bottom: 2px solid #b0c98a;
     }
-    .sandbox-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: #a7f3d0;
-      letter-spacing: 0.03em;
+    .sandbox-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #a7f3d0; }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .btn-ribbon {
+      background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
-    .dot-live {
-      width: 7px; height: 7px; border-radius: 50%; background: #34d399;
-      display: inline-block;
-    }
-    .btn-reset {
-      background: rgba(255,255,255,0.1);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-reset:hover { background: rgba(255,255,255,0.2); }
+    .btn-ribbon:hover { background: rgba(255,255,255,0.22); }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 14px 12px 24px; }
+    /* Real Tsaro Sticky Header */
+    .app-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    html.dark .app-header { background: rgba(15,23,42,0.95); }
+    .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .estate-meta { border-left: 1.5px solid var(--border); padding-left: 10px; min-width: 0; }
+    .estate-name { font-weight: 800; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .estate-role { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #065f46; display: flex; align-items: center; gap: 4px; }
+    html.dark .estate-role { color: #34d399; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      height: 30px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .icon-btn:hover { background: var(--sub); }
+    .btn-signout { color: #ef4444; border-color: rgba(239,68,68,0.3); }
+
+    /* Critical SOS Strip (Exact Real Header Strip) */
+    .sos-top-strip {
+      background: #ef4444; color: #fff; padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      animation: sosFlash 1.2s infinite;
+    }
+    @keyframes sosFlash { 0%,100% { background: #ef4444; } 50% { background: #dc2626; } }
+    .crit-pill { background: #fff; color: #b91c1c; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 900; }
+
+    /* Portal Switcher Bar (Demo Convenience Strip) */
+    .demo-switcher-bar {
+      max-width: 780px; margin: 10px auto 0; padding: 0 10px;
+    }
+    .demo-switcher {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--sub); border: 1px solid var(--border); padding: 4px; border-radius: 12px;
+    }
+    .sw-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 7px 6px; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .sw-btn.active { background: var(--surface); color: #059669; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    html.dark .sw-btn.active { color: #34d399; }
+
+    /* Login Card (Exact Real LoginScreen.tsx) */
+    .login-wrap { max-width: 430px; margin: 14px auto 24px; padding: 0 10px; }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 16px 36px -14px rgba(0,0,0,0.16);
+    }
+    .login-banner {
+      background: var(--sub); padding: 20px 18px; text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .login-body { padding: 18px; }
+    .auto-detect {
+      background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .portal-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
+    .portal-pick {
+      position: relative; border: 1.5px solid var(--border); background: var(--surface);
+      border-radius: 13px; padding: 11px 10px; text-align: left; cursor: pointer; color: var(--ink);
+    }
+    .portal-pick.active {
+      border-color: #b0c98a; background: rgba(16,185,129,0.08);
+      box-shadow: 0 0 0 2px rgba(176,201,138,0.45);
+    }
+    .portal-pick .dot-active {
+      position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #b0c98a;
+    }
+    label.fld-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="password"], select {
+      width: 100%; padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--surface); color: var(--ink); font-size: 13px; outline: none;
+    }
+    input:focus, select:focus { border-color: #10b981; }
+    .btn-dark {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      background: #18181b; color: #ffffff; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+    html.dark .btn-dark { background: #f4f4f5; color: #09090b; }
+    .btn-emerald {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      background: #059669; color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+    .btn-emerald:hover { background: #047857; }
+
+    /* Main Workspace Cards */
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 12px 10px 76px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.16);
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 4px 16px -10px rgba(0,0,0,0.08);
     }
-    .header-row {
+    .profile-card {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      margin-bottom: 12px;
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-lockup img { height: 34px; width: auto; border-radius: 8px; }
-    .tenant-chip {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--emerald-dark);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    .avatar-circle {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #059669, #0f766e); color: #fff;
+      font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .role-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px;
-    }
-    .role-tabs.two-col { grid-template-columns: repeat(2, 1fr); }
-    .role-tab {
-      border: none; background: transparent; color: #334155;
-      padding: 8px 6px; border-radius: 9px; font-weight: 700; font-size: 11.5px;
-      cursor: pointer; transition: 0.15s;
-    }
-    .role-tab.active {
-      background: #ffffff; color: var(--emerald-dark);
-      box-shadow: 0 2px 6px rgba(15,23,42,0.1);
-    }
-    label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-    input, select {
-      width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-size: 13px; color: var(--ink); background: #fff; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--emerald); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .b-emerald { background: rgba(16,185,129,0.14); color: #047857; border: 1px solid rgba(16,185,129,0.3); }
+    html.dark .b-emerald { color: #34d399; }
+    .b-amber { background: rgba(245,158,11,0.15); color: #b45309; border: 1px solid rgba(245,158,11,0.3); }
+    html.dark .b-amber { color: #fcd34d; }
+    .b-rose { background: rgba(239,68,68,0.14); color: #b91c1c; border: 1px solid rgba(239,68,68,0.3); }
+    html.dark .b-rose { color: #fca5a5; }
+    .b-sky { background: rgba(14,165,233,0.14); color: #0369a1; border: 1px solid rgba(14,165,233,0.3); }
+    html.dark .b-sky { color: #7dd3fc; }
+    .b-dark { background: #0f172a; color: #34d399; }
 
-    .btn-primary {
-      width: 100%; border: none; border-radius: 11px; padding: 11px 14px;
-      background: linear-gradient(135deg, #059669, #047857);
-      color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
-      box-shadow: 0 6px 16px -6px rgba(5,150,105,0.55);
+    /* Duration & Destination Grids (Real HomeDashboardTab) */
+    .dur-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .dur-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: 11px; padding: 8px 6px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-secondary {
-      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
-      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-secondary:hover { background: #e2e8f0; }
+    .dur-btn.active { border-color: #10b981; background: rgba(16,185,129,0.1); color: #047857; }
+    html.dark .dur-btn.active { color: #34d399; }
 
-    /* Emergency SOS Widget */
-    .sos-box {
-      background: linear-gradient(135deg, #fef2f2, #fff1f2);
-      border: 1.5px solid #fecaca;
-      border-radius: 14px; padding: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .fav-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .fav-chip {
+      border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.08);
+      color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .btn-sos {
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
-      color: #fff; border: none; border-radius: 999px;
-      padding: 11px 18px; font-weight: 800; font-size: 12.5px; cursor: pointer;
-      box-shadow: 0 8px 20px -6px rgba(220,38,38,0.6);
-      user-select: none; position: relative; overflow: hidden;
+    html.dark .fav-chip { color: #6ee7b7; }
+
+    /* Real Circular 2-Second Hold SOS Section */
+    .sos-card {
+      background: linear-gradient(135deg, rgba(254,242,242,0.9), var(--surface), rgba(255,241,242,0.9));
+      border: 1.5px solid #fecaca; border-radius: 18px; padding: 16px; text-align: center; margin-bottom: 12px;
     }
-    .btn-sos:active { transform: scale(0.97); }
-    .sos-alert-banner {
-      background: #991b1b; color: #fff; border-radius: 12px; padding: 12px;
-      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      animation: sosPulse 1.4s infinite;
+    html.dark .sos-card { background: linear-gradient(135deg, rgba(69,10,10,0.45), #18181b, rgba(69,10,10,0.35)); border-color: rgba(153,27,27,0.7); }
+    .sos-ring-wrap { position: relative; width: 146px; height: 146px; margin: 10px auto; display: flex; align-items: center; justify-content: center; }
+    .sos-ring-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .sos-hold-btn {
+      position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 50%; border: none;
+      background: linear-gradient(145deg, #f43f5e, #e11d48, #be123c); color: #fff;
+      box-shadow: 0 14px 28px -8px rgba(225,29,72,0.65);
+      cursor: pointer; user-select: none; touch-action: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.12s;
     }
-    @keyframes sosPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
-      50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); }
+    .sos-hold-btn:active { transform: scale(0.95); }
+
+    /* Dark Guard Scanner Box (Exact Real GuardTerminal.tsx) */
+    .guard-scanner-box {
+      background: #0f172a; color: #f8fafc; border-radius: 16px; padding: 15px;
+      border: 1px solid #1e293b; margin-bottom: 12px;
+    }
+    .guard-scanner-box input { background: #020617; border-color: #334155; color: #fff; font-family: 'JetBrains Mono', monospace; }
+
+    /* Full-Screen Guard SOS Override (Exact Real GuardTerminal.tsx) */
+    .guard-sos-overlay {
+      background: #ef4444; color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 14px 34px -8px rgba(239,68,68,0.6);
     }
 
-    /* Pass Row & QR Preview */
-    .pass-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: #f8fafc; margin-top: 8px;
+    /* Pass Rows & KPI Grid */
+    .pass-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 13px;
+      padding: 11px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 7px;
     }
-    .code-tag {
-      font-family: monospace; font-weight: 800; font-size: 12.5px;
-      background: #0f172a; color: #a7f3d0; padding: 3px 8px; border-radius: 6px;
-    }
-    .status-badge {
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    }
-    .st-pending { background: #fef3c7; color: #92400e; }
-    .st-in { background: #d1fae5; color: #065f46; }
-    .st-out { background: #e2e8f0; color: #475569; }
+    .kpi-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 520px) { .kpi-4 { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
+    .kpi-box strong { display: block; font-size: 18px; font-family: 'JetBrains Mono', monospace; }
+    .kpi-box span { font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-    .qr-preview {
-      margin-top: 10px; padding: 12px; border-radius: 12px;
-      background: #0f172a; color: #f8fafc;
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    /* Fixed Bottom Navigation (Exact Real Tsaro BottomNav) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 6px 8px;
     }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    .kpi strong { display: block; font-size: 18px; color: var(--emerald-dark); }
-    .kpi span { font-size: 10.5px; color: var(--muted); }
+    html.dark .bottom-nav { background: rgba(9,9,11,0.96); }
+    .bnav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .bnav-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 11px; padding: 6px 4px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .bnav-btn.active {
+      background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.28); color: #047857;
+    }
+    html.dark .bnav-btn.active { color: #34d399; }
+
+    /* Modal (WhatsApp Pass Card) */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 390px; padding: 16px; max-height: 90vh; overflow-y: auto;
+    }
     .toast {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #a7f3d0; padding: 8px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.3);
-      z-index: 99; display: none;
+      font-size: 11.5px; font-weight: 700; z-index: 80; display: none; white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="sandbox-bar">
-    <span class="sandbox-pill"><span class="dot-live"></span> INTERACTIVE DEMO &bull; Offline Sample Data (Zero Live DB Link)</span>
-    <button type="button" class="btn-reset" onclick="resetDemo()">↻ Reset Demo</button>
+  <!-- Air-Gapped Sandbox Notice -->
+  <div class="sandbox-ribbon">
+    <span class="sandbox-tag"><span class="pulse-dot"></span> TSARO INTERACTIVE SANDBOX &bull; 100% Offline Sample Data (Zero Live DB Link)</span>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn-ribbon" onclick="toggleDark()">◐ Theme</button>
+      <button type="button" class="btn-ribbon" onclick="resetDemo()">↻ Reset</button>
+    </div>
   </div>
 
-  <div class="container">
-    <!-- =========================================================
-         VIEW 1: DEMO SIGN-IN (Mirrors Real Tsaro Pre-Approved UI)
-         ========================================================= -->
-    <div id="login-screen">
-      <div class="card">
-        <div class="header-row">
-          <div class="brand-lockup">
-            <img src="../assets/tsaro-logo.svg" alt="Tsaro Logo" />
-            <div>
-              <div style="font-weight:800;font-size:14px;color:var(--charcoal)">Tsaro Smart Access OS</div>
-              <div style="font-size:11px;color:var(--muted)">Secure Access. Instant Emergency Response.</div>
-            </div>
-          </div>
-          <span class="tenant-chip">Demo Estate Auto-Detected</span>
+  <!-- =========================================================
+       SCREEN 1: REAL TSARO LOGIN SCREEN (Exact Replica)
+       ========================================================= -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-banner">
+        <!-- Exact TsaroLogo SVG from src/components/TsaroLogo.tsx -->
+        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+          <svg viewBox="0 0 160 54" width="152" height="51" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TSARO Logo">
+            <defs>
+              <filter id="tsDrop" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.22"/></filter>
+              <filter id="tsGreen" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#064E3B" flood-opacity="0.34"/></filter>
+            </defs>
+            <g filter="url(#tsDrop)">
+              <text x="2" y="44" textLength="114" lengthAdjust="spacing" font-family="Inter, Segoe UI, sans-serif" font-weight="900" font-size="41" letter-spacing="-0.01em" class="tsar-word" fill="#373435">TSAR</text>
+            </g>
+            <g transform="translate(116, 0)" filter="url(#tsGreen)">
+              <path d="M 14.5 22 V 13.5 C 14.5 8 18.5 4 23.5 4 C 28.5 4 32.5 8 32.5 13.5 V 22" fill="none" stroke="#B0C98A" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M 16 19.5 V 13.5 C 16 9.8 19.2 6 23.5 6 C 27.8 6 31 9.8 31 13.5 V 19.5" fill="none" stroke="#D1E7B7" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.75"/>
+              <circle cx="23.5" cy="31.5" r="12.5" fill="none" stroke="#B0C98A" stroke-width="6.4"/>
+              <circle cx="23.5" cy="31.5" r="9.3" fill="none" stroke="#059669" stroke-width="0.8" stroke-opacity="0.6"/>
+            </g>
+          </svg>
         </div>
+        <div style="font-size:13px;font-weight:800;">Secure Access. Instant Emergency Response.</div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:4px;">🔒 Pre-Approved Member Sign-In Only &bull; Public Registration Closed</div>
+      </div>
 
-        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 11px;margin-bottom:12px;font-size:11.5px;color:#166534;">
-          <strong>Sandbox Mode:</strong> Pre-filled demo credentials let you explore both <strong>Resident Member</strong> and <strong>Gatehouse Sentry</strong> live without affecting real estate accounts.
-        </div>
-
-        <label>Select Demo Portal Account</label>
-        <div class="role-tabs two-col">
-          <button type="button" id="login-role-resident" class="role-tab active" onclick="selectLoginRole('resident')">🏠 Resident Member</button>
-          <button type="button" id="login-role-guard" class="role-tab" onclick="selectLoginRole('guard')">🛡️ Gatehouse Sentry</button>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:12px;">
+      <div class="login-body">
+        <div class="auto-detect">
           <div>
-            <label>Pre-Approved Demo Phone</label>
-            <input type="text" id="demo-phone" value="+234 803 000 0000" />
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#059669;">Registered Enterprise &bull; Auto-Detection</div>
+            <div style="font-size:12.5px;font-weight:800;">Greenfield Executive Estate (Demo)</div>
           </div>
-          <div>
-            <label>Security PIN (Demo: 1234)</label>
-            <input type="password" id="demo-pin" value="1234" />
-          </div>
+          <span class="badge b-emerald">✓ Verified</span>
         </div>
 
-        <button type="button" class="btn-primary" onclick="enterDemoApp()">Sign In to Interactive Tsaro Demo →</button>
-        <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:9px;">
-          Greenfield Executive Estate (Sample Tenant) &bull; AES-256 &amp; SHA-256 HMAC Simulation
-        </p>
+        <label class="fld-lbl">Select Your Portal Account</label>
+        <div class="portal-pick-grid">
+          <button type="button" id="pick-resident" class="portal-pick active" onclick="pickLoginRole('resident')">
+            <span class="dot-active" id="dot-resident"></span>
+            <div style="font-size:16px;margin-bottom:2px;">📱</div>
+            <div style="font-weight:800;font-size:12px;">Resident Member</div>
+            <div style="font-size:10px;color:var(--muted);">Residents App</div>
+          </button>
+          <button type="button" id="pick-guard" class="portal-pick" onclick="pickLoginRole('guard')">
+            <span class="dot-active hidden" id="dot-guard"></span>
+            <div style="font-size:16px;margin-bottom:2px;">🛡️</div>
+            <div style="font-weight:800;font-size:12px;">Guard Gate</div>
+            <div style="font-size:10px;color:var(--muted);">Gatehouse Sentry</div>
+          </button>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="fld-lbl" id="login-phone-lbl">Pre-Approved Resident Phone Number</label>
+          <input type="text" id="login-phone" value="+234 803 000 0000" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="fld-lbl">Security Access PIN</label>
+            <span style="font-size:10.5px;color:#059669;font-weight:700;">Demo Default: 1234</span>
+          </div>
+          <input type="password" id="login-pin" value="1234" />
+        </div>
+
+        <button type="button" id="login-submit-btn" class="btn-dark" onclick="enterApp()">Sign In to Residents App →</button>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">
+          <span>Powered by <strong>SyLogic</strong> | SESL</span>
+          <button type="button" style="border:none;background:none;color:#4f46e5;font-weight:700;font-size:11px;cursor:pointer;" onclick="enterApp('admin')">🔒 Estate Admin Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 2: LOGGED-IN TSARO APP SHELL (Exact Real Header + Portals)
+       ========================================================= -->
+  <div id="app-shell" class="hidden">
+    <!-- Real Sticky Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="hdr-left">
+          <svg viewBox="0 0 160 54" width="84" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <text x="2" y="44" textLength="114" lengthAdjust="spacing" font-family="Inter, Segoe UI, sans-serif" font-weight="900" font-size="41" fill="currentColor">TSAR</text>
+            <g transform="translate(116, 0)">
+              <path d="M 14.5 22 V 13.5 C 14.5 8 18.5 4 23.5 4 C 28.5 4 32.5 8 32.5 13.5 V 22" fill="none" stroke="#10B981" stroke-width="5.2" stroke-linecap="round"/>
+              <circle cx="23.5" cy="31.5" r="12.5" fill="none" stroke="#10B981" stroke-width="6.4"/>
+            </g>
+          </svg>
+          <div class="estate-meta">
+            <div class="estate-name">Greenfield Executive Estate</div>
+            <div class="estate-role"><span class="pulse-dot"></span> <span id="hdr-role-lbl">RESIDENT ACCESS</span></div>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button type="button" class="icon-btn" onclick="toggleDark()">◐</button>
+          <button type="button" class="icon-btn btn-signout" onclick="signOut()">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Active SOS Full-Width Strip (Matches Header.tsx) -->
+    <div id="sos-header-strip" class="sos-top-strip hidden">
+      <div><span class="crit-pill">CRITICAL</span> <span id="sos-strip-text"></span></div>
+      <span>Security Escalation Dispatched</span>
+    </div>
+
+    <!-- Demo Portal Role Switcher (Switch instantly between Resident, Guard Gate, and Estate Admin) -->
+    <div class="demo-switcher-bar">
+      <div class="demo-switcher">
+        <button type="button" id="sw-resident" class="sw-btn active" onclick="switchRole('resident')">📱 Resident App</button>
+        <button type="button" id="sw-guard" class="sw-btn" onclick="switchRole('guard')">🛡️ Guard Terminal <span id="sw-sos-dot" style="color:#ef4444"></span></button>
+        <button type="button" id="sw-admin" class="sw-btn" onclick="switchRole('admin')">🏢 Estate Admin</button>
       </div>
     </div>
 
-    <!-- =========================================================
-         VIEW 2: LOGGED-IN INTERACTIVE WORKSPACE
-         ========================================================= -->
-    <div id="app-screen" class="hidden">
-      <div class="header-row" style="margin-bottom:10px;">
-        <div class="brand-lockup">
-          <img src="../assets/tsaro-logo.svg" alt="Tsaro Logo" />
-          <div>
-            <div style="font-weight:800;font-size:13px;">Greenfield Estate <span style="color:var(--emerald)">(Demo)</span></div>
-            <div id="active-user-sub" style="font-size:11px;color:var(--muted);">Plot 14B &bull; Engr. Amina Bello</div>
+    <div class="main-wrap">
+      <!-- ==================== RESIDENT APP ==================== -->
+      <div id="role-resident">
+        <!-- Tab: HOME -->
+        <div id="res-tab-home">
+          <!-- Profile Header Card -->
+          <div class="card profile-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar-circle">AB</div>
+              <div>
+                <div style="font-weight:800;font-size:14px;">Engr. Amina Bello <span class="badge b-sky">Plot 14B</span></div>
+                <div style="font-size:11px;color:var(--muted);">+234 803 000 0000 &bull; Greenfield Executive Estate</div>
+              </div>
+            </div>
+            <span class="badge b-emerald">● DUES ACTIVE</span>
           </div>
-        </div>
-        <button type="button" class="btn-secondary" onclick="signOutDemo()">Sign Out</button>
-      </div>
 
-      <!-- Live Portal Switcher -->
-      <div class="role-tabs">
-        <button type="button" id="tab-resident" class="role-tab active" onclick="switchPortal('resident')">🏠 Resident App</button>
-        <button type="button" id="tab-guard" class="role-tab" onclick="switchPortal('guard')">🛡️ Gate Sentry <span id="guard-badge" style="color:#dc2626"></span></button>
-        <button type="button" id="tab-hq" class="role-tab" onclick="switchPortal('hq')">🏢 Tsaro HQ</button>
-      </div>
+          <!-- Visitor Pass Generation (#pre-authorized-ping-section) -->
+          <div class="card">
+            <div style="font-weight:900;font-size:13.5px;margin-bottom:8px;">Pre-Authorized Gate Pass (Ping Gate)</div>
+            <div class="fav-chips">
+              <button type="button" class="fav-chip" onclick="fillFav('Dr. Yusuf Sani')">⚡ Dr. Yusuf Sani (Family)</button>
+              <button type="button" class="fav-chip" onclick="fillFav('Mal. Auwal Teacher')">⚡ Mal. Auwal (Teacher)</button>
+              <button type="button" class="fav-chip" onclick="fillFav('Jumia Express Rider')">⚡ Jumia Courier</button>
+            </div>
 
-      <!-- Global Live SOS Banner (Visible in Guard & HQ when active) -->
-      <div id="live-sos-banner" class="sos-alert-banner hidden">
-        <div>
-          <div style="font-weight:800;font-size:13px;">🚨 EMERGENCY SOS DISPATCHED — PLOT 14B</div>
-          <div id="sos-banner-detail" style="font-size:11.5px;opacity:0.95;"></div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn-reset" style="background:#fff;color:#991b1b;font-weight:800;" onclick="resolveSos()">✓ Mark Guard Dispatched / Clear</button>
-        </div>
-      </div>
+            <label class="fld-lbl">Visitor Full Name</label>
+            <input type="text" id="res-guest-name" value="Dr. Yusuf Sani" placeholder="Enter visitor full name..." style="margin-bottom:10px;" />
 
-      <!-- PORTAL A: RESIDENT MEMBER -->
-      <div id="portal-resident">
-        <!-- 2-Second Hold SOS Card -->
-        <div class="sos-box" style="margin-bottom:12px;">
-          <div style="flex:1;min-width:190px;">
-            <div style="font-weight:800;color:#991b1b;font-size:13px;">Emergency SOS Panic Dispatch</div>
-            <div style="font-size:11.5px;color:#7f1d1d;">Trigger a simulated distress signal and switch to <strong>Gate Sentry</strong> to see guards receive it live.</div>
+            <label class="fld-lbl">Pass Duration &amp; Stay Options</label>
+            <div class="dur-grid">
+              <button type="button" class="dur-btn active" id="dur-2h" onclick="setDur('2 Hours Pass', this)">2 Hours Pass<div style="font-size:9.5px;font-weight:500;color:var(--muted)">Quick Visit</div></button>
+              <button type="button" class="dur-btn" id="dur-day" onclick="setDur('Today (Until 23:59)', this)">Today (23:59)<div style="font-size:9.5px;font-weight:500;color:var(--muted)">Full Day</div></button>
+              <button type="button" class="dur-btn" id="dur-wk" onclick="setDur('Weekly Multi-Entry', this)">Weekly Pass<div style="font-size:9.5px;font-weight:500;color:var(--muted)">Extended Stay</div></button>
+            </div>
+
+            <button type="button" class="btn-emerald" onclick="generatePass()">Generate &amp; Send Visitor Pass (Ping Gate)</button>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <select id="sos-type" style="width:auto;padding:7px 8px;font-size:11.5px;border-color:#fca5a5;">
-              <option value="Security Intrusion">Security</option>
-              <option value="Medical Emergency">Medical</option>
-              <option value="Fire Alert">Fire</option>
+
+          <!-- Real Circular 2-Second Hold SOS Section -->
+          <div class="sos-card">
+            <div style="font-weight:900;font-size:13.5px;color:#be123c;">Emergency Sentry SOS Panic Dispatch</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Hold circular SOS button for 2 seconds (or double-tap) to trigger Gatehouse Sentry Alarm</div>
+
+            <select id="res-sos-cat" style="max-width:260px;margin:0 auto 6px;text-align:center;font-weight:700;font-size:12px;">
+              <option value="SECURITY — Robbery / Intrusion">🔴 SECURITY — Robbery / Intrusion</option>
+              <option value="MEDICAL — Medical Emergency">🔵 MEDICAL — Medical Emergency</option>
+              <option value="FIRE — Fire / Hazard">🟠 FIRE — Fire / Hazard</option>
+              <option value="GENERAL — Urgent Patrol">🟡 GENERAL — Urgent Patrol</option>
             </select>
-            <button type="button" class="btn-sos" onclick="triggerDemoSos()">🚨 Trigger Demo SOS</button>
+
+            <div id="sos-idle-wrap">
+              <div class="sos-ring-wrap">
+                <svg class="sos-ring-svg" width="146" height="146" viewBox="0 0 146 146">
+                  <circle cx="73" cy="73" r="66" fill="none" stroke="rgba(225,29,72,0.18)" stroke-width="7"/>
+                  <circle id="sos-ring-arc" cx="73" cy="73" r="66" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" stroke-dasharray="415" stroke-dashoffset="415"/>
+                </svg>
+                <button type="button" id="sos-hold-btn" class="sos-hold-btn"
+                        onmousedown="startHoldSos()" onmouseup="cancelHoldSos()" onmouseleave="cancelHoldSos()"
+                        ontouchstart="startHoldSos(event)" ontouchend="cancelHoldSos()" ondblclick="fireSos()">
+                  <span style="font-size:20px;line-height:1;">🚨</span>
+                  <span style="font-size:20px;font-weight:900;letter-spacing:0.1em;margin-top:2px;">SOS</span>
+                  <span id="sos-hold-txt" style="font-size:10px;font-weight:800;opacity:0.9;">HOLD 2s</span>
+                </button>
+              </div>
+              <button type="button" class="icon-btn" style="font-size:10.5px;color:#be123c;" onclick="fireSos()">⚡ Quick-Test SOS (Instant)</button>
+            </div>
+
+            <div id="sos-active-box" class="hidden" style="background:#e11d48;color:#fff;border-radius:14px;padding:14px;margin-top:8px;">
+              <div style="font-weight:900;font-size:14px;">🚨 SOS ACTIVE — GUARDS ALERTED!</div>
+              <div id="sos-active-meta" style="font-size:11.5px;margin:4px 0 10px;"></div>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-ribbon" style="background:#fff;color:#be123c;" onclick="switchRole('guard')">View on Guard Terminal →</button>
+                <button type="button" class="btn-ribbon" onclick="clearSos()">Cancel Alert (PIN 1234)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Passes Preview -->
+          <div class="card">
+            <div style="font-weight:800;font-size:13px;">Active Gate Passes</div>
+            <div id="res-passes-list"></div>
           </div>
         </div>
 
-        <!-- Generate Visitor QR Pass -->
-        <div class="card">
-          <div style="font-weight:800;font-size:13.5px;margin-bottom:10px;">Generate Visitor QR Gate Pass</div>
-          <div class="grid-2" style="margin-bottom:10px;">
+        <!-- Tab: FAVORITES / PASSES / ACCOUNT -->
+        <div id="res-tab-sub" class="hidden"></div>
+      </div>
+
+      <!-- ==================== GUARD TERMINAL (Exact Replica) ==================== -->
+      <div id="role-guard" class="hidden">
+        <!-- Full-Width Critical SOS Alarm Override -->
+        <div id="guard-sos-box" class="guard-sos-overlay hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="background:rgba(0,0,0,0.3);padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:900;">🚨 CRITICAL SENTRY ALARM</span>
+            <span style="font-size:11px;font-weight:700;">Gatehouse Siren Triggered</span>
+          </div>
+          <div style="background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:11px;margin-bottom:10px;">
+            <div id="guard-sos-cat" style="font-weight:900;font-size:14px;"></div>
+            <div style="font-size:12px;margin-top:2px;">Location: <strong>Plot 14B (Engr. Amina Bello)</strong> &bull; +234 803 000 0000</div>
+          </div>
+          <button type="button" style="background:#fff;color:#b91c1c;border:none;border-radius:10px;padding:9px 14px;font-weight:900;font-size:12px;cursor:pointer;" onclick="clearSos()">✓ Acknowledge &amp; Dispatch Officers</button>
+        </div>
+
+        <!-- Sentry Identity Card -->
+        <div class="card profile-card">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar-circle" style="background:#059669;">🛡️</div>
             <div>
-              <label>Visitor Full Name</label>
-              <input type="text" id="guest-name" placeholder="e.g., Dr. Yusuf Sani" value="Dr. Yusuf Sani" />
-            </div>
-            <div>
-              <label>Visit Category</label>
-              <select id="guest-type">
-                <option value="Guest">Family / Guest</option>
-                <option value="Delivery">Courier / Delivery</option>
-                <option value="Contractor">Maintenance Contractor</option>
-              </select>
+              <div style="font-weight:800;font-size:13.5px;">Greenfield Executive Estate <span class="badge b-emerald">● Main Gate 1 Sentry</span></div>
+              <div style="font-size:11px;color:var(--muted);">Duty Officer: Sgt. Musa Ibrahim &bull; Live Telemetry Sync (Demo)</div>
             </div>
           </div>
-          <button type="button" class="btn-primary" onclick="createVisitorPass()">Generate Zero-Knowledge QR Pass</button>
+          <span class="badge b-emerald">Online Live</span>
+        </div>
 
-          <div id="latest-qr-box" class="qr-preview hidden">
-            <svg width="64" height="64" viewBox="0 0 64 64" style="background:#fff;border-radius:8px;padding:4px;flex-shrink:0;">
-              <rect x="4" y="4" width="18" height="18" fill="#0f172a"/><rect x="8" y="8" width="10" height="10" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#0f172a"/>
-              <rect x="42" y="4" width="18" height="18" fill="#0f172a"/><rect x="46" y="8" width="10" height="10" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#0f172a"/>
-              <rect x="4" y="42" width="18" height="18" fill="#0f172a"/><rect x="8" y="46" width="10" height="10" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#0f172a"/>
-              <rect x="27" y="6" width="5" height="12" fill="#059669"/><rect x="27" y="24" width="12" height="6" fill="#0f172a"/>
-              <rect x="44" y="28" width="14" height="6" fill="#059669"/><rect x="28" y="36" width="10" height="10" fill="#0f172a"/>
-              <rect x="44" y="42" width="14" height="14" fill="#0f172a"/><rect x="48" y="46" width="6" height="6" fill="#fff"/>
-            </svg>
-            <div style="flex:1;min-width:160px;">
-              <div style="font-size:10.5px;color:#a7f3d0;font-weight:700;">SHA-256 HMAC PASS ACTIVE</div>
-              <div id="qr-guest-label" style="font-size:14px;font-weight:800;margin:2px 0;"></div>
-              <div id="qr-code-label" style="font-family:monospace;font-size:12px;color:#38bdf8;"></div>
-            </div>
-            <button type="button" class="btn-reset" style="background:#059669;border-color:#10b981;" onclick="switchPortal('guard')">Test at Gate Sentry →</button>
+        <!-- Real Dark QR Scanner & Code Verification Box -->
+        <div class="guard-scanner-box">
+          <div style="font-size:10.5px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;">Instant Gate Access Validation</div>
+          <div style="font-size:14px;font-weight:800;margin:2px 0 10px;">Gate Ingress Scanner &amp; Fast-Pass Validator</div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="guard-code-inp" placeholder="Enter Pass Code (e.g. TR-8910) or visitor name..." />
+            <button type="button" class="btn-emerald" style="width:auto;white-space:nowrap;padding:10px 14px;" onclick="guardVerifyCode()">VALIDATE PASS</button>
           </div>
         </div>
 
-        <!-- Resident Active Passes -->
+        <!-- Incoming Gate Passes Queue -->
         <div class="card">
-          <div style="font-weight:800;font-size:13px;margin-bottom:4px;">Your Household Visitor Passes</div>
-          <div id="resident-pass-list"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:13px;">Incoming Gate Passes &amp; Visitors Today</strong>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="badge b-amber" id="g-pending-pill">0 Pending Scan</span>
+              <span class="badge b-emerald" id="g-inside-pill">0 Inside</span>
+            </div>
+          </div>
+          <div id="guard-queue-list"></div>
+        </div>
+
+        <!-- Registered Vehicle Fleet Fast-Clear -->
+        <div class="card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Registered Vehicle Fleet &amp; Barrier Fast-Clear</div>
+          <div class="pass-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
+            <div><strong class="mono">KNO-482-AA</strong> <span style="font-size:11.5px;color:var(--muted);">&bull; Toyota Camry (Plot 14B)</span></div>
+            <button type="button" class="btn-emerald" style="width:auto;padding:5px 10px;font-size:11px;" onclick="showToast('✓ Barrier Fast-Clear logged for KNO-482-AA')">Fast-Clear</button>
+          </div>
         </div>
       </div>
 
-      <!-- PORTAL B: GATEHOUSE SENTRY -->
-      <div id="portal-guard" class="hidden">
-        <div class="kpi-grid">
-          <div class="kpi"><strong id="kpi-pending">0</strong><span>Pending Gate</span></div>
-          <div class="kpi"><strong id="kpi-inside">0</strong><span>Inside Estate</span></div>
-          <div class="kpi"><strong id="kpi-sos">0</strong><span>Active SOS</span></div>
+      <!-- ==================== ESTATE ADMIN DASHBOARD ==================== -->
+      <div id="role-admin" class="hidden">
+        <div class="card" style="background:#18181b;color:#fff;border-color:#27272a;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span class="badge" style="background:rgba(245,158,11,0.2);color:#fcd34d;">ADMINISTRATOR CONSOLE</span>
+              <div style="font-weight:900;font-size:15px;margin-top:4px;">Greenfield Executive Estate</div>
+              <div style="font-size:11px;color:#a1a1aa;">Node: EST-KNO-001 &bull; Live Sync (Demo Sandbox)</div>
+            </div>
+            <span class="badge b-emerald">3 Gates Online</span>
+          </div>
+        </div>
+
+        <div class="kpi-4">
+          <div class="kpi-box"><strong>142</strong><span>Total Residents</span></div>
+          <div class="kpi-box"><strong style="color:#059669;" id="adm-paid-cnt">2</strong><span>Levy Compliant</span></div>
+          <div class="kpi-box"><strong style="color:#d97706;" id="adm-due-cnt">1</strong><span>Levy Overdue</span></div>
+          <div class="kpi-box"><strong style="color:#4f46e5;">100%</strong><span>T&amp;C Accepted</span></div>
         </div>
 
         <div class="card">
-          <div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">Gatehouse Sentry — Quick Code Check-In</div>
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <input type="text" id="guard-code-input" placeholder="Enter pass code (e.g., TSR-4821)" />
-            <button type="button" class="btn-primary" style="width:auto;white-space:nowrap;padding:9px 16px;" onclick="verifyByCode()">Verify</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:13px;">Resident Dues Ledger (₦25,000 / Month)</strong>
+            <span class="badge b-dark">Fixed Plan</span>
           </div>
-          <div style="font-weight:700;font-size:11.5px;color:var(--muted);margin-bottom:4px;">LIVE VISITOR QUEUE (TAP TO CHECK IN / OUT)</div>
-          <div id="guard-pass-list"></div>
+          <div id="admin-dues-list"></div>
         </div>
       </div>
+    </div>
 
-      <!-- PORTAL C: TSARO HQ GOVERNANCE -->
-      <div id="portal-hq" class="hidden">
-        <div class="card">
-          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Tsaro HQ Governance — Multi-Estate Directory (Sample)</div>
-          <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">Simulated central governance overview across sample demo estates. Completely isolated from production.</p>
-          <div class="pass-item">
-            <div><strong>Greenfield Executive Estate</strong><div style="font-size:11px;color:var(--muted);">Kano &bull; 142 Pre-Approved Units &bull; Gate 1 Online</div></div>
-            <span class="status-badge st-in">Active Tenant</span>
-          </div>
-          <div class="pass-item">
-            <div><strong>Nassarawa Royale Courts</strong><div style="font-size:11px;color:var(--muted);">Kano &bull; 88 Pre-Approved Units &bull; 2 Sentry Terminals</div></div>
-            <span class="status-badge st-in">Active Tenant</span>
-          </div>
-          <div class="pass-item">
-            <div><strong>Maitama Crest Villas</strong><div style="font-size:11px;color:var(--muted);">Abuja &bull; 64 Pre-Approved Units &bull; SOS Escalation Ready</div></div>
-            <span class="status-badge st-in">Active Tenant</span>
-          </div>
+    <!-- Real Fixed 4-Tab Resident Bottom Nav -->
+    <nav class="bottom-nav" id="res-bottom-nav">
+      <div class="bnav-inner">
+        <button type="button" class="bnav-btn active" id="bn-home" onclick="setResTab('home')"><span>🏠</span><span>Home</span></button>
+        <button type="button" class="bnav-btn" id="bn-fav" onclick="setResTab('fav')"><span>⭐</span><span>Favorites</span></button>
+        <button type="button" class="bnav-btn" id="bn-passes" onclick="setResTab('passes')"><span>🕒</span><span>My Passes</span></button>
+        <button type="button" class="bnav-btn" id="bn-acct" onclick="setResTab('acct')"><span>🧾</span><span>Account</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Real WhatsApp QR Pass Modal -->
+  <div id="wa-modal" class="modal-bg hidden" onclick="if(event.target===this) closeWaModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:14px;">Tsaro Digital Gate Pass</strong>
+        <button type="button" class="icon-btn" onclick="closeWaModal()">✕</button>
+      </div>
+      <div style="background:var(--sub);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-weight:900;font-size:13px;">TSARO <span style="color:#059669;">PASS</span></span>
+          <span id="wa-code" class="badge b-dark mono"></span>
         </div>
+        <svg width="128" height="128" viewBox="0 0 64 64" style="background:#fff;border-radius:10px;padding:6px;margin:0 auto 10px;display:block;border:1px solid #e4e4e7;">
+          <rect x="4" y="4" width="18" height="18" fill="#18181b"/><rect x="8" y="8" width="10" height="10" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#18181b"/>
+          <rect x="42" y="4" width="18" height="18" fill="#18181b"/><rect x="46" y="8" width="10" height="10" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#18181b"/>
+          <rect x="4" y="42" width="18" height="18" fill="#18181b"/><rect x="8" y="46" width="10" height="10" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#18181b"/>
+          <rect x="26" y="8" width="6" height="12" fill="#059669"/><rect x="26" y="26" width="12" height="12" rx="3" fill="#18181b"/>
+          <rect x="44" y="28" width="14" height="6" fill="#059669"/><rect x="28" y="44" width="8" height="14" fill="#18181b"/>
+          <rect x="42" y="42" width="16" height="16" fill="#18181b"/><rect x="46" y="46" width="8" height="8" fill="#fff"/>
+        </svg>
+        <div id="wa-details" style="font-size:11.5px;color:var(--muted);"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-emerald" onclick="showToast('✓ Simulated WhatsApp QR Pass ready to share!'); closeWaModal();">Send QR Pass via WhatsApp</button>
+        <button type="button" class="icon-btn" style="height:auto;" onclick="closeWaModal(); switchRole('guard');">Test Gate →</button>
       </div>
     </div>
   </div>
@@ -371,16 +622,27 @@
 
   <script>
     let loginRole = 'resident';
+    let currentRole = 'resident';
+    let currentResTab = 'home';
+    let selectedDuration = '2 Hours Pass';
+    let holdTimer = null;
+    let holdPct = 0;
     let state = null;
 
-    function getInitialState() {
+    function initState() {
       return {
         sosActive: false,
-        sosType: '',
+        sosCategory: '',
         sosTime: '',
         passes: [
-          { code: 'TSR-4821', guest: 'Engr. Kabir Musa', unit: 'Plot 14B', type: 'Guest', status: 'pending', time: '09:15 AM' },
-          { code: 'TSR-3190', guest: 'DHL Express Courier', unit: 'Plot 08A', type: 'Delivery', status: 'in', time: '08:42 AM' }
+          { code: 'TR-8910', visitor: 'Engr. Kabir Musa', unit: 'Plot 14B', duration: '2 Hours Pass', status: 'pending', time: '09:20 AM' },
+          { code: 'TR-6421', visitor: 'DHL Express Courier', unit: 'Plot 08A', duration: 'Today (Until 23:59)', status: 'in', time: '08:45 AM' },
+          { code: 'TR-5012', visitor: 'Mal. Auwal Teacher', unit: 'Plot 14B', duration: 'Weekly Multi-Entry', status: 'out', time: 'Yesterday' }
+        ],
+        dues: [
+          { unit: 'Plot 14B', name: 'Engr. Amina Bello', amount: '₦25,000', paid: true },
+          { unit: 'Plot 08A', name: 'Dr. Sadiq Umar', amount: '₦25,000', paid: true },
+          { unit: 'Plot 21C', name: 'Alh. Ibrahim Danjuma', amount: '₦25,000', paid: false }
         ]
       };
     }
@@ -389,147 +651,226 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      clearTimeout(window._t);
-      window._t = setTimeout(() => { t.style.display = 'none'; }, 2600);
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 2600);
     }
 
-    function selectLoginRole(role) {
-      loginRole = role;
-      document.getElementById('login-role-resident').classList.toggle('active', role === 'resident');
-      document.getElementById('login-role-guard').classList.toggle('active', role === 'guard');
-      document.getElementById('demo-phone').value = role === 'resident' ? '+234 803 000 0000' : 'GATE-01-SENTRY';
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      const word = document.querySelector('.tsar-word');
+      if (word) word.setAttribute('fill', document.documentElement.classList.contains('dark') ? '#FFFFFF' : '#373435');
     }
 
-    function enterDemoApp() {
+    function pickLoginRole(r) {
+      loginRole = r;
+      document.getElementById('pick-resident').classList.toggle('active', r === 'resident');
+      document.getElementById('pick-guard').classList.toggle('active', r === 'guard');
+      document.getElementById('dot-resident').classList.toggle('hidden', r !== 'resident');
+      document.getElementById('dot-guard').classList.toggle('hidden', r !== 'guard');
+      document.getElementById('login-phone-lbl').textContent = r === 'resident' ? 'Pre-Approved Resident Phone Number' : 'Guard Code or Phone Number';
+      document.getElementById('login-phone').value = r === 'resident' ? '+234 803 000 0000' : 'GRD-4821';
+      document.getElementById('login-submit-btn').textContent = r === 'resident' ? 'Sign In to Residents App →' : 'Sign In to Gatehouse Sentry →';
+    }
+
+    function enterApp(overrideRole) {
       document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      switchPortal(loginRole);
+      document.getElementById('app-shell').classList.remove('hidden');
+      switchRole(overrideRole || loginRole);
       showToast('Signed into offline Tsaro Sandbox');
     }
 
-    function signOutDemo() {
-      document.getElementById('app-screen').classList.add('hidden');
+    function signOut() {
+      document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
     }
 
-    function switchPortal(portal) {
-      ['resident', 'guard', 'hq'].forEach((p) => {
-        document.getElementById('portal-' + p).classList.toggle('hidden', p !== portal);
-        document.getElementById('tab-' + p).classList.toggle('active', p === portal);
+    function switchRole(role) {
+      currentRole = role;
+      ['resident', 'guard', 'admin'].forEach((r) => {
+        document.getElementById('role-' + r).classList.toggle('hidden', r !== role);
+        document.getElementById('sw-' + r).classList.toggle('active', r === role);
       });
-      const sub = document.getElementById('active-user-sub');
-      if (portal === 'resident') sub.textContent = 'Plot 14B • Engr. Amina Bello (Resident Demo)';
-      else if (portal === 'guard') sub.textContent = 'Main Gatehouse • Officer Musa (Guard Demo)';
-      else sub.textContent = 'Tsaro HQ • Multi-Estate Governance (Demo)';
+      document.getElementById('res-bottom-nav').classList.toggle('hidden', role !== 'resident');
+      const labels = { resident: 'RESIDENT ACCESS', guard: 'GATEHOUSE SENTRY', admin: 'ESTATE ADMIN' };
+      document.getElementById('hdr-role-lbl').textContent = labels[role];
       render();
     }
 
-    function createVisitorPass() {
-      const name = document.getElementById('guest-name').value.trim() || 'Demo Visitor';
-      const type = document.getElementById('guest-type').value;
-      const code = 'TSR-' + Math.floor(1000 + Math.random() * 9000);
-      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      state.passes.unshift({ code, guest: name, unit: 'Plot 14B', type, status: 'pending', time: now });
-
-      document.getElementById('latest-qr-box').classList.remove('hidden');
-      document.getElementById('qr-guest-label').textContent = name + ' (' + type + ')';
-      document.getElementById('qr-code-label').textContent = 'Token: ' + code + ' • HMAC-SHA256 Verified';
-      document.getElementById('guest-name').value = '';
-      render();
-      showToast('Visitor QR pass ' + code + ' created!');
+    function setResTab(tab) {
+      currentResTab = tab;
+      ['home', 'fav', 'passes', 'acct'].forEach((t) => document.getElementById('bn-' + t).classList.toggle('active', t === tab));
+      document.getElementById('res-tab-home').classList.toggle('hidden', tab !== 'home');
+      const sub = document.getElementById('res-tab-sub');
+      sub.classList.toggle('hidden', tab === 'home');
+      if (tab === 'fav') {
+        sub.innerHTML = `<div class="card"><div style="font-weight:800;font-size:14px;margin-bottom:8px;">⭐ Favorite Visitors (1-Tap Re-Ping)</div>
+          ${['Dr. Yusuf Sani (Family)', 'Mal. Auwal (Children Teacher • Mon/Tue 5–6 PM)', 'Jumia Express Rider'].map(n => `
+            <div class="pass-card" style="flex-direction:row;align-items:center;justify-content:space-between;">
+              <strong>${n}</strong>
+              <button type="button" class="btn-emerald" style="width:auto;padding:5px 10px;font-size:11px;" onclick="fillFav('${n.split(' (')[0]}'); setResTab('home');">Quick Ping →</button>
+            </div>`).join('')}</div>`;
+      } else if (tab === 'passes') {
+        sub.innerHTML = `<div class="card"><div style="font-weight:800;font-size:14px;margin-bottom:6px;">🕒 My Passes &amp; Visitor Logs</div>${renderPassRows('resident')}</div>`;
+      } else if (tab === 'acct') {
+        sub.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:14px;">Itemized Estate Maintenance &amp; Security Levy</strong><span class="badge b-emerald">₦25,000 / Month</span></div>
+          <div class="pass-card" style="flex-direction:row;justify-content:space-between;align-items:center;"><div><strong>December 2026 Security Levy</strong><div style="font-size:11px;color:var(--muted);">Plot 14B &bull; Greenfield Executive Estate</div></div><span class="badge b-emerald">PAID</span></div>
+          <div class="pass-card" style="flex-direction:row;justify-content:space-between;align-items:center;"><div><strong>November 2026 Security Levy</strong><div style="font-size:11px;color:var(--muted);">Plot 14B &bull; Receipt #TSR-9921</div></div><span class="badge b-emerald">PAID</span></div></div>`;
+      }
     }
 
-    function triggerDemoSos() {
+    function fillFav(name) { document.getElementById('res-guest-name').value = name; showToast('Selected ' + name); }
+    function setDur(d, btn) {
+      selectedDuration = d;
+      document.querySelectorAll('.dur-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function generatePass() {
+      const visitor = document.getElementById('res-guest-name').value.trim() || 'Guest Visitor';
+      const code = 'TR-' + Math.floor(1000 + Math.random() * 9000);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const pass = { code, visitor, unit: 'Plot 14B', duration: selectedDuration, status: 'pending', time };
+      state.passes.unshift(pass);
+      document.getElementById('res-guest-name').value = '';
+      render();
+      openWaModal(pass);
+    }
+
+    function openWaModal(pass) {
+      document.getElementById('wa-code').textContent = pass.code;
+      document.getElementById('wa-details').innerHTML = `<strong>${pass.visitor}</strong> &bull; ${pass.unit}<br/>${pass.duration} &bull; Zero-Knowledge SHA-256 HMAC Verified`;
+      document.getElementById('wa-modal').classList.remove('hidden');
+    }
+    function closeWaModal() { document.getElementById('wa-modal').classList.add('hidden'); }
+
+    // Real 2-Second Hold SOS Ring Logic
+    function startHoldSos(e) {
+      if (e) e.preventDefault();
+      clearInterval(holdTimer);
+      holdPct = 0;
+      const arc = document.getElementById('sos-ring-arc');
+      const txt = document.getElementById('sos-hold-txt');
+      holdTimer = setInterval(() => {
+        holdPct += 5;
+        arc.style.strokeDashoffset = 415 - (415 * holdPct / 100);
+        txt.textContent = holdPct + '%';
+        if (holdPct >= 100) {
+          clearInterval(holdTimer);
+          fireSos();
+        }
+      }, 95);
+    }
+    function cancelHoldSos() {
+      clearInterval(holdTimer);
+      holdPct = 0;
+      const arc = document.getElementById('sos-ring-arc');
+      const txt = document.getElementById('sos-hold-txt');
+      if (arc) arc.style.strokeDashoffset = 415;
+      if (txt) txt.textContent = 'HOLD 2s';
+    }
+    function fireSos() {
+      cancelHoldSos();
       state.sosActive = true;
-      state.sosType = document.getElementById('sos-type').value;
+      state.sosCategory = document.getElementById('res-sos-cat').value;
       state.sosTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       render();
-      showToast('🚨 Demo SOS dispatched to Gatehouse Sentry!');
+      showToast('🚨 CRITICAL SOS sent to Gatehouse Sentry!');
     }
-
-    function resolveSos() {
+    function clearSos() {
       state.sosActive = false;
       render();
-      showToast('✓ Demo SOS incident marked resolved');
+      showToast('✓ SOS Emergency Dispatched & Resolved');
     }
 
-    function advancePass(code) {
+    function updatePassStatus(code, next) {
       const p = state.passes.find((x) => x.code === code);
       if (!p) return;
-      if (p.status === 'pending') { p.status = 'in'; showToast('✓ ' + p.guest + ' Checked In at Gate'); }
-      else if (p.status === 'in') { p.status = 'out'; showToast('Checked Out: ' + p.guest); }
+      p.status = next;
       render();
+      showToast(p.visitor + ' → ' + (next === 'in' ? 'Approved & Inside' : next === 'out' ? 'Checked Out' : 'Denied'));
     }
 
-    function verifyByCode() {
-      const raw = document.getElementById('guard-code-input').value.trim().toUpperCase();
-      const match = state.passes.find((x) => x.code === raw);
-      if (!match) { showToast('Pass code not found in demo list'); return; }
-      advancePass(match.code);
-      document.getElementById('guard-code-input').value = '';
+    function guardVerifyCode() {
+      const q = document.getElementById('guard-code-inp').value.trim().toUpperCase();
+      const match = state.passes.find((x) => x.code.toUpperCase() === q || x.visitor.toUpperCase().includes(q));
+      if (!match) { showToast('Pass not found in demo queue'); return; }
+      updatePassStatus(match.code, match.status === 'pending' ? 'in' : 'out');
+      document.getElementById('guard-code-inp').value = '';
+    }
+
+    function toggleDue(idx) {
+      state.dues[idx].paid = !state.dues[idx].paid;
+      render();
+      showToast('Updated dues status for ' + state.dues[idx].unit);
+    }
+
+    function renderPassRows(mode) {
+      return state.passes.map((p) => {
+        const badge = p.status === 'pending' ? '<span class="badge b-amber">Pending Gate Scan</span>'
+          : p.status === 'in' ? '<span class="badge b-emerald">● Approved &amp; Inside</span>'
+          : p.status === 'denied' ? '<span class="badge b-rose">Denied</span>'
+          : '<span class="badge b-sky">✓ Checked Out</span>';
+
+        const actions = mode === 'resident'
+          ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+               <button type="button" class="icon-btn" style="color:#059669;" onclick='openWaModal(${JSON.stringify(p)})'>Share Pass</button>
+               ${p.status === 'pending' ? `<button type="button" class="icon-btn btn-signout" onclick="updatePassStatus('${p.code}','denied')">Revoke Access Early</button>` : ''}
+             </div>`
+          : `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+               ${p.status === 'pending' ? `<button type="button" class="btn-emerald" style="width:auto;padding:5px 10px;font-size:11px;" onclick="updatePassStatus('${p.code}','in')">Approve &amp; Check-In</button><button type="button" class="icon-btn btn-signout" onclick="updatePassStatus('${p.code}','denied')">Deny</button>` : ''}
+               ${p.status === 'in' ? `<button type="button" class="icon-btn" style="background:#d97706;color:#fff;border:none;" onclick="updatePassStatus('${p.code}','out')">Check-Out</button>` : ''}
+             </div>`;
+
+        return `
+          <div class="pass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div><strong>${p.visitor}</strong> <span class="badge b-dark mono">${p.code}</span></div>
+              ${badge}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:11px;color:var(--muted);">${p.unit} &bull; ${p.duration} &bull; ${p.time}</span>
+              ${actions}
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function render() {
-      const banner = document.getElementById('live-sos-banner');
-      const guardBadge = document.getElementById('guard-badge');
-      if (state.sosActive) {
-        banner.classList.remove('hidden');
-        document.getElementById('sos-banner-detail').textContent = state.sosType + ' • Triggered at ' + state.sosTime + ' (Simulated Alert)';
-        guardBadge.textContent = '• SOS!';
-      } else {
-        banner.classList.add('hidden');
-        guardBadge.textContent = '';
-      }
+      // SOS visibility across Header, Resident, Guard
+      document.getElementById('sos-header-strip').classList.toggle('hidden', !state.sosActive);
+      document.getElementById('sos-strip-text').textContent = `EMERGENCY SOS: ${state.sosCategory} at Plot 14B (Engr. Amina Bello)`;
+      document.getElementById('sos-idle-wrap').classList.toggle('hidden', state.sosActive);
+      document.getElementById('sos-active-box').classList.toggle('hidden', !state.sosActive);
+      document.getElementById('sos-active-meta').textContent = `${state.sosCategory} • Dispatched ${state.sosTime}`;
+      document.getElementById('guard-sos-box').classList.toggle('hidden', !state.sosActive);
+      document.getElementById('guard-sos-cat').textContent = state.sosCategory + ' EMERGENCY';
+      document.getElementById('sw-sos-dot').textContent = state.sosActive ? '● SOS!' : '';
 
-      const pendingCount = state.passes.filter((p) => p.status === 'pending').length;
-      const inCount = state.passes.filter((p) => p.status === 'in').length;
-      document.getElementById('kpi-pending').textContent = pendingCount;
-      document.getElementById('kpi-inside').textContent = inCount;
-      document.getElementById('kpi-sos').textContent = state.sosActive ? '1' : '0';
+      document.getElementById('res-passes-list').innerHTML = renderPassRows('resident');
+      document.getElementById('guard-queue-list').innerHTML = renderPassRows('guard');
 
-      const statusMeta = (st) => st === 'pending' ? ['Pending Gate', 'st-pending'] : st === 'in' ? ['Checked In', 'st-in'] : ['Exited', 'st-out'];
+      document.getElementById('g-pending-pill').textContent = state.passes.filter(p => p.status === 'pending').length + ' Pending Scan';
+      document.getElementById('g-inside-pill').textContent = state.passes.filter(p => p.status === 'in').length + ' Inside';
 
-      document.getElementById('resident-pass-list').innerHTML = state.passes.map((p) => {
-        const [label, cls] = statusMeta(p.status);
-        return `
-          <div class="pass-item">
-            <div>
-              <div style="font-weight:700;">${p.guest} <span style="font-weight:500;color:var(--muted);">(${p.type})</span></div>
-              <div style="font-size:11px;color:var(--muted);">${p.unit} &bull; Issued ${p.time}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="code-tag">${p.code}</span>
-              <span class="status-badge ${cls}">${label}</span>
-            </div>
-          </div>`;
-      }).join('');
-
-      document.getElementById('guard-pass-list').innerHTML = state.passes.map((p) => {
-        const [label, cls] = statusMeta(p.status);
-        const actionBtn = p.status === 'pending'
-          ? `<button type="button" class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;" onclick="advancePass('${p.code}')">✓ Check In</button>`
-          : p.status === 'in'
-          ? `<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="advancePass('${p.code}')">Log Exit</button>`
-          : `<span class="status-badge st-out">Completed</span>`;
-        return `
-          <div class="pass-item">
-            <div>
-              <div style="font-weight:700;">${p.guest} <span class="code-tag" style="margin-left:4px;">${p.code}</span></div>
-              <div style="font-size:11px;color:var(--muted);">${p.unit} &bull; ${p.type} &bull; <span class="status-badge ${cls}">${label}</span></div>
-            </div>
-            <div>${actionBtn}</div>
-          </div>`;
-      }).join('');
+      document.getElementById('adm-paid-cnt').textContent = state.dues.filter(d => d.paid).length;
+      document.getElementById('adm-due-cnt').textContent = state.dues.filter(d => !d.paid).length;
+      document.getElementById('admin-dues-list').innerHTML = state.dues.map((d, idx) => `
+        <div class="pass-card" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+          <div><strong>${d.name}</strong> <span class="badge b-sky">${d.unit}</span><div style="font-size:11px;color:var(--muted);">${d.amount} Monthly Security Levy</div></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="badge ${d.paid ? 'b-emerald' : 'b-rose'}">${d.paid ? 'PAID / CURRENT' : 'OVERDUE'}</span>
+            <button type="button" class="icon-btn" onclick="toggleDue(${idx})">${d.paid ? 'Set Overdue' : 'Mark as Paid'}</button>
+          </div>
+        </div>`).join('');
     }
 
     function resetDemo() {
-      state = getInitialState();
-      document.getElementById('latest-qr-box').classList.add('hidden');
+      state = initState();
       render();
-      showToast('Demo state reset cleanly');
+      showToast('Tsaro Sandbox reset cleanly');
     }
 
-    state = getInitialState();
+    state = initState();
     render();
   </script>
 </body>
