@@ -245,13 +245,13 @@
         <!-- SYSTS-style Subtle Footer Link Bar -->
         <div class="systs-card-footer px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
           <button type="button" onclick="openAppModal('${app.id}', 'webapp')" class="text-xs font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5">
-            <span>View Live Web App</span>
+            <span>${app.demoUrl ? 'Try Interactive Demo' : 'View Live Web App'}</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
           <div class="flex items-center gap-3 text-xs">
             <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-slate-400 hover:text-sycyan font-medium">Read more</button>
             <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sycyan font-medium inline-flex items-center gap-1">
-              <span>Open</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+              <span>Live</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
             </a>
           </div>
         </div>
@@ -395,15 +395,24 @@
               </div>
             </div>
 
-            <!-- Right: Embedded Interactive Live Web App Preview (Mobile-safe zero overflow) -->
+            <!-- Right: Embedded Interactive Demo Sandbox / Live Login Switcher -->
             <div class="lg:col-span-6 min-w-0 w-full">
               <div class="rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-950 shadow-xl w-full max-w-full">
-                <div class="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="px-3 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80 shrink-0"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
-                    <span class="ml-1.5 text-[10px] sm:text-[11px] font-mono-tech text-slate-400 truncate max-w-[125px] sm:max-w-[230px]">${app.liveUrl.replace('https://', '')}</span>
+                    ${
+                      app.demoUrl
+                        ? `<div class="ml-1.5 inline-flex items-center rounded-full bg-slate-950 p-0.5 border border-slate-700">
+                             <button type="button" id="card-mode-demo-${app.id}" onclick="switchCardPreview('${app.id}', 'demo')"
+                                     class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950">Demo Sandbox</button>
+                             <button type="button" id="card-mode-live-${app.id}" onclick="switchCardPreview('${app.id}', 'live')"
+                                     class="px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-300">Live Login</button>
+                           </div>`
+                        : `<span class="ml-1.5 text-[10px] sm:text-[11px] font-mono-tech text-slate-400 truncate max-w-[140px] sm:max-w-[230px]">${app.liveUrl.replace('https://', '')}</span>`
+                    }
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="openAppModal('${app.id}', 'webapp')"
@@ -412,14 +421,15 @@
                     </button>
                     <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer"
                        class="px-2 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[10px] font-semibold inline-flex items-center gap-1">
-                      Open <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                      Live <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                     </a>
                   </div>
                 </div>
-                <div class="relative bg-slate-950 h-[340px] sm:h-[420px] w-full">
+                <div class="relative bg-slate-950 h-[430px] sm:h-[480px] w-full">
                   <iframe
-                    src="${app.liveUrl}"
-                    title="${app.name} Live Web App"
+                    id="card-iframe-${app.id}"
+                    src="${app.demoUrl || app.liveUrl}"
+                    title="${app.name} ${app.demoUrl ? 'Interactive Demo Sandbox' : 'Live Web App'}"
                     class="w-full h-full bg-white"
                     loading="lazy"
                     allow="clipboard-read; clipboard-write"
@@ -427,8 +437,14 @@
                 </div>
               </div>
               <div class="text-[11px] text-slate-500 mt-2 flex flex-wrap items-center justify-between gap-2">
-                <span><i class="fa-solid fa-eye text-cyan-400 mr-1"></i>Live interactive customer view</span>
-                <button type="button" onclick="requestSpecificApp('${app.name}')" class="text-sycyan hover:underline font-medium">Request Credentials &rarr;</button>
+                <span>
+                  ${
+                    app.demoUrl
+                      ? '<i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>Isolated website demo (sample data only — not linked to live DB)'
+                      : '<i class="fa-solid fa-eye text-cyan-400 mr-1"></i>Live interactive customer view'
+                  }
+                </span>
+                <button type="button" onclick="requestSpecificApp('${app.name}')" class="text-sycyan hover:underline font-medium">Request Live Access &rarr;</button>
               </div>
             </div>
           </div>
@@ -624,16 +640,37 @@
       if (modalVideo && !modalVideo.paused) modalVideo.pause();
     }
 
-    // Live Web App tab visibility (Tsaro, Market 360, FAM 360)
+    // Live Web App / Interactive Demo tab visibility
+    const tabWebAppLabel = document.getElementById('modal-tab-webapp-label');
+    const modeSwitcher = document.getElementById('modal-mode-switcher');
+    const demoDisclaimer = document.getElementById('modal-demo-disclaimer');
+
     if (app.hasLiveEmbed && app.liveUrl) {
       tabWebApp.classList.remove('hidden');
-      urlLabel.textContent = app.liveUrl;
       extBtn.href = app.liveUrl;
-      iframeEl.dataset.targetUrl = app.liveUrl;
-      iframeEl.src = initialTab === 'webapp' ? app.liveUrl : 'about:blank';
+      iframeEl.dataset.liveUrl = app.liveUrl;
+      iframeEl.dataset.demoUrl = app.demoUrl || '';
+
+      if (app.demoUrl) {
+        if (tabWebAppLabel) tabWebAppLabel.textContent = 'Interactive Demo';
+        if (modeSwitcher) modeSwitcher.classList.remove('hidden');
+        if (demoDisclaimer) demoDisclaimer.classList.remove('hidden');
+        iframeEl.dataset.targetUrl = app.demoUrl;
+        urlLabel.textContent = `${app.name} Offline Sandbox`;
+        styleModalModeButtons('demo');
+      } else {
+        if (tabWebAppLabel) tabWebAppLabel.textContent = 'Live Web App';
+        if (modeSwitcher) modeSwitcher.classList.add('hidden');
+        if (demoDisclaimer) demoDisclaimer.classList.add('hidden');
+        iframeEl.dataset.targetUrl = app.liveUrl;
+        urlLabel.textContent = app.liveUrl;
+      }
+      iframeEl.src = initialTab === 'webapp' ? iframeEl.dataset.targetUrl : 'about:blank';
     } else {
       tabWebApp.classList.add('hidden');
       iframeEl.dataset.targetUrl = '';
+      iframeEl.dataset.liveUrl = '';
+      iframeEl.dataset.demoUrl = '';
       iframeEl.src = 'about:blank';
     }
 
@@ -692,6 +729,55 @@
     if (tabName !== 'overview') {
       const modalVideo = document.getElementById('modal-tsaro-video');
       if (modalVideo && !modalVideo.paused) modalVideo.pause();
+    }
+  }
+
+  function styleModalModeButtons(mode) {
+    const btnDemo = document.getElementById('modal-mode-demo');
+    const btnLive = document.getElementById('modal-mode-live');
+    if (!btnDemo || !btnLive) return;
+    if (mode === 'demo') {
+      btnDemo.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950';
+      btnLive.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
+    } else {
+      btnDemo.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
+      btnLive.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-400 text-slate-950';
+    }
+  }
+
+  function setModalPreviewMode(mode) {
+    const iframeEl = document.getElementById('modal-webapp-iframe');
+    const urlLabel = document.getElementById('modal-webapp-url');
+    const disclaimer = document.getElementById('modal-demo-disclaimer');
+    if (!iframeEl) return;
+    const nextUrl = mode === 'demo' && iframeEl.dataset.demoUrl ? iframeEl.dataset.demoUrl : iframeEl.dataset.liveUrl;
+    if (!nextUrl) return;
+    iframeEl.dataset.targetUrl = nextUrl;
+    iframeEl.src = nextUrl;
+    styleModalModeButtons(mode);
+    if (urlLabel) {
+      urlLabel.textContent = mode === 'demo' ? 'Offline Sandbox (Sample Data)' : nextUrl;
+    }
+    if (disclaimer) {
+      disclaimer.classList.toggle('hidden', mode !== 'demo');
+    }
+  }
+
+  function switchCardPreview(appId, mode) {
+    const app = (window.SYLOGIC_APPS || []).find((a) => a.id === appId);
+    const iframe = document.getElementById(`card-iframe-${appId}`);
+    const btnDemo = document.getElementById(`card-mode-demo-${appId}`);
+    const btnLive = document.getElementById(`card-mode-live-${appId}`);
+    if (!app || !iframe) return;
+    const isDemo = mode === 'demo' && Boolean(app.demoUrl);
+    iframe.src = isDemo ? app.demoUrl : app.liveUrl;
+    if (btnDemo && btnLive) {
+      btnDemo.className = isDemo
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
+      btnLive.className = !isDemo
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-400 text-slate-950'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
     }
   }
 
@@ -993,6 +1079,8 @@
   window.scrollToPolicyAnchor = scrollToPolicyAnchor;
   window.openAppModal = openAppModal;
   window.switchModalTab = switchModalTab;
+  window.setModalPreviewMode = setModalPreviewMode;
+  window.switchCardPreview = switchCardPreview;
   window.reloadModalWebApp = reloadModalWebApp;
   window.closeAppModal = closeAppModal;
   window.filterPortfolio = filterPortfolio;

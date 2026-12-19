@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market 360 Interactive Demo — SyLogic Sandbox</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #007b46;
+      --emerald-dark: #065f46;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .sandbox-bar {
+      background: #064e3b;
+      color: #ecfdf5;
+      padding: 6px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 11px;
+      border-bottom: 2px solid #34d399;
+    }
+    .lang-pill {
+      display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: #d1fae5; font-size: 10.5px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: #ffffff; color: #065f46; }
+    .btn-reset {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 12px 12px 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; box-shadow: 0 6px 20px -12px rgba(15,23,42,0.14); margin-bottom: 12px;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-lockup img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+
+    .role-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .role-tab {
+      border: none; background: transparent; color: #334155; padding: 8px 6px; border-radius: 9px;
+      font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .role-tab.active { background: #fff; color: var(--emerald-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
+
+    label { display: block; font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff;
+    }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 10px auto 12px;
+    }
+    .key {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 800; font-size: 14px;
+      padding: 8px; border-radius: 10px; cursor: pointer;
+    }
+    .key:hover { background: #e2e8f0; }
+
+    .btn-primary {
+      width: 100%; border: none; border-radius: 11px; padding: 11px 14px;
+      background: linear-gradient(135deg, #007b46, #065f46); color: #fff;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-outline {
+      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+      border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .sku-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 540px) { .sku-grid { grid-template-columns: repeat(3, 1fr); } }
+    .sku-card {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: #f8fafc;
+      text-align: left; cursor: pointer; transition: 0.14s;
+    }
+    .sku-card:hover { border-color: var(--emerald); background: #ecfdf5; }
+    .sku-price { color: var(--emerald-dark); font-weight: 800; font-size: 13px; margin-top: 4px; }
+    .sku-stock { font-size: 10.5px; color: var(--muted); }
+    .low-stock { color: #dc2626 !important; font-weight: 700; }
+
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi strong { display: block; font-size: 15px; color: var(--emerald-dark); }
+    .kpi span { font-size: 10.5px; color: var(--muted); }
+
+    .receipt-box {
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 12px; margin-top: 10px;
+      font-family: monospace; font-size: 11.5px;
+    }
+    .toast {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: #064e3b; color: #ecfdf5; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.3); display: none; z-index: 99;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="sandbox-bar">
+    <span style="font-weight:700;">● INTERACTIVE DEMO &bull; Offline POS Simulation (No Live DB)</span>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div class="lang-pill">
+        <button type="button" id="lang-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button type="button" id="lang-ha" class="lang-btn" onclick="setLang('ha')">HA</button>
+      </div>
+      <button type="button" class="btn-reset" onclick="resetDemo()">↻ Reset</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+      <div class="card">
+        <div class="header-row">
+          <div class="brand-lockup">
+            <img src="../assets/market360-logo.jpg" alt="Market 360 Logo" />
+            <div>
+              <div style="font-weight:800;font-size:14px;">Market 360 <span style="color:var(--emerald)">by SyLogic</span></div>
+              <div id="t-subtitle" style="font-size:11px;color:var(--muted);">Retail Terminal Sign In (Bilingual EN / HA)</div>
+            </div>
+          </div>
+          <span style="font-size:10.5px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;">Demo Store</span>
+        </div>
+
+        <label id="t-select-role">Select Authorized Demo Role</label>
+        <div class="role-tabs">
+          <button type="button" id="login-sales" class="role-tab active" onclick="pickLoginRole('sales')">🧾 Sales Boy (POS)</button>
+          <button type="button" id="login-owner" class="role-tab" onclick="pickLoginRole('owner')">🏪 Shop Owner (Admin)</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <div>
+            <label id="t-phone-lbl">Demo Phone / ID</label>
+            <input type="text" id="demo-phone" value="08031234567" />
+          </div>
+          <div>
+            <label id="t-pin-lbl">4-Digit PIN (Demo: 1234)</label>
+            <input type="password" id="demo-pin" value="1234" maxlength="4" />
+          </div>
+        </div>
+
+        <!-- Touch PIN Keypad -->
+        <div class="keypad">
+          <button type="button" class="key" onclick="tapKey('1')">1</button>
+          <button type="button" class="key" onclick="tapKey('2')">2</button>
+          <button type="button" class="key" onclick="tapKey('3')">3</button>
+          <button type="button" class="key" onclick="tapKey('4')">4</button>
+          <button type="button" class="key" onclick="tapKey('5')">5</button>
+          <button type="button" class="key" onclick="tapKey('6')">6</button>
+          <button type="button" class="key" onclick="tapKey('7')">7</button>
+          <button type="button" class="key" onclick="tapKey('8')">8</button>
+          <button type="button" class="key" onclick="tapKey('9')">9</button>
+          <button type="button" class="key" style="font-size:11px;" onclick="clearPin()">Clear</button>
+          <button type="button" class="key" onclick="tapKey('0')">0</button>
+          <button type="button" class="key" style="font-size:11px;color:#007b46;" onclick="enterDemo()">OK ✓</button>
+        </div>
+
+        <button type="button" id="t-login-btn" class="btn-primary" onclick="enterDemo()">Sign In to Market 360 Demo →</button>
+      </div>
+    </div>
+
+    <!-- APP WORKSPACE -->
+    <div id="app-screen" class="hidden">
+      <div class="header-row">
+        <div class="brand-lockup">
+          <img src="../assets/market360-logo.jpg" alt="Market 360" />
+          <div>
+            <div style="font-weight:800;font-size:13.5px;">Al-Baraka Mart Kano <span style="color:var(--emerald)">(Demo)</span></div>
+            <div id="active-role-sub" style="font-size:11px;color:var(--muted);"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-outline" onclick="signOut()">Sign Out</button>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" id="tab-sales" class="role-tab active" onclick="switchRole('sales')">🧾 Counter POS</button>
+        <button type="button" id="tab-owner" class="role-tab" onclick="switchRole('owner')">📊 Shop Owner Inventory</button>
+      </div>
+
+      <!-- SALES BOY POS -->
+      <div id="view-sales">
+        <div class="card">
+          <div id="t-tap-hint" style="font-weight:800;font-size:13px;margin-bottom:8px;">Tap Any Product to Ring Up Sale (₦)</div>
+          <div id="sku-grid" class="sku-grid"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong id="t-cart-title">Current Counter Cart</strong>
+            <select id="pay-method" style="width:auto;padding:5px 8px;font-size:11.5px;">
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="POS Card">POS Card</option>
+            </select>
+          </div>
+          <div id="cart-list"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1.5px solid #e2e8f0;">
+            <strong style="font-size:15px;"><span id="t-total-lbl">Total</span>: <span id="cart-total" style="color:var(--emerald-dark)">₦0</span></strong>
+            <button type="button" id="t-checkout-btn" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="completeSale()">Complete Sale ✓</button>
+          </div>
+          <div id="receipt-box" class="receipt-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- SHOP OWNER INVENTORY -->
+      <div id="view-owner" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi"><strong id="kpi-sales">₦0</strong><span id="t-kpi-rev">Today's Revenue</span></div>
+          <div class="kpi"><strong id="kpi-tx">0</strong><span id="t-kpi-tx">Receipts Issued</span></div>
+          <div class="kpi"><strong id="kpi-low">0</strong><span id="t-kpi-low">Low Stock SKUs</span></div>
+        </div>
+
+        <div class="card">
+          <div id="t-stock-title" style="font-weight:800;font-size:13px;margin-bottom:8px;">Live Stock Ledger (Updates Instantly from POS)</div>
+          <div id="owner-stock-list"></div>
+        </div>
+
+        <div class="card">
+          <div id="t-shift-title" style="font-weight:800;font-size:13px;margin-bottom:6px;">Recent Cashier Shift Sales</div>
+          <div id="owner-tx-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        subtitle: 'Retail Terminal Sign In (Bilingual EN / HA)',
+        selectRole: 'Select Authorized Demo Role',
+        salesRole: '🧾 Sales Boy (POS)',
+        ownerRole: '🏪 Shop Owner (Admin)',
+        loginBtn: 'Sign In to Market 360 Demo →',
+        tapHint: 'Tap Any Product to Ring Up Sale (₦)',
+        cartTitle: 'Current Counter Cart',
+        total: 'Total',
+        checkout: 'Complete Sale ✓',
+        kpiRev: "Today's Revenue",
+        kpiTx: 'Receipts Issued',
+        kpiLow: 'Low Stock SKUs',
+        stockTitle: 'Live Stock Ledger (Updates Instantly from POS)',
+        shiftTitle: 'Recent Cashier Shift Sales',
+        emptyCart: 'Cart is empty — tap any item above to begin.'
+      },
+      ha: {
+        subtitle: 'Shigar Kanti (Turanci / Hausa)',
+        selectRole: 'Zaɓi Matsayin Gwaji',
+        salesRole: '🧾 Yaron Shago (POS)',
+        ownerRole: '🏪 Mai Shago (Admin)',
+        loginBtn: 'Shiga Gwajin Market 360 →',
+        tapHint: 'Danna Kaya Domin Yin Ciniki (₦)',
+        cartTitle: 'Kayan Cikin Kwando',
+        total: 'Jimilla',
+        checkout: 'Kammala Ciniki ✓',
+        kpiRev: 'Kudin Cinikin Yau',
+        kpiTx: 'Rasit Da Aka Fitar',
+        kpiLow: 'Kayan Da Suka Rage',
+        stockTitle: 'Jerin Kayan Shago (Yana Sabuntawa Nan Take)',
+        shiftTitle: 'Tarihin Cinikin Yaron Shago',
+        emptyCart: 'Kwando ba komai — danna wani kaya a sama.'
+      }
+    };
+
+    let lang = 'en';
+    let loginRole = 'sales';
+    let currentRole = 'sales';
+    let state = null;
+
+    function fmtNaira(n) { return '₦' + Number(n).toLocaleString(); }
+
+    function initData() {
+      return {
+        skus: [
+          { id: 'pet', name: 'SES PET Water (12pk)', price: 2400, stock: 18 },
+          { id: 'semo', name: 'Semovita 5kg Bag', price: 8500, stock: 7 },
+          { id: 'oil', name: 'SES 4L Vegetable Oil', price: 11500, stock: 5 },
+          { id: 'milk', name: 'Peak Milk Pack', price: 6800, stock: 12 },
+          { id: 'noodles', name: 'Indomie Carton', price: 12200, stock: 4 },
+          { id: 'drape', name: 'S-DRAPE Medical Pack', price: 4200, stock: 15 }
+        ],
+        cart: {},
+        sales: [
+          { id: 'RCP-1041', total: 10900, method: 'Bank Transfer', items: 2, time: '09:10 AM' }
+        ]
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._mt);
+      window._mt = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function setLang(code) {
+      lang = code;
+      document.getElementById('lang-en').classList.toggle('active', code === 'en');
+      document.getElementById('lang-ha').classList.toggle('active', code === 'ha');
+      const d = I18N[lang];
+      document.getElementById('t-subtitle').textContent = d.subtitle;
+      document.getElementById('t-select-role').textContent = d.selectRole;
+      document.getElementById('login-sales').textContent = d.salesRole;
+      document.getElementById('login-owner').textContent = d.ownerRole;
+      document.getElementById('tab-sales').textContent = d.salesRole;
+      document.getElementById('tab-owner').textContent = d.ownerRole;
+      document.getElementById('t-login-btn').textContent = d.loginBtn;
+      document.getElementById('t-tap-hint').textContent = d.tapHint;
+      document.getElementById('t-cart-title').textContent = d.cartTitle;
+      document.getElementById('t-total-lbl').textContent = d.total;
+      document.getElementById('t-checkout-btn').textContent = d.checkout;
+      document.getElementById('t-kpi-rev').textContent = d.kpiRev;
+      document.getElementById('t-kpi-tx').textContent = d.kpiTx;
+      document.getElementById('t-kpi-low').textContent = d.kpiLow;
+      document.getElementById('t-stock-title').textContent = d.stockTitle;
+      document.getElementById('t-shift-title').textContent = d.shiftTitle;
+      render();
+    }
+
+    function pickLoginRole(r) {
+      loginRole = r;
+      document.getElementById('login-sales').classList.toggle('active', r === 'sales');
+      document.getElementById('login-owner').classList.toggle('active', r === 'owner');
+    }
+
+    function tapKey(k) {
+      const inp = document.getElementById('demo-pin');
+      if (inp.value.length < 4) inp.value += k;
+    }
+    function clearPin() { document.getElementById('demo-pin').value = ''; }
+
+    function enterDemo() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      switchRole(loginRole);
+      showToast(lang === 'ha' ? 'An shiga gwajin Market 360!' : 'Signed into offline Market 360 Sandbox');
+    }
+    function signOut() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function switchRole(r) {
+      currentRole = r;
+      document.getElementById('view-sales').classList.toggle('hidden', r !== 'sales');
+      document.getElementById('view-owner').classList.toggle('hidden', r !== 'owner');
+      document.getElementById('tab-sales').classList.toggle('active', r === 'sales');
+      document.getElementById('tab-owner').classList.toggle('active', r === 'owner');
+      document.getElementById('active-role-sub').textContent = r === 'sales'
+        ? (lang === 'ha' ? 'Yaron Shago • POS Counter 1' : 'Sales Boy • POS Counter 1 (Demo)')
+        : (lang === 'ha' ? 'Mai Shago • Gudanarwar Kanti' : 'Shop Owner • Live Stock & Revenue (Demo)');
+      render();
+    }
+
+    function addToCart(id) {
+      const sku = state.skus.find((s) => s.id === id);
+      if (!sku) return;
+      const inCart = state.cart[id] || 0;
+      if (inCart >= sku.stock) { showToast('Out of demo stock — restock in Shop Owner tab!'); return; }
+      state.cart[id] = inCart + 1;
+      document.getElementById('receipt-box').classList.add('hidden');
+      render();
+    }
+
+    function decCart(id) {
+      if (!state.cart[id]) return;
+      state.cart[id] -= 1;
+      if (state.cart[id] <= 0) delete state.cart[id];
+      render();
+    }
+
+    function completeSale() {
+      const entries = Object.entries(state.cart);
+      if (!entries.length) { showToast(I18N[lang].emptyCart); return; }
+      let total = 0;
+      let count = 0;
+      const lines = [];
+      entries.forEach(([id, qty]) => {
+        const sku = state.skus.find((s) => s.id === id);
+        if (sku) {
+          sku.stock = Math.max(0, sku.stock - qty);
+          total += sku.price * qty;
+          count += qty;
+          lines.push(`${qty}x ${sku.name} — ${fmtNaira(sku.price * qty)}`);
+        }
+      });
+      const rcp = 'RCP-' + Math.floor(1050 + Math.random() * 8900);
+      const method = document.getElementById('pay-method').value;
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.sales.unshift({ id: rcp, total, method, items: count, time });
+      state.cart = {};
+
+      const box = document.getElementById('receipt-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div style="color:#34d399;font-weight:800;margin-bottom:4px;">✓ DIGITAL RECEIPT ${rcp} (${method})</div>
+        <div>${lines.join('<br/>')}</div>
+        <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;font-weight:800;">TOTAL PAID: ${fmtNaira(total)} &bull; ${time}</div>
+      `;
+      render();
+      showToast('Sale ' + rcp + ' recorded & stock updated!');
+    }
+
+    function restockSku(id) {
+      const sku = state.skus.find((s) => s.id === id);
+      if (sku) { sku.stock += 10; render(); showToast('+10 added to ' + sku.name); }
+    }
+
+    function render() {
+      document.getElementById('sku-grid').innerHTML = state.skus.map((s) => `
+        <button type="button" class="sku-card" onclick="addToCart('${s.id}')">
+          <div style="font-weight:700;font-size:12px;">${s.name}</div>
+          <div class="sku-price">${fmtNaira(s.price)}</div>
+          <div class="sku-stock ${s.stock <= 5 ? 'low-stock' : ''}">Stock: ${s.stock} ${s.stock <= 5 ? '(Low!)' : ''}</div>
+        </button>
+      `).join('');
+
+      const entries = Object.entries(state.cart);
+      let total = 0;
+      if (!entries.length) {
+        document.getElementById('cart-list').innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px 0;">${I18N[lang].emptyCart}</div>`;
+      } else {
+        document.getElementById('cart-list').innerHTML = entries.map(([id, qty]) => {
+          const s = state.skus.find((x) => x.id === id);
+          total += s.price * qty;
+          return `
+            <div class="cart-row">
+              <span><strong>${qty}×</strong> ${s.name}</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <strong>${fmtNaira(s.price * qty)}</strong>
+                <button type="button" class="btn-outline" style="padding:2px 7px;" onclick="decCart('${id}')">−</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+      document.getElementById('cart-total').textContent = fmtNaira(total);
+
+      // Owner KPIs
+      const rev = state.sales.reduce((sum, x) => sum + x.total, 0);
+      const lowCount = state.skus.filter((s) => s.stock <= 5).length;
+      document.getElementById('kpi-sales').textContent = fmtNaira(rev);
+      document.getElementById('kpi-tx').textContent = state.sales.length;
+      document.getElementById('kpi-low').textContent = lowCount;
+
+      document.getElementById('owner-stock-list').innerHTML = state.skus.map((s) => `
+        <div class="cart-row">
+          <div>
+            <strong>${s.name}</strong>
+            <div style="font-size:11px;color:var(--muted);">${fmtNaira(s.price)} &bull; <span class="${s.stock <= 5 ? 'low-stock' : ''}">Qty: ${s.stock}</span></div>
+          </div>
+          <button type="button" class="btn-outline" style="color:#065f46;border-color:#a7f3d0;" onclick="restockSku('${s.id}')">+10 Restock</button>
+        </div>
+      `).join('');
+
+      document.getElementById('owner-tx-list').innerHTML = state.sales.map((t) => `
+        <div class="cart-row">
+          <span><strong>${t.id}</strong> &bull; ${t.items} items (${t.method})</span>
+          <strong style="color:var(--emerald-dark)">${fmtNaira(t.total)}</strong>
+        </div>
+      `).join('');
+    }
+
+    function resetDemo() {
+      state = initData();
+      document.getElementById('receipt-box').classList.add('hidden');
+      render();
+      showToast('Demo store reset cleanly');
+    }
+
+    state = initData();
+    setLang('en');
+  </script>
+</body>
+</html>

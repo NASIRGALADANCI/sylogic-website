@@ -62,13 +62,13 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
   <!-- Precompiled Standalone Tailwind CSS (zero external CDN dependency) -->
-  <link rel="stylesheet" href="./tailwind.css?v=20261214e" />
+  <link rel="stylesheet" href="./tailwind.css?v=20261219" />
 
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Cache-Busted Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=20261214e" />
+  <link rel="stylesheet" href="./styles.css?v=20261219" />
 </head>
 <body class="bg-sybg text-slate-100 bg-circuit-grid min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
 
@@ -1101,7 +1101,7 @@
           <i class="fa-solid fa-layer-group text-xs"></i> Overview
         </button>
         <button type="button" id="modal-tab-webapp" onclick="switchModalTab('webapp')" class="modal-tab-btn px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-display text-xs"></i> Live Web App
+          <i class="fa-solid fa-display text-xs"></i> <span id="modal-tab-webapp-label">Interactive Demo</span>
         </button>
         <button type="button" id="modal-tab-policy" onclick="switchModalTab('policy')" class="modal-tab-btn px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
           <i class="fa-solid fa-shield-halved text-xs"></i> Privacy Policy
@@ -1128,20 +1128,28 @@
 
         <div id="modal-panel-webapp" class="hidden">
           <div class="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950 shadow-xl w-full">
-            <div class="px-3 sm:px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="px-3 sm:px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80 shrink-0"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
-                <span id="modal-webapp-url" class="ml-1.5 text-[11px] font-mono-tech text-slate-400 truncate max-w-[140px] sm:max-w-md"></span>
+                <div id="modal-mode-switcher" class="hidden ml-2 inline-flex items-center rounded-full bg-slate-950 p-0.5 border border-slate-700">
+                  <button type="button" id="modal-mode-demo" onclick="setModalPreviewMode('demo')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950">Interactive Demo</button>
+                  <button type="button" id="modal-mode-live" onclick="setModalPreviewMode('live')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300">Live Login</button>
+                </div>
+                <span id="modal-webapp-url" class="ml-1.5 text-[11px] font-mono-tech text-slate-400 truncate max-w-[140px] sm:max-w-xs"></span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="reloadModalWebApp()" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 text-[10px] font-semibold">Reload</button>
-                <a id="modal-webapp-external" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[10px] font-semibold">Full Screen</a>
+                <a id="modal-webapp-external" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-[10px] font-semibold">Live App ↗</a>
               </div>
             </div>
-            <iframe id="modal-webapp-iframe" title="Live SyLogic Web App Preview" class="w-full h-[60dvh] sm:h-[520px] bg-white" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+            <iframe id="modal-webapp-iframe" title="SyLogic Interactive Demo Preview" class="w-full h-[64dvh] sm:h-[540px] bg-white" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
           </div>
+          <p id="modal-demo-disclaimer" class="hidden text-[11px] text-slate-400 mt-2.5">
+            <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
+            <strong>Isolated Website Sandbox:</strong> Uses local sample data only—completely disconnected from your live production app and database.
+          </p>
         </div>
 
         <div id="modal-panel-policy" class="hidden">
@@ -1174,7 +1182,7 @@
   </div>
 
   <!-- Cache-Busted Scripts -->
-  <script src="./data.js?v=20261214e"></script>
-  <script src="./app.js?v=20261214e"></script>
+  <script src="./data.js?v=20261219"></script>
+  <script src="./app.js?v=20261219"></script>
 </body>
 </html>

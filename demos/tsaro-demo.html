@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tsaro Interactive Demo — SyLogic Sandbox</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --charcoal: #373435;
+      --sage: #b0c98a;
+      --emerald: #059669;
+      --emerald-dark: #064e3b;
+      --danger: #dc2626;
+      --amber: #d97706;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    /* Sandbox Banner */
+    .sandbox-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      border-bottom: 2px solid var(--sage);
+      flex-wrap: wrap;
+    }
+    .sandbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #a7f3d0;
+      letter-spacing: 0.03em;
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: #34d399;
+      display: inline-block;
+    }
+    .btn-reset {
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: rgba(255,255,255,0.2); }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 14px 12px 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.16);
+      margin-bottom: 12px;
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-lockup img { height: 34px; width: auto; border-radius: 8px; }
+    .tenant-chip {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--emerald-dark);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .role-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .role-tabs.two-col { grid-template-columns: repeat(2, 1fr); }
+    .role-tab {
+      border: none; background: transparent; color: #334155;
+      padding: 8px 6px; border-radius: 9px; font-weight: 700; font-size: 11.5px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .role-tab.active {
+      background: #ffffff; color: var(--emerald-dark);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.1);
+    }
+    label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select {
+      width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 13px; color: var(--ink); background: #fff; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--emerald); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .btn-primary {
+      width: 100%; border: none; border-radius: 11px; padding: 11px 14px;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 0 6px 16px -6px rgba(5,150,105,0.55);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* Emergency SOS Widget */
+    .sos-box {
+      background: linear-gradient(135deg, #fef2f2, #fff1f2);
+      border: 1.5px solid #fecaca;
+      border-radius: 14px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .btn-sos {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff; border: none; border-radius: 999px;
+      padding: 11px 18px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(220,38,38,0.6);
+      user-select: none; position: relative; overflow: hidden;
+    }
+    .btn-sos:active { transform: scale(0.97); }
+    .sos-alert-banner {
+      background: #991b1b; color: #fff; border-radius: 12px; padding: 12px;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      animation: sosPulse 1.4s infinite;
+    }
+    @keyframes sosPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); }
+    }
+
+    /* Pass Row & QR Preview */
+    .pass-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #f8fafc; margin-top: 8px;
+    }
+    .code-tag {
+      font-family: monospace; font-weight: 800; font-size: 12.5px;
+      background: #0f172a; color: #a7f3d0; padding: 3px 8px; border-radius: 6px;
+    }
+    .status-badge {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-in { background: #d1fae5; color: #065f46; }
+    .st-out { background: #e2e8f0; color: #475569; }
+
+    .qr-preview {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: #0f172a; color: #f8fafc;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi strong { display: block; font-size: 18px; color: var(--emerald-dark); }
+    .kpi span { font-size: 10.5px; color: var(--muted); }
+    .toast {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #a7f3d0; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      z-index: 99; display: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="sandbox-bar">
+    <span class="sandbox-pill"><span class="dot-live"></span> INTERACTIVE DEMO &bull; Offline Sample Data (Zero Live DB Link)</span>
+    <button type="button" class="btn-reset" onclick="resetDemo()">↻ Reset Demo</button>
+  </div>
+
+  <div class="container">
+    <!-- =========================================================
+         VIEW 1: DEMO SIGN-IN (Mirrors Real Tsaro Pre-Approved UI)
+         ========================================================= -->
+    <div id="login-screen">
+      <div class="card">
+        <div class="header-row">
+          <div class="brand-lockup">
+            <img src="../assets/tsaro-logo.svg" alt="Tsaro Logo" />
+            <div>
+              <div style="font-weight:800;font-size:14px;color:var(--charcoal)">Tsaro Smart Access OS</div>
+              <div style="font-size:11px;color:var(--muted)">Secure Access. Instant Emergency Response.</div>
+            </div>
+          </div>
+          <span class="tenant-chip">Demo Estate Auto-Detected</span>
+        </div>
+
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 11px;margin-bottom:12px;font-size:11.5px;color:#166534;">
+          <strong>Sandbox Mode:</strong> Pre-filled demo credentials let you explore both <strong>Resident Member</strong> and <strong>Gatehouse Sentry</strong> live without affecting real estate accounts.
+        </div>
+
+        <label>Select Demo Portal Account</label>
+        <div class="role-tabs two-col">
+          <button type="button" id="login-role-resident" class="role-tab active" onclick="selectLoginRole('resident')">🏠 Resident Member</button>
+          <button type="button" id="login-role-guard" class="role-tab" onclick="selectLoginRole('guard')">🛡️ Gatehouse Sentry</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>Pre-Approved Demo Phone</label>
+            <input type="text" id="demo-phone" value="+234 803 000 0000" />
+          </div>
+          <div>
+            <label>Security PIN (Demo: 1234)</label>
+            <input type="password" id="demo-pin" value="1234" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="enterDemoApp()">Sign In to Interactive Tsaro Demo →</button>
+        <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:9px;">
+          Greenfield Executive Estate (Sample Tenant) &bull; AES-256 &amp; SHA-256 HMAC Simulation
+        </p>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: LOGGED-IN INTERACTIVE WORKSPACE
+         ========================================================= -->
+    <div id="app-screen" class="hidden">
+      <div class="header-row" style="margin-bottom:10px;">
+        <div class="brand-lockup">
+          <img src="../assets/tsaro-logo.svg" alt="Tsaro Logo" />
+          <div>
+            <div style="font-weight:800;font-size:13px;">Greenfield Estate <span style="color:var(--emerald)">(Demo)</span></div>
+            <div id="active-user-sub" style="font-size:11px;color:var(--muted);">Plot 14B &bull; Engr. Amina Bello</div>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" onclick="signOutDemo()">Sign Out</button>
+      </div>
+
+      <!-- Live Portal Switcher -->
+      <div class="role-tabs">
+        <button type="button" id="tab-resident" class="role-tab active" onclick="switchPortal('resident')">🏠 Resident App</button>
+        <button type="button" id="tab-guard" class="role-tab" onclick="switchPortal('guard')">🛡️ Gate Sentry <span id="guard-badge" style="color:#dc2626"></span></button>
+        <button type="button" id="tab-hq" class="role-tab" onclick="switchPortal('hq')">🏢 Tsaro HQ</button>
+      </div>
+
+      <!-- Global Live SOS Banner (Visible in Guard & HQ when active) -->
+      <div id="live-sos-banner" class="sos-alert-banner hidden">
+        <div>
+          <div style="font-weight:800;font-size:13px;">🚨 EMERGENCY SOS DISPATCHED — PLOT 14B</div>
+          <div id="sos-banner-detail" style="font-size:11.5px;opacity:0.95;"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-reset" style="background:#fff;color:#991b1b;font-weight:800;" onclick="resolveSos()">✓ Mark Guard Dispatched / Clear</button>
+        </div>
+      </div>
+
+      <!-- PORTAL A: RESIDENT MEMBER -->
+      <div id="portal-resident">
+        <!-- 2-Second Hold SOS Card -->
+        <div class="sos-box" style="margin-bottom:12px;">
+          <div style="flex:1;min-width:190px;">
+            <div style="font-weight:800;color:#991b1b;font-size:13px;">Emergency SOS Panic Dispatch</div>
+            <div style="font-size:11.5px;color:#7f1d1d;">Trigger a simulated distress signal and switch to <strong>Gate Sentry</strong> to see guards receive it live.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <select id="sos-type" style="width:auto;padding:7px 8px;font-size:11.5px;border-color:#fca5a5;">
+              <option value="Security Intrusion">Security</option>
+              <option value="Medical Emergency">Medical</option>
+              <option value="Fire Alert">Fire</option>
+            </select>
+            <button type="button" class="btn-sos" onclick="triggerDemoSos()">🚨 Trigger Demo SOS</button>
+          </div>
+        </div>
+
+        <!-- Generate Visitor QR Pass -->
+        <div class="card">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:10px;">Generate Visitor QR Gate Pass</div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label>Visitor Full Name</label>
+              <input type="text" id="guest-name" placeholder="e.g., Dr. Yusuf Sani" value="Dr. Yusuf Sani" />
+            </div>
+            <div>
+              <label>Visit Category</label>
+              <select id="guest-type">
+                <option value="Guest">Family / Guest</option>
+                <option value="Delivery">Courier / Delivery</option>
+                <option value="Contractor">Maintenance Contractor</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="createVisitorPass()">Generate Zero-Knowledge QR Pass</button>
+
+          <div id="latest-qr-box" class="qr-preview hidden">
+            <svg width="64" height="64" viewBox="0 0 64 64" style="background:#fff;border-radius:8px;padding:4px;flex-shrink:0;">
+              <rect x="4" y="4" width="18" height="18" fill="#0f172a"/><rect x="8" y="8" width="10" height="10" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#0f172a"/>
+              <rect x="42" y="4" width="18" height="18" fill="#0f172a"/><rect x="46" y="8" width="10" height="10" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#0f172a"/>
+              <rect x="4" y="42" width="18" height="18" fill="#0f172a"/><rect x="8" y="46" width="10" height="10" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#0f172a"/>
+              <rect x="27" y="6" width="5" height="12" fill="#059669"/><rect x="27" y="24" width="12" height="6" fill="#0f172a"/>
+              <rect x="44" y="28" width="14" height="6" fill="#059669"/><rect x="28" y="36" width="10" height="10" fill="#0f172a"/>
+              <rect x="44" y="42" width="14" height="14" fill="#0f172a"/><rect x="48" y="46" width="6" height="6" fill="#fff"/>
+            </svg>
+            <div style="flex:1;min-width:160px;">
+              <div style="font-size:10.5px;color:#a7f3d0;font-weight:700;">SHA-256 HMAC PASS ACTIVE</div>
+              <div id="qr-guest-label" style="font-size:14px;font-weight:800;margin:2px 0;"></div>
+              <div id="qr-code-label" style="font-family:monospace;font-size:12px;color:#38bdf8;"></div>
+            </div>
+            <button type="button" class="btn-reset" style="background:#059669;border-color:#10b981;" onclick="switchPortal('guard')">Test at Gate Sentry →</button>
+          </div>
+        </div>
+
+        <!-- Resident Active Passes -->
+        <div class="card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:4px;">Your Household Visitor Passes</div>
+          <div id="resident-pass-list"></div>
+        </div>
+      </div>
+
+      <!-- PORTAL B: GATEHOUSE SENTRY -->
+      <div id="portal-guard" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi"><strong id="kpi-pending">0</strong><span>Pending Gate</span></div>
+          <div class="kpi"><strong id="kpi-inside">0</strong><span>Inside Estate</span></div>
+          <div class="kpi"><strong id="kpi-sos">0</strong><span>Active SOS</span></div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">Gatehouse Sentry — Quick Code Check-In</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input type="text" id="guard-code-input" placeholder="Enter pass code (e.g., TSR-4821)" />
+            <button type="button" class="btn-primary" style="width:auto;white-space:nowrap;padding:9px 16px;" onclick="verifyByCode()">Verify</button>
+          </div>
+          <div style="font-weight:700;font-size:11.5px;color:var(--muted);margin-bottom:4px;">LIVE VISITOR QUEUE (TAP TO CHECK IN / OUT)</div>
+          <div id="guard-pass-list"></div>
+        </div>
+      </div>
+
+      <!-- PORTAL C: TSARO HQ GOVERNANCE -->
+      <div id="portal-hq" class="hidden">
+        <div class="card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">Tsaro HQ Governance — Multi-Estate Directory (Sample)</div>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">Simulated central governance overview across sample demo estates. Completely isolated from production.</p>
+          <div class="pass-item">
+            <div><strong>Greenfield Executive Estate</strong><div style="font-size:11px;color:var(--muted);">Kano &bull; 142 Pre-Approved Units &bull; Gate 1 Online</div></div>
+            <span class="status-badge st-in">Active Tenant</span>
+          </div>
+          <div class="pass-item">
+            <div><strong>Nassarawa Royale Courts</strong><div style="font-size:11px;color:var(--muted);">Kano &bull; 88 Pre-Approved Units &bull; 2 Sentry Terminals</div></div>
+            <span class="status-badge st-in">Active Tenant</span>
+          </div>
+          <div class="pass-item">
+            <div><strong>Maitama Crest Villas</strong><div style="font-size:11px;color:var(--muted);">Abuja &bull; 64 Pre-Approved Units &bull; SOS Escalation Ready</div></div>
+            <span class="status-badge st-in">Active Tenant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let loginRole = 'resident';
+    let state = null;
+
+    function getInitialState() {
+      return {
+        sosActive: false,
+        sosType: '',
+        sosTime: '',
+        passes: [
+          { code: 'TSR-4821', guest: 'Engr. Kabir Musa', unit: 'Plot 14B', type: 'Guest', status: 'pending', time: '09:15 AM' },
+          { code: 'TSR-3190', guest: 'DHL Express Courier', unit: 'Plot 08A', type: 'Delivery', status: 'in', time: '08:42 AM' }
+        ]
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function selectLoginRole(role) {
+      loginRole = role;
+      document.getElementById('login-role-resident').classList.toggle('active', role === 'resident');
+      document.getElementById('login-role-guard').classList.toggle('active', role === 'guard');
+      document.getElementById('demo-phone').value = role === 'resident' ? '+234 803 000 0000' : 'GATE-01-SENTRY';
+    }
+
+    function enterDemoApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      switchPortal(loginRole);
+      showToast('Signed into offline Tsaro Sandbox');
+    }
+
+    function signOutDemo() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function switchPortal(portal) {
+      ['resident', 'guard', 'hq'].forEach((p) => {
+        document.getElementById('portal-' + p).classList.toggle('hidden', p !== portal);
+        document.getElementById('tab-' + p).classList.toggle('active', p === portal);
+      });
+      const sub = document.getElementById('active-user-sub');
+      if (portal === 'resident') sub.textContent = 'Plot 14B • Engr. Amina Bello (Resident Demo)';
+      else if (portal === 'guard') sub.textContent = 'Main Gatehouse • Officer Musa (Guard Demo)';
+      else sub.textContent = 'Tsaro HQ • Multi-Estate Governance (Demo)';
+      render();
+    }
+
+    function createVisitorPass() {
+      const name = document.getElementById('guest-name').value.trim() || 'Demo Visitor';
+      const type = document.getElementById('guest-type').value;
+      const code = 'TSR-' + Math.floor(1000 + Math.random() * 9000);
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.passes.unshift({ code, guest: name, unit: 'Plot 14B', type, status: 'pending', time: now });
+
+      document.getElementById('latest-qr-box').classList.remove('hidden');
+      document.getElementById('qr-guest-label').textContent = name + ' (' + type + ')';
+      document.getElementById('qr-code-label').textContent = 'Token: ' + code + ' • HMAC-SHA256 Verified';
+      document.getElementById('guest-name').value = '';
+      render();
+      showToast('Visitor QR pass ' + code + ' created!');
+    }
+
+    function triggerDemoSos() {
+      state.sosActive = true;
+      state.sosType = document.getElementById('sos-type').value;
+      state.sosTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      render();
+      showToast('🚨 Demo SOS dispatched to Gatehouse Sentry!');
+    }
+
+    function resolveSos() {
+      state.sosActive = false;
+      render();
+      showToast('✓ Demo SOS incident marked resolved');
+    }
+
+    function advancePass(code) {
+      const p = state.passes.find((x) => x.code === code);
+      if (!p) return;
+      if (p.status === 'pending') { p.status = 'in'; showToast('✓ ' + p.guest + ' Checked In at Gate'); }
+      else if (p.status === 'in') { p.status = 'out'; showToast('Checked Out: ' + p.guest); }
+      render();
+    }
+
+    function verifyByCode() {
+      const raw = document.getElementById('guard-code-input').value.trim().toUpperCase();
+      const match = state.passes.find((x) => x.code === raw);
+      if (!match) { showToast('Pass code not found in demo list'); return; }
+      advancePass(match.code);
+      document.getElementById('guard-code-input').value = '';
+    }
+
+    function render() {
+      const banner = document.getElementById('live-sos-banner');
+      const guardBadge = document.getElementById('guard-badge');
+      if (state.sosActive) {
+        banner.classList.remove('hidden');
+        document.getElementById('sos-banner-detail').textContent = state.sosType + ' • Triggered at ' + state.sosTime + ' (Simulated Alert)';
+        guardBadge.textContent = '• SOS!';
+      } else {
+        banner.classList.add('hidden');
+        guardBadge.textContent = '';
+      }
+
+      const pendingCount = state.passes.filter((p) => p.status === 'pending').length;
+      const inCount = state.passes.filter((p) => p.status === 'in').length;
+      document.getElementById('kpi-pending').textContent = pendingCount;
+      document.getElementById('kpi-inside').textContent = inCount;
+      document.getElementById('kpi-sos').textContent = state.sosActive ? '1' : '0';
+
+      const statusMeta = (st) => st === 'pending' ? ['Pending Gate', 'st-pending'] : st === 'in' ? ['Checked In', 'st-in'] : ['Exited', 'st-out'];
+
+      document.getElementById('resident-pass-list').innerHTML = state.passes.map((p) => {
+        const [label, cls] = statusMeta(p.status);
+        return `
+          <div class="pass-item">
+            <div>
+              <div style="font-weight:700;">${p.guest} <span style="font-weight:500;color:var(--muted);">(${p.type})</span></div>
+              <div style="font-size:11px;color:var(--muted);">${p.unit} &bull; Issued ${p.time}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="code-tag">${p.code}</span>
+              <span class="status-badge ${cls}">${label}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('guard-pass-list').innerHTML = state.passes.map((p) => {
+        const [label, cls] = statusMeta(p.status);
+        const actionBtn = p.status === 'pending'
+          ? `<button type="button" class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;" onclick="advancePass('${p.code}')">✓ Check In</button>`
+          : p.status === 'in'
+          ? `<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:11px;" onclick="advancePass('${p.code}')">Log Exit</button>`
+          : `<span class="status-badge st-out">Completed</span>`;
+        return `
+          <div class="pass-item">
+            <div>
+              <div style="font-weight:700;">${p.guest} <span class="code-tag" style="margin-left:4px;">${p.code}</span></div>
+              <div style="font-size:11px;color:var(--muted);">${p.unit} &bull; ${p.type} &bull; <span class="status-badge ${cls}">${label}</span></div>
+            </div>
+            <div>${actionBtn}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function resetDemo() {
+      state = getInitialState();
+      document.getElementById('latest-qr-box').classList.add('hidden');
+      render();
+      showToast('Demo state reset cleanly');
+    }
+
+    state = getInitialState();
+    render();
+  </script>
+</body>
+</html>
