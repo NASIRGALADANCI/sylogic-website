@@ -18,7 +18,10 @@ window.SYLOGIC_CONFIG = {
   domainUrl: 'https://sylogic.systsengineering.com',
   logoPngPath: './assets/sylogic-logo.png',
   brandCardPath: './assets/sylogic-brand-card.png',
-  tsaroVideoPath: './assets/LATEST TSARO AD 1210.mp4'
+  tsaroVideoPath: './assets/Tsaro_App_Ad_2_Enterprise_Edition.mp4',
+  tsaroClassicVideoPath: './assets/LATEST TSARO AD 1210.mp4',
+  market360VideoPath: './assets/Market360-Promo-Ad.mp4',
+  fam360VideoPath: './assets/FAM360-Promo-Ad.mp4'
 };
 
 window.SYLOGIC_APPS = [
@@ -44,7 +47,12 @@ window.SYLOGIC_APPS = [
     liveButtonLabel: 'Open Tsaro Full Screen',
     hasLiveEmbed: true,
     hasVideo: true,
-    videoPath: './assets/LATEST TSARO AD 1210.mp4',
+    videoPath: './assets/Tsaro_App_Ad_2_Enterprise_Edition.mp4',
+    videoTitle: 'Tsaro Enterprise Edition — Official Video Ad',
+    videoDuration: '1:15',
+    secondaryVideoPath: './assets/LATEST TSARO AD 1210.mp4',
+    secondaryVideoTitle: 'Tsaro Estate Access & SOS — Classic Ad',
+    secondaryVideoDuration: '0:50',
     summary:
       'Tsaro Smart Access & Emergency Response OS replaces manual estate gate books with pre-approved member authentication, Zero-Knowledge SHA-256 HMAC QR clearance, Gatehouse Sentry verification, and 2-second hold Emergency SOS dispatch.',
     portals: [
@@ -155,7 +163,10 @@ window.SYLOGIC_APPS = [
     demoUrl: './demos/market360-demo.html',
     liveButtonLabel: 'Open Market 360 Full Screen',
     hasLiveEmbed: true,
-    hasVideo: false,
+    hasVideo: true,
+    videoPath: './assets/Market360-Promo-Ad.mp4',
+    videoTitle: 'Market 360 — Official Retail POS Promo Ad',
+    videoDuration: '1:10',
     summary:
       'OWASP-hardened retail terminal and inventory POS engineered by SyLogic for supermarkets, shops, and distributors—featuring instant English & Hausa (EN/HA) switching, touch 4-digit PIN keypad, and HQ-authorized biometric sign-in.',
     portals: [
@@ -247,7 +258,10 @@ window.SYLOGIC_APPS = [
     demoUrl: './demos/fam360-demo.html',
     liveButtonLabel: 'Open FAM 360 Full Screen',
     hasLiveEmbed: true,
-    hasVideo: false,
+    hasVideo: true,
+    videoPath: './assets/FAM360-Promo-Ad.mp4',
+    videoTitle: 'FAM 360 — Official 6-Portal Facility Promo Ad',
+    videoDuration: '0:52',
     summary:
       'Cloud-active enterprise facility administration gateway uniting 6 role-segregated portals, 8 maintenance disciplines, 3-party job sign-off (Staff, Service Officer, HoS), FMPI scoring, and Nigerian Naira (₦) reimbursable settlement.',
     rolePortals: [

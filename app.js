@@ -116,10 +116,8 @@
       btn.classList.toggle('active', btn.getAttribute('data-nav') === targetView);
     });
 
-    if (targetView !== 'portfolio') {
-      const portfolioVideo = document.getElementById('portfolio-tsaro-video');
-      if (portfolioVideo && !portfolioVideo.paused) portfolioVideo.pause();
-    }
+    // Pause any playing video ads when switching tabs
+    pauseAllVideos();
 
     closeMobileMenu();
 
@@ -249,7 +247,11 @@
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
           <div class="flex items-center gap-3 text-xs">
-            <button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-slate-400 hover:text-sycyan font-medium">Read more</button>
+            ${
+              app.hasVideo
+                ? `<button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-emerald-400 hover:text-sycyan font-semibold inline-flex items-center gap-1"><i class="fa-solid fa-circle-play text-[10px]"></i><span>Watch Ad</span></button>`
+                : `<button type="button" onclick="openAppModal('${app.id}', 'overview')" class="text-slate-400 hover:text-sycyan font-medium">Read more</button>`
+            }
             <a href="${app.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sycyan font-medium inline-flex items-center gap-1">
               <span>Live</span> <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
             </a>
@@ -378,6 +380,14 @@
                           class="px-3.5 py-2 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition inline-flex items-center gap-1.5">
                          <i class="fa-brands fa-android text-xs"></i> ${app.apkLabel || 'Download APK'}
                        </a>`
+                    : ''
+                }
+                ${
+                  app.hasVideo
+                    ? `<button type="button" onclick="openAppModal('${app.id}', 'overview')"
+                               class="px-3.5 py-2 rounded-full text-xs font-semibold bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25 transition inline-flex items-center gap-1.5">
+                         <i class="fa-solid fa-circle-play text-[11px]"></i> Watch Ad
+                       </button>`
                     : ''
                 }
                 <button type="button" onclick="openAppModal('${app.id}', 'overview')"
@@ -631,13 +641,40 @@
 
     policyEl.innerHTML = app.policyHtml;
 
-    // Video wrap for Tsaro
-    if (app.hasVideo) {
+    // Video wrap for any app with an official video ad (Tsaro, Market 360, FAM 360)
+    const modalVideo = document.getElementById('modal-tsaro-video');
+    const modalVideoFallback = document.getElementById('modal-tsaro-video-fallback');
+    const modalVideoTitle = document.getElementById('modal-video-title');
+    const modalVideoSwitcher = document.getElementById('modal-video-switcher');
+    pauseAllVideos();
+
+    if (app.hasVideo && app.videoPath && modalVideo) {
       videoWrap.classList.remove('hidden');
+      if (modalVideoFallback) modalVideoFallback.classList.add('hidden');
+      modalVideo.dataset.primarySrc = app.videoPath;
+      modalVideo.dataset.primaryTitle = app.videoTitle || `${app.name} — Official Video Ad`;
+      modalVideo.dataset.secondarySrc = app.secondaryVideoPath || '';
+      modalVideo.dataset.secondaryTitle = app.secondaryVideoTitle || '';
+      modalVideo.src = app.videoPath;
+      modalVideo.load();
+      if (modalVideoTitle) modalVideoTitle.textContent = modalVideo.dataset.primaryTitle;
+
+      if (modalVideoSwitcher) {
+        if (app.secondaryVideoPath) {
+          modalVideoSwitcher.classList.remove('hidden');
+          styleModalVideoButtons('primary');
+        } else {
+          modalVideoSwitcher.classList.add('hidden');
+        }
+      }
     } else {
       videoWrap.classList.add('hidden');
-      const modalVideo = document.getElementById('modal-tsaro-video');
-      if (modalVideo && !modalVideo.paused) modalVideo.pause();
+      if (modalVideoSwitcher) modalVideoSwitcher.classList.add('hidden');
+      if (modalVideo) {
+        if (!modalVideo.paused) modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+      }
     }
 
     // Live Web App / Interactive Demo tab visibility
@@ -816,19 +853,99 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Tsaro Video Fallback Handling
+  // 6. Official Video Ads Playback, Switching & Fallback Handling
   // ---------------------------------------------------------------------------
+  function pauseAllVideos(exceptEl = null) {
+    document.querySelectorAll('video').forEach((v) => {
+      if (v !== exceptEl && !v.paused) {
+        v.pause();
+      }
+    });
+  }
+
   function initVideoFallbackHandlers() {
     bindVideoFallback('portfolio-tsaro-video', 'portfolio-tsaro-video-fallback');
     bindVideoFallback('modal-tsaro-video', 'modal-tsaro-video-fallback');
+
+    // Auto-pause any other playing video when a user starts playing one
+    document.querySelectorAll('video').forEach((video) => {
+      video.addEventListener('play', () => pauseAllVideos(video));
+    });
   }
 
   function bindVideoFallback(videoId, fallbackId) {
     const video = document.getElementById(videoId);
     const fallback = document.getElementById(fallbackId);
     if (!video || !fallback) return;
-    video.addEventListener('error', () => fallback.classList.remove('hidden'));
+    video.addEventListener('error', () => {
+      if (video.getAttribute('src')) fallback.classList.remove('hidden');
+    });
     video.addEventListener('loadeddata', () => fallback.classList.add('hidden'));
+  }
+
+  function switchTsaroPortfolioVideo(variant) {
+    const video = document.getElementById('portfolio-tsaro-video');
+    const titleEl = document.getElementById('portfolio-tsaro-video-title');
+    const descEl = document.getElementById('portfolio-tsaro-video-desc');
+    const btnEnt = document.getElementById('tsaro-ad-btn-enterprise');
+    const btnCls = document.getElementById('tsaro-ad-btn-classic');
+    if (!video || !window.SYLOGIC_CONFIG) return;
+
+    const isClassic = variant === 'classic';
+    const nextSrc = isClassic
+      ? window.SYLOGIC_CONFIG.tsaroClassicVideoPath
+      : window.SYLOGIC_CONFIG.tsaroVideoPath;
+
+    pauseAllVideos();
+    video.src = nextSrc;
+    video.load();
+
+    if (titleEl) {
+      titleEl.innerHTML = isClassic
+        ? 'Tsaro in Action &mdash; Estate Access &amp; SOS'
+        : 'Tsaro in Action &mdash; Enterprise Edition';
+    }
+    if (descEl) {
+      descEl.innerHTML = isClassic
+        ? 'Watch how <strong class="text-white">Tsaro</strong> delivers pre-approved estate access control, Zero-Knowledge QR gate clearance, and instant 2-second hold Emergency SOS dispatch (0:50).'
+        : 'Watch our brand-new <strong class="text-white">Tsaro Enterprise Edition</strong> ad (1:15) showcasing pre-approved estate access control, Zero-Knowledge QR gate clearance, Guard Sentry terminal, and 2-second hold Emergency SOS dispatch.';
+    }
+    if (btnEnt && btnCls) {
+      btnEnt.className = !isClassic
+        ? 'px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white transition';
+      btnCls.className = isClassic
+        ? 'px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white transition';
+    }
+  }
+
+  function styleModalVideoButtons(which) {
+    const btnPrimary = document.getElementById('modal-vid-primary');
+    const btnSecondary = document.getElementById('modal-vid-secondary');
+    if (!btnPrimary || !btnSecondary) return;
+    btnPrimary.className =
+      which === 'primary'
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
+    btnSecondary.className =
+      which === 'secondary'
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300';
+  }
+
+  function switchModalVideo(which) {
+    const video = document.getElementById('modal-tsaro-video');
+    const titleEl = document.getElementById('modal-video-title');
+    if (!video) return;
+    const src = which === 'secondary' ? video.dataset.secondarySrc : video.dataset.primarySrc;
+    const title = which === 'secondary' ? video.dataset.secondaryTitle : video.dataset.primaryTitle;
+    if (!src) return;
+    pauseAllVideos();
+    video.src = src;
+    video.load();
+    if (titleEl && title) titleEl.textContent = title;
+    styleModalVideoButtons(which);
   }
 
   function reloadTsaroVideos() {
@@ -837,7 +954,8 @@
       const fallback = document.getElementById(`${id}-fallback`);
       if (!video) return;
       if (fallback) fallback.classList.add('hidden');
-      video.src = `${window.SYLOGIC_CONFIG.tsaroVideoPath}?v=${Date.now()}`;
+      const current = (video.getAttribute('src') || window.SYLOGIC_CONFIG.tsaroVideoPath).split('?')[0];
+      video.src = `${current}?v=${Date.now()}`;
       video.load();
     });
   }
@@ -1085,6 +1203,8 @@
   window.closeAppModal = closeAppModal;
   window.filterPortfolio = filterPortfolio;
   window.requestSpecificApp = requestSpecificApp;
+  window.switchTsaroPortfolioVideo = switchTsaroPortfolioVideo;
+  window.switchModalVideo = switchModalVideo;
   window.reloadTsaroVideos = reloadTsaroVideos;
   window.resetRequestForm = resetRequestForm;
   window.resetContactForm = resetContactForm;

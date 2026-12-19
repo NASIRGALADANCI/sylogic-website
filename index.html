@@ -62,13 +62,13 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
 
   <!-- Precompiled Standalone Tailwind CSS (zero external CDN dependency) -->
-  <link rel="stylesheet" href="./tailwind.css?v=20261219" />
+  <link rel="stylesheet" href="./tailwind.css?v=20261219c" />
 
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Cache-Busted Custom Stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=20261219" />
+  <link rel="stylesheet" href="./styles.css?v=20261219c" />
 </head>
 <body class="bg-sybg text-slate-100 bg-circuit-grid min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
 
@@ -220,6 +220,147 @@
         </div>
       </div>
 
+      <!-- 2B. Official Video Ads Showcase (Tsaro Enterprise, Market 360 & FAM 360) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-widest text-sycyan">
+              <i class="fa-solid fa-clapperboard text-[11px]"></i> Official Video Ads &bull; HD 720p
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white mt-1">Watch Our Flagships in Action</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore our newly produced commercial video ads for Tsaro Enterprise Edition, Market 360, and FAM 360.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('portfolio')" class="text-xs sm:text-sm font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto">
+            <span>Open Interactive Demos &amp; Portfolio</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Ad 1: Tsaro Enterprise Edition -->
+          <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between border-emerald-500/25">
+            <div>
+              <div class="relative aspect-video video-frame-dark border-b border-slate-800/80 w-full overflow-hidden">
+                <video
+                  id="home-tsaro-video"
+                  class="w-full h-full object-contain"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  src="./assets/Tsaro_App_Ad_2_Enterprise_Edition.mp4"
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="h-7 px-1.5 rounded-lg bg-slate-100 border border-emerald-500/40 flex items-center justify-center shrink-0">
+                      <img src="./assets/tsaro-logo.svg" alt="Tsaro Logo" class="h-full w-auto object-contain" />
+                    </div>
+                    <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">New Ad</span>
+                  </div>
+                  <span class="text-[10px] font-mono-tech text-slate-400">1:15 &bull; HD</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-1">Tsaro &mdash; Enterprise Edition</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Smart estate access control, Zero-Knowledge QR gate clearance, Guard Sentry terminal, and 2-second hold Emergency SOS.
+                </p>
+              </div>
+            </div>
+            <div class="systs-card-footer px-5 py-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="openAppModal('tsaro', 'webapp')" class="text-xs font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5">
+                <span>Try Tsaro Demo</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+              <button type="button" onclick="requestSpecificApp('Tsaro')" class="text-xs font-medium text-slate-400 hover:text-emerald-300">Request App</button>
+            </div>
+          </div>
+
+          <!-- Ad 2: Market 360 Promo Ad -->
+          <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between border-emerald-500/25">
+            <div>
+              <div class="relative aspect-video video-frame-dark border-b border-slate-800/80 w-full overflow-hidden">
+                <video
+                  id="home-market360-video"
+                  class="w-full h-full object-contain"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  src="./assets/Market360-Promo-Ad.mp4"
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-950 border border-emerald-500/45 overflow-hidden shrink-0">
+                      <img src="./assets/market360-logo.jpg" alt="Market 360 Logo" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">New Ad</span>
+                  </div>
+                  <span class="text-[10px] font-mono-tech text-slate-400">1:10 &bull; HD</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-1">Market 360 &mdash; Smart Retail POS</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Bilingual English &amp; Hausa (EN/HA) shop POS, multi-unit selling, Credit (Bashi) control, thermal receipts, and live profit tracking.
+                </p>
+              </div>
+            </div>
+            <div class="systs-card-footer px-5 py-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="openAppModal('market360', 'webapp')" class="text-xs font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5">
+                <span>Try Market 360 Demo</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+              <button type="button" onclick="requestSpecificApp('Market 360')" class="text-xs font-medium text-slate-400 hover:text-emerald-300">Request App</button>
+            </div>
+          </div>
+
+          <!-- Ad 3: FAM 360 Promo Ad -->
+          <div class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between border-sky-500/25">
+            <div>
+              <div class="relative aspect-video video-frame-dark border-b border-slate-800/80 w-full overflow-hidden">
+                <video
+                  id="home-fam360-video"
+                  class="w-full h-full object-contain"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  src="./assets/FAM360-Promo-Ad.mp4"
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-slate-100 border border-sky-400/50 p-0.5 flex items-center justify-center shrink-0">
+                      <img src="./assets/fam360-logo.svg" alt="FAM 360 Logo" class="w-full h-full object-contain" />
+                    </div>
+                    <span class="text-[10px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">New Ad</span>
+                  </div>
+                  <span class="text-[10px] font-mono-tech text-slate-400">0:52 &bull; HD</span>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-1">FAM 360 &mdash; 6-Portal Facility Ops</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  End-to-end corporate facility maintenance across 6 role portals, 3-party sign-off, live FMPI scoring, and Naira (₦) settlement.
+                </p>
+              </div>
+            </div>
+            <div class="systs-card-footer px-5 py-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="openAppModal('fam360', 'webapp')" class="text-xs font-semibold text-sycyan hover:underline inline-flex items-center gap-1.5">
+                <span>Try FAM 360 Demo</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+              <button type="button" onclick="requestSpecificApp('FAM 360')" class="text-xs font-medium text-slate-400 hover:text-sky-300">Request App</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 3. SYSTS-Style Editorial Split Section ("Inside SyLogic") -->
       <div class="surface-band border-y border-slate-800/70 bg-slate-950/35">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -321,52 +462,158 @@
             <div class="h-px flex-1 bg-slate-800 hidden sm:block"></div>
           </div>
 
-          <!-- Tsaro in Action (Right after Live Flagship Web Applications header) -->
-          <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 border-emerald-500/25 mb-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-              <div class="lg:col-span-5 min-w-0">
-                <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                  <img src="./assets/tsaro-logo.svg" alt="Tsaro Logo" class="h-9 w-auto rounded-lg" />
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-tech uppercase tracking-wider">
-                    <i class="fa-solid fa-film"></i> Official Video Ad
-                  </span>
+          <!-- Official Video Ads Theater (Right after Live Flagship Web Applications header) -->
+          <div class="space-y-6 mb-10">
+            <!-- Featured Row: Tsaro in Action (New Enterprise Edition + Classic Ad toggle) -->
+            <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 border-emerald-500/25">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                <div class="lg:col-span-5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <div class="h-9 px-2 rounded-lg bg-slate-100 border border-emerald-500/40 flex items-center justify-center">
+                      <img src="./assets/tsaro-logo.svg" alt="Tsaro Logo" class="h-full w-auto object-contain" />
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-tech uppercase tracking-wider">
+                      <i class="fa-solid fa-film"></i> Official Video Ads
+                    </span>
+                  </div>
+                  <h2 id="portfolio-tsaro-video-title" class="font-display text-xl sm:text-3xl font-semibold text-white mb-2">Tsaro in Action &mdash; Enterprise Edition</h2>
+                  <p id="portfolio-tsaro-video-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                    Watch our brand-new <strong class="text-white">Tsaro Enterprise Edition</strong> ad (1:15) showcasing pre-approved estate access control, Zero-Knowledge QR gate clearance, Guard Sentry terminal, and 2-second hold Emergency SOS dispatch.
+                  </p>
+
+                  <!-- Switch between New Enterprise Edition Ad and Classic Tsaro Ad -->
+                  <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-slate-950/80 border border-slate-800 mb-5">
+                    <button type="button" id="tsaro-ad-btn-enterprise" onclick="switchTsaroPortfolioVideo('enterprise')"
+                            class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-slate-950 transition">
+                      <i class="fa-solid fa-bolt mr-1 text-[10px]"></i>Enterprise Edition (1:15)
+                    </button>
+                    <button type="button" id="tsaro-ad-btn-classic" onclick="switchTsaroPortfolioVideo('classic')"
+                            class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white transition">
+                      Classic Estate Ad (0:50)
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2.5">
+                    <button type="button" onclick="openAppModal('tsaro', 'webapp')"
+                            class="btn-cyan px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
+                      <i class="fa-solid fa-display text-xs"></i>
+                      <span>Try Tsaro Interactive Demo</span>
+                    </button>
+                    <button type="button" onclick="openAppModal('tsaro', 'policy')"
+                            class="btn-ghost-cyan px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                      <i class="fa-solid fa-shield-halved"></i>
+                      <span>Tsaro Privacy Charter</span>
+                    </button>
+                  </div>
                 </div>
-                <h2 class="font-display text-xl sm:text-3xl font-semibold text-white mb-2">Tsaro in Action</h2>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                  Watch how <strong class="text-white">Tsaro</strong> delivers pre-approved estate access control, Zero-Knowledge QR gate clearance, and instant 2-second hold Emergency SOS dispatch.
-                </p>
-                <div class="flex flex-wrap gap-2.5">
-                  <button type="button" onclick="openAppModal('tsaro', 'webapp')"
-                          class="btn-cyan px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
-                    <i class="fa-solid fa-display text-xs"></i>
-                    <span>Preview Live Web App</span>
+
+                <div class="lg:col-span-7 min-w-0">
+                  <div class="relative rounded-2xl overflow-hidden video-frame-dark border border-slate-800 aspect-video shadow-xl w-full">
+                    <video
+                      id="portfolio-tsaro-video"
+                      class="w-full h-full object-contain"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      src="./assets/Tsaro_App_Ad_2_Enterprise_Edition.mp4"
+                    >
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                    <div id="portfolio-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950">
+                      <i class="fa-solid fa-clapperboard text-sycyan text-2xl mb-3"></i>
+                      <h3 class="font-display text-base font-bold text-white mb-1">Tsaro Video Preview Ready</h3>
+                      <button type="button" onclick="reloadTsaroVideos()" class="mt-3 btn-ghost-cyan px-4 py-2 rounded-full text-xs font-semibold">Reload Video</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Companion Row: Market 360 & FAM 360 New Official Promo Ads -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Market 360 Video Ad Card -->
+              <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 border-emerald-500/25 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-500/45 overflow-hidden shrink-0">
+                        <img src="./assets/market360-logo.jpg" alt="Market 360 Logo" class="w-full h-full object-cover" />
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="font-display text-base sm:text-lg font-semibold text-white truncate">Market 360 in Action</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Official Retail POS Promo Ad &bull; 1:10 HD</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-tech uppercase tracking-wider shrink-0">
+                      <i class="fa-solid fa-film"></i> New Ad
+                    </span>
+                  </div>
+                  <div class="relative rounded-2xl overflow-hidden video-frame-dark border border-slate-800 aspect-video shadow-lg w-full mb-4">
+                    <video
+                      id="portfolio-market360-video"
+                      class="w-full h-full object-contain"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      src="./assets/Market360-Promo-Ad.mp4"
+                    >
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                    See how <strong class="text-white">Market 360</strong> powers bilingual English/Hausa (EN/HA) counter sales, multi-unit stock control, Bargain checkout, and Shop Owner credit approvals.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+                  <button type="button" onclick="openAppModal('market360', 'webapp')" class="btn-cyan px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-display text-[11px]"></i> Try Market 360 Demo
                   </button>
-                  <button type="button" onclick="openAppModal('tsaro', 'policy')"
-                          class="btn-ghost-cyan px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Tsaro Privacy Charter</span>
+                  <button type="button" onclick="requestSpecificApp('Market 360')" class="btn-ghost-cyan px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-paper-plane text-[10px]"></i> Request App
                   </button>
                 </div>
               </div>
 
-              <div class="lg:col-span-7 min-w-0">
-                <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video shadow-xl w-full">
-                  <video
-                    id="portfolio-tsaro-video"
-                    class="w-full h-full object-cover"
-                    controls
-                    playsinline
-                    preload="metadata"
-                    poster="./assets/sylogic-systs-card-16x9.png"
-                    src="./assets/LATEST TSARO AD 1210.mp4"
-                  >
-                    Your browser does not support HTML5 video playback.
-                  </video>
-                  <div id="portfolio-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950">
-                    <i class="fa-solid fa-clapperboard text-sycyan text-2xl mb-3"></i>
-                    <h3 class="font-display text-base font-bold text-white mb-1">Tsaro Video Preview Ready</h3>
-                    <button type="button" onclick="reloadTsaroVideos()" class="mt-3 btn-ghost-cyan px-4 py-2 rounded-full text-xs font-semibold">Reload Video</button>
+              <!-- FAM 360 Video Ad Card -->
+              <div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 border-sky-500/25 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-slate-100 border border-sky-400/50 p-1 flex items-center justify-center shrink-0">
+                        <img src="./assets/fam360-logo.svg" alt="FAM 360 Logo" class="w-full h-full object-contain" />
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="font-display text-base sm:text-lg font-semibold text-white truncate">FAM 360 in Action</h3>
+                        <p class="text-[11px] text-slate-400 truncate">Official 6-Portal Facility Promo Ad &bull; 0:52 HD</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[10px] font-mono-tech uppercase tracking-wider shrink-0">
+                      <i class="fa-solid fa-film"></i> New Ad
+                    </span>
                   </div>
+                  <div class="relative rounded-2xl overflow-hidden video-frame-dark border border-slate-800 aspect-video shadow-lg w-full mb-4">
+                    <video
+                      id="portfolio-fam360-video"
+                      class="w-full h-full object-contain"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      src="./assets/FAM360-Promo-Ad.mp4"
+                    >
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                    Watch <strong class="text-white">FAM 360</strong> coordinate all 6 facility portals—from work-order intake and SLA dispatch to 3-party sign-off, live FMPI analytics, and Naira (₦) settlement.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+                  <button type="button" onclick="openAppModal('fam360', 'webapp')" class="btn-cyan px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-display text-[11px]"></i> Try FAM 360 Demo
+                  </button>
+                  <button type="button" onclick="requestSpecificApp('FAM 360')" class="btn-ghost-cyan px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-paper-plane text-[10px]"></i> Request App
+                  </button>
                 </div>
               </div>
             </div>
@@ -1111,11 +1358,24 @@
       <div class="p-4 sm:p-6 overflow-y-auto flex-1">
         <div id="modal-panel-overview">
           <div id="modal-tsaro-video-wrap" class="hidden mb-5">
-            <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video w-full">
-              <video id="modal-tsaro-video" class="w-full h-full object-cover" controls playsinline preload="metadata" poster="./assets/sylogic-systs-card-16x9.png" src="./assets/LATEST TSARO AD 1210.mp4"></video>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono-tech uppercase tracking-wider shrink-0">
+                  <i class="fa-solid fa-film"></i> Official Video Ad
+                </span>
+                <span id="modal-video-title" class="text-xs font-semibold text-white truncate">Official Product Ad</span>
+              </div>
+              <div id="modal-video-switcher" class="hidden inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-950 border border-slate-700">
+                <button type="button" id="modal-vid-primary" onclick="switchModalVideo('primary')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950">Enterprise Ad (1:15)</button>
+                <button type="button" id="modal-vid-secondary" onclick="switchModalVideo('secondary')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300">Classic Ad (0:50)</button>
+              </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden video-frame-dark border border-slate-800 aspect-video w-full">
+              <video id="modal-tsaro-video" class="w-full h-full object-contain" controls playsinline preload="metadata" src=""></video>
               <div id="modal-tsaro-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950/95">
                 <i class="fa-solid fa-clapperboard text-sycyan text-2xl mb-2"></i>
-                <p class="text-xs text-slate-300 max-w-sm">Ensure assets/LATEST TSARO AD 1210.mp4 is available.</p>
+                <p class="text-xs text-slate-300 max-w-sm">Video preview unavailable right now. Click reload to retry.</p>
+                <button type="button" onclick="reloadTsaroVideos()" class="mt-2.5 btn-ghost-cyan px-3.5 py-1.5 rounded-full text-xs font-semibold">Reload Video</button>
               </div>
             </div>
           </div>
@@ -1182,7 +1442,7 @@
   </div>
 
   <!-- Cache-Busted Scripts -->
-  <script src="./data.js?v=20261219"></script>
-  <script src="./app.js?v=20261219"></script>
+  <script src="./data.js?v=20261219c"></script>
+  <script src="./app.js?v=20261219c"></script>
 </body>
 </html>

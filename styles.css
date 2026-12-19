@@ -607,7 +607,15 @@ html.light ::-webkit-scrollbar-thumb:hover {
   background: #0284c7;
 }
 
-/* Preserve white text on dark video fallback & dark card banners */
+/* Preserve dark cinema video frame & fallback text in Light Mode */
+.video-frame-dark {
+  background-color: #020617 !important;
+}
+
+html.light .video-frame-dark {
+  background-color: #020617 !important;
+}
+
 html.light .keep-white-text,
 html.light .keep-white-text * {
   color: #ffffff !important;
