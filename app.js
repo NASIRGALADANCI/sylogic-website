@@ -660,7 +660,11 @@
       if (modalVideoTitle) modalVideoTitle.textContent = modalVideo.dataset.primaryTitle;
 
       if (modalVideoSwitcher) {
+        const btnPrimary = document.getElementById('modal-vid-primary');
+        const btnSecondary = document.getElementById('modal-vid-secondary');
         if (app.secondaryVideoPath) {
+          if (btnPrimary) btnPrimary.textContent = app.primaryVideoLabel || 'Primary Ad';
+          if (btnSecondary) btnSecondary.textContent = app.secondaryVideoLabel || 'Alternate Ad';
           modalVideoSwitcher.classList.remove('hidden');
           styleModalVideoButtons('primary');
         } else {
@@ -917,6 +921,59 @@
       btnCls.className = isClassic
         ? 'px-3 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-500 text-slate-950 transition'
         : 'px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white transition';
+    }
+  }
+
+  function switchMarket360Video(scope, lang) {
+    const video = document.getElementById(`${scope}-market360-video`);
+    const btnEn = document.getElementById(`${scope}-m360-btn-en`);
+    const btnHa = document.getElementById(`${scope}-m360-btn-ha`);
+    if (!video || !window.SYLOGIC_CONFIG) return;
+
+    const isHausa = lang === 'ha';
+    const nextSrc = isHausa
+      ? window.SYLOGIC_CONFIG.market360HausaVideoPath
+      : window.SYLOGIC_CONFIG.market360VideoPath;
+
+    pauseAllVideos();
+    video.src = nextSrc;
+    video.load();
+
+    if (scope === 'home') {
+      const durEl = document.getElementById('home-market360-duration');
+      const titleEl = document.getElementById('home-market360-title');
+      const descEl = document.getElementById('home-market360-desc');
+      if (durEl) durEl.innerHTML = isHausa ? '1:22 &bull; HD (HA)' : '1:10 &bull; HD';
+      if (titleEl) {
+        titleEl.innerHTML = isHausa
+          ? 'Market 360 &mdash; Tallan Hausa (Smart POS)'
+          : 'Market 360 &mdash; Smart Retail POS';
+      }
+      if (descEl) {
+        descEl.textContent = isHausa
+          ? 'Kalli tallan Market 360 da harshen Hausa — tsarin ciniki, kula da kaya, bashi (Credit), rasiti, da lissafin riba a shagonka.'
+          : 'Bilingual English & Hausa (EN/HA) shop POS, multi-unit selling, Credit (Bashi) control, thermal receipts, and live profit tracking.';
+      }
+    } else if (scope === 'portfolio') {
+      const subEl = document.getElementById('portfolio-market360-subtitle');
+      const titleEl = document.getElementById('portfolio-market360-title');
+      if (titleEl) {
+        titleEl.textContent = isHausa ? 'Market 360 — Tallan Hausa' : 'Market 360 in Action';
+      }
+      if (subEl) {
+        subEl.innerHTML = isHausa
+          ? 'Official Retail POS Promo Ad (Hausa) &bull; 1:22 HD'
+          : 'Official Retail POS Promo Ad (English) &bull; 1:10 HD';
+      }
+    }
+
+    if (btnEn && btnHa) {
+      btnEn.className = !isHausa
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-semibold text-slate-300 hover:text-white transition';
+      btnHa.className = isHausa
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-semibold text-slate-300 hover:text-white transition';
     }
   }
 
@@ -1204,6 +1261,7 @@
   window.filterPortfolio = filterPortfolio;
   window.requestSpecificApp = requestSpecificApp;
   window.switchTsaroPortfolioVideo = switchTsaroPortfolioVideo;
+  window.switchMarket360Video = switchMarket360Video;
   window.switchModalVideo = switchModalVideo;
   window.reloadTsaroVideos = reloadTsaroVideos;
   window.resetRequestForm = resetRequestForm;
