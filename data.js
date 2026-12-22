@@ -22,7 +22,7 @@ window.SYLOGIC_CONFIG = {
   tsaroClassicVideoPath: './assets/LATEST TSARO AD 1210.mp4',
   market360VideoPath: './assets/Market360-Promo-Ad.mp4',
   market360HausaVideoPath: './assets/Market360-Promo-Ad-Hausa.mp4',
-  fam360VideoPath: './assets/FAM360-Promo-Ad.mp4?v=20261221'
+  fam360VideoPath: './assets/FAM360-Promo-Ad.mp4?v=20261222'
 };
 
 window.SYLOGIC_APPS = [
@@ -256,70 +256,80 @@ window.SYLOGIC_APPS = [
     tagline: 'Facility Administration & Management Across 6 Role Portals',
     badge: 'Live 6-Portal Suite',
     icon: 'fa-building-shield',
-    logoPath: './assets/fam360-logo.svg',
+    logoPath: './assets/fam360-mark.png',
     logoClass: 'w-12 h-12 object-contain',
     logoBadgeBg: 'bg-slate-100 border-sky-400/45',
     accentBg: 'from-blue-600/20 to-teal-500/10',
     accentText: 'text-sky-400',
     accentBorder: 'border-sky-500/35',
     liveUrl: 'https://fam360.ai.studio',
-    demoUrl: './demos/fam360-demo.html',
+    demoUrl: './demos/fam360-demo.html?v=20261222',
+    apkUrl: 'https://github.com/NASIRGALADANCI/sylogic-website/raw/main/downloads/fam360-v1.0.0.apk',
+    apkLabel: 'Download Android APK (v1.0.0)',
+    packageId: 'COM.SYLOGIC.FAM360',
+    version: '1.0.0',
+    platforms: ['Web App (PWA)', 'Android APK'],
     liveButtonLabel: 'Open FAM 360 Full Screen',
     hasLiveEmbed: true,
     hasVideo: true,
-    videoPath: './assets/FAM360-Promo-Ad.mp4?v=20261221',
+    videoPath: './assets/FAM360-Promo-Ad.mp4?v=20261222',
     videoTitle: 'FAM 360 — Official 6-Portal Facility Promo Ad',
     videoDuration: '0:52',
     summary:
-      'Cloud-active enterprise facility administration gateway uniting 6 role-segregated portals, 8 maintenance disciplines, 3-party job sign-off (Staff, Service Officer, HoS), FMPI scoring, and Nigerian Naira (₦) reimbursable settlement.',
+      'Cloud-active enterprise facility administration platform (PWA & Android APK v1.0.0) uniting 6 isolated role portals—Staff, Service Officer, Field Technician, Facility Manager, Admin Manager, and SyLogic HQ Directorate—with 3-party sign-off, live FMPI scoring, and Nigerian Naira (₦) settlement.',
     rolePortals: [
-      { title: '1. Staff Portal', desc: 'Smart Privilege Detection routing for staff maintenance requests, issue tracking & job verification.' },
-      { title: '2. Service Officer Portal', desc: 'Service Officer Supervision Portal overseeing inspections, 3-party sign-off & SLA compliance.' },
-      { title: '3. Worker / Tech Portal', desc: 'Field Technician & Worker execution portal for job cards across all 8 maintenance categories.' },
-      { title: '4. Manager Portal', desc: 'Facility Manager & Secretary Portal coordinating work orders, timelines, vendors & FMPI KPIs.' },
-      { title: '5. IT Admin Gateway', desc: 'Office IT Admin Portal managing tenant users, security tokens & Google Multi-Device Sync controls.' },
-      { title: '6. HQ Master Gateway', desc: 'Sovereign Master HQ Portal with multi-tenant governance, Sovereign Master Key & Dual Failsafe.' }
+      { title: '1. Staff Portal', desc: 'Staff workspace with Smart Privilege Detection for logging maintenance issues, 5-stage tracking & 5-star job verification.' },
+      { title: '2. Service Officer Portal', desc: 'Service Officer & Head of Service (HoS) oversight for SLA approvals, inspections, 3-party sign-off & Naira voucher sign-offs.' },
+      { title: '3. Field Technician Portal', desc: 'Field Technician execution across 8 disciplines & expanded trade presets (Generator Operator, HVAC, Electrical, Plumbing, Grounds, Janitorial, Carpentry).' },
+      { title: '4. Facility Manager Portal', desc: 'Facility Manager & Facility Secretary command coordinating work orders, technician dispatch, live duty rosters, parts & FMPI KPIs.' },
+      { title: '5. Admin Manager Portal', desc: 'Admin Manager (Admin Mgr) governance console managing facility users, 2-step invite onboarding, Google Cloud Sign-In controls & dual Naira billing.' },
+      { title: '6. SyLogic HQ Directorate', desc: 'Sovereign HQ Directorate with SyLogic Staff Roster granular permissions, Flutterwave switchboard, Stalled Account guard & Dual Failsafe.' }
     ],
     features: [
-      '6 strictly isolated portals: Staff, Service Officer, Worker/Tech, Manager, IT Admin & HQ Master',
-      '8 maintenance disciplines: Mechanical, Electrical, Civil, Janitorial, Carpentry, Plumbing, HVAC & Others',
-      '3-party verification sign-off (Staff, Service Officer, Head of Service) & FMPI performance index',
-      'Nigerian Naira (₦ / NGN) reimbursable job settlement via Flutterwave / bank transfer integration',
-      'OWASP MASVS security: Biometric/Passkey One-Tap, optional Google Cloud Sync, AES-256 GCM & 15-min timeout'
+      '6 strictly isolated portals: Staff, Service Officer, Field Technician, Facility Manager, Admin Manager & SyLogic HQ Directorate',
+      '8 maintenance disciplines & expanded trade presets (Mechanical, Electrical, Civil, Janitorial, Carpentry, Plumbing, HVAC, Generator & Grounds)',
+      '3-party verification sign-off (Staff, Service Officer, Head of Service) & live FMPI performance scoring',
+      'Dual Nigerian Naira (₦) payment pathways (PCI-DSS Flutterwave Checkout & Direct Corporate Bank Transfer) + Stalled Account billing guard',
+      'Offline PWA + Native Android APK (COM.SYLOGIC.FAM360 v1.0.0), Saved Device Profiles, 2-step onboarding EULA v2026.1, AES-256-GCM & FLAG_SECURE shield'
     ],
     overviewHtml: `
       <p class="text-slate-300 leading-relaxed mb-4">
-        <strong class="text-white">FAM360</strong> (<em>Facility Administration &amp; Management by SyLogic</em>) orchestrates end-to-end corporate and estate facility operations through <strong class="text-sky-300">Smart Privilege Detection</strong> and <strong class="text-sky-300">6 dedicated role-based portals</strong>—complete with 3-party verification sign-offs, FMPI scoring, and Naira (₦) reimbursable financial governance.
+        <strong class="text-white">FAM360</strong> (<em>Facility Administration &amp; Management by SyLogic Technologies Ltd</em>) orchestrates end-to-end corporate and estate facility operations through <strong class="text-sky-300">Smart Privilege Detection</strong>, <strong class="text-sky-300">Saved Device Profiles</strong>, and <strong class="text-sky-300">6 dedicated role-based portals</strong>—complete with 3-party verification sign-offs, live FMPI scoring, and Naira (₦) financial governance.
       </p>
       <div class="grid sm:grid-cols-2 gap-2.5 mb-4">
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-sky-300 mb-0.5"><i class="fa-solid fa-user-tie mr-1.5 text-[11px]"></i>Portal 1 — Staff Portal</div>
-          <p class="text-[11.5px] text-slate-400">Auto-routed via Staff &amp; Officers gateway for submitting and verifying workplace/estate facility requests.</p>
+          <div class="text-xs font-semibold text-sky-300 mb-0.5"><i class="fa-solid fa-user-tie mr-1.5 text-[11px]"></i>Portal 1 — Staff Workspace</div>
+          <p class="text-[11.5px] text-slate-400">Auto-routed via Staff &amp; Officers gateway for submitting faults, tracking 5-stage progress &amp; completing 5-star closure.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-sky-300 mb-0.5"><i class="fa-solid fa-clipboard-check mr-1.5 text-[11px]"></i>Portal 2 — Service Officer Portal</div>
-          <p class="text-[11.5px] text-slate-400">Service Officer Supervision Portal managing inspection checks, 3-party sign-off &amp; quality compliance.</p>
+          <div class="text-xs font-semibold text-sky-300 mb-0.5"><i class="fa-solid fa-clipboard-check mr-1.5 text-[11px]"></i>Portal 2 — Service Officer (HoS)</div>
+          <p class="text-[11.5px] text-slate-400">Service Officer &amp; Head of Service oversight managing SLA approvals, 3-party sign-off &amp; Naira (₦) voucher authorization.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-teal-300 mb-0.5"><i class="fa-solid fa-screwdriver-wrench mr-1.5 text-[11px]"></i>Portal 3 — Worker / Tech Portal</div>
-          <p class="text-[11.5px] text-slate-400">Field Technician portal executing jobs across Mechanical, Electrical, Civil, Janitorial, Carpentry, Plumbing, HVAC &amp; Others.</p>
+          <div class="text-xs font-semibold text-teal-300 mb-0.5"><i class="fa-solid fa-screwdriver-wrench mr-1.5 text-[11px]"></i>Portal 3 — Field Technician</div>
+          <p class="text-[11.5px] text-slate-400">Field execution across 8 disciplines &amp; expanded trade presets (Generator Operator, HVAC, Electrical, Plumbing, Grounds, Janitorial, Carpentry).</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-teal-300 mb-0.5"><i class="fa-solid fa-chart-gantt mr-1.5 text-[11px]"></i>Portal 4 — Manager Portal</div>
-          <p class="text-[11.5px] text-slate-400">Facility Manager &amp; Secretary Portal overseeing dispatch timelines, FMPI analytics &amp; Naira (₦) job budgets.</p>
+          <div class="text-xs font-semibold text-teal-300 mb-0.5"><i class="fa-solid fa-chart-gantt mr-1.5 text-[11px]"></i>Portal 4 — Facility Manager</div>
+          <p class="text-[11.5px] text-slate-400">Facility Manager &amp; Secretary command overseeing dispatch timelines, live technician duty status, FMPI analytics &amp; parts approvals.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-indigo-300 mb-0.5"><i class="fa-solid fa-server mr-1.5 text-[11px]"></i>Portal 5 — IT Admin Gateway</div>
-          <p class="text-[11.5px] text-slate-400">Office IT Admin console controlling tenant access, security tokens &amp; Google Cloud Multi-Device Sync toggle.</p>
+          <div class="text-xs font-semibold text-indigo-300 mb-0.5"><i class="fa-solid fa-user-gear mr-1.5 text-[11px]"></i>Portal 5 — Admin Manager</div>
+          <p class="text-[11.5px] text-slate-400">Admin Manager console (formerly IT Admin) controlling tenant onboarding, Google Cloud Sign-In toggle &amp; Dual Naira BillingModule.</p>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-          <div class="text-xs font-semibold text-cyan-300 mb-0.5"><i class="fa-solid fa-crown mr-1.5 text-[11px]"></i>Portal 6 — HQ Master Gateway</div>
-          <p class="text-[11.5px] text-slate-400">Sovereign Master HQ Console secured by Sovereign Master Key &amp; Dual Failsafe emergency recovery.</p>
+          <div class="text-xs font-semibold text-cyan-300 mb-0.5"><i class="fa-solid fa-crown mr-1.5 text-[11px]"></i>Portal 6 — SyLogic HQ Directorate</div>
+          <p class="text-[11.5px] text-slate-400">Sovereign HQ Directorate featuring SyLogic Staff Roster granular permissions, Flutterwave switchboard, Stalled Account guard &amp; Dual Failsafe.</p>
         </div>
       </div>
-      <div class="p-4 rounded-xl bg-sky-950/30 border border-sky-500/25 text-xs text-slate-300">
-        <span class="font-semibold text-sky-300"><i class="fa-solid fa-lock mr-1.5"></i>OWASP MASVS &amp; NDPR Architecture (v2026.1):</span>
-        Supports Biometric/Passkey One-Tap, optional Google Cloud Multi-Device Sync, 15-minute idle session timeout, AES-256 GCM encryption, and Android Keystore / iOS Secure Enclave isolation.
+      <div class="p-4 rounded-xl bg-sky-950/30 border border-sky-500/25 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-semibold text-sky-300"><i class="fa-brands fa-android mr-1.5"></i>Multi-Platform Release (v1.0.0 &middot; OWASP MASVS v2026.1):</span>
+          Offline PWA + Native Android APK (<code class="font-mono-tech text-cyan-300">COM.SYLOGIC.FAM360</code> &middot; Android 7.0+ / API 24&ndash;35) with AES-256-GCM, Biometrics/Passkeys, Saved Device Profiles, 15-min timeout &amp; <code class="font-mono-tech text-cyan-300">FLAG_SECURE</code> privacy shield.
+        </div>
+        <a href="https://github.com/NASIRGALADANCI/sylogic-website/raw/main/downloads/fam360-v1.0.0.apk" download class="btn-cyan px-3.5 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-download text-[10px]"></i> Download APK
+        </a>
       </div>
     `,
     policyAnchor: 'privacy-fam360',
@@ -331,44 +341,45 @@ window.SYLOGIC_APPS = [
           <span class="text-xs font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Effective: October 19, 2026</span>
           <span class="text-xs font-mono-tech uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">NDPR &amp; OWASP MASVS &bull; v2026.1</span>
         </div>
-        <span class="text-xs text-slate-400">Operator: SyLogic / SYSTS Engineering Services Ltd. (SESL)</span>
+        <span class="text-xs text-slate-400">Operator: SyLogic Technologies Ltd / SESL</span>
       </div>
       <div class="policy-prose">
-        <p>This Official Legal Disclosure &amp; Privacy Policy (<strong>Effective: October 19, 2026</strong>, aligned with <strong>FAM360 Legal &amp; Governance Gateway v2026.1</strong>) details how <strong>FAM360</strong>—engineered by <strong>SyLogic</strong>, a branch of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>—collects, compartmentalizes, and protects operational and personal data across its six independent role portals under <strong>NDPR / NDPA 2023</strong> and <strong>OWASP MASVS</strong> standards.</p>
+        <p>This Official Legal Disclosure &amp; Privacy Policy (<strong>Effective: October 19, 2026</strong>, aligned with <strong>FAM360 EULA &amp; Governance Gateway v2026.1</strong>) details how <strong>FAM360</strong> (<code>COM.SYLOGIC.FAM360</code>)—engineered by <strong>SyLogic Technologies Ltd</strong>, the enterprise software division of <strong>SYSTS Engineering Services Ltd. (SESL)</strong>—collects, compartmentalizes, and protects operational and personal data across its six independent role portals under <strong>NDPR / NDPA 2023</strong> and <strong>OWASP MASVS / MASTG</strong> standards.</p>
 
         <h4>§1. Six Independent Role Portals &amp; Governance Scope</h4>
-        <p>FAM360 strictly segregates data and privileges across six portals: <strong>(1) Staff Portal</strong>, <strong>(2) Service Officer Supervision Portal</strong>, <strong>(3) Worker / Technician Portal</strong>, <strong>(4) Facility Manager &amp; Secretary Portal</strong>, <strong>(5) Office IT Admin Portal</strong>, and <strong>(6) Sovereign Master HQ Portal</strong>. Smart Privilege Detection routes authenticated users solely into their authorized portal scope.</p>
+        <p>FAM360 strictly segregates data and privileges across six portals: <strong>(1) Staff Workspace</strong>, <strong>(2) Service Officer Portal</strong>, <strong>(3) Field Technician Portal</strong>, <strong>(4) Facility Manager &amp; Secretary Portal</strong>, <strong>(5) Admin Manager Portal</strong> (formerly IT Admin), and <strong>(6) SyLogic HQ Directorate Portal</strong> (including the granular SyLogic Staff Roster). Smart Privilege Detection routes pre-approved users solely into their authorized portal scope.</p>
 
-        <h4>§2. Maintenance, FMPI &amp; 3-Party Sign-Off Data</h4>
+        <h4>§2. Onboarding, Saved Device Profiles, Maintenance &amp; FMPI Data</h4>
         <ul>
-          <li><strong>Account &amp; Identity Records:</strong> Staff/Officer ID, Technician username, tenant affiliation, encrypted credentials, optional Google Multi-Device Sync token (when enabled by IT Admin), and Passkey/Biometric authentication flags.</li>
+          <li><strong>Account &amp; Identity Records:</strong> Staff/Officer ID, Technician username &amp; trade specialty, 2-step post-onboarding password setup &amp; EULA v2026.1 acceptance logs, optional non-HQ Saved Device Profiles (never cached for HQ Directorate accounts), optional Google Cloud Sign-In (controlled by Admin Manager), and Passkey/Biometric flags.</li>
           <li><strong>8 Maintenance Categories:</strong> Work orders, diagnostic notes, job timelines, and photographic evidence across <em>Mechanical, Electrical, Civil, Janitorial, Carpentry, Plumbing, HVAC, and Others</em>.</li>
           <li><strong>3-Party Verification &amp; FMPI Audit Trail:</strong> Timestamped completion sign-offs by Staff, Service Officer, and Head of Service (HoS) used to compute the <strong>Facility Management Performance Index (FMPI)</strong>.</li>
         </ul>
 
-        <h4>§3. Financial &amp; Naira (₦ / NGN) Settlement Records</h4>
-        <p>FAM360 logs job cost estimates, reimbursable expense approvals, and Nigerian Naira (<strong>₦ / NGN</strong>) disbursement references processed via Flutterwave or authorized bank transfer channels. Raw payment card numbers are never stored on FAM360 servers.</p>
+        <h4>§3. Financial &amp; Dual Naira (₦ / NGN) Settlement Records</h4>
+        <p>FAM360 logs job cost estimates, reimbursable expense vouchers, and Nigerian Naira (<strong>₦ / NGN</strong>) subscription &amp; disbursement references processed via <strong>Pathway 1 (PCI-DSS Level 1 Flutterwave Checkout)</strong> or <strong>Pathway 2 (Direct Corporate Bank Transfer proof verification)</strong>. Raw payment card numbers are never stored on FAM360 servers.</p>
 
         <h4>§4. OWASP MASVS Security Controls</h4>
         <ul>
-          <li><strong>AES-256 GCM</strong> encryption for stored operational data and TLS encryption for all cloud synchronization.</li>
-          <li><strong>15-Minute Session Timeout</strong> enforcing automatic re-authentication on idle terminals.</li>
-          <li><strong>Hardware-Backed Key Storage</strong> utilizing Android Keystore / iOS Secure Enclave and screen-capture protection (<code>FLAG_SECURE</code>) on supported mobile builds.</li>
-          <li>Dual Failsafe key governance protecting Sovereign Master HQ access.</li>
+          <li><strong>AES-256-GCM</strong> encryption (PBKDF2 100,000 iterations) at rest and strict TLS 1.2/1.3 HTTPS with certificate pinning in transit.</li>
+          <li><strong>15-Minute Inactivity Timeout</strong> &amp; anti-brute-force rate limiting (5 failed attempts &rarr; 60-second lockout).</li>
+          <li><strong>Hardware-Backed Key Storage</strong> (Android Keystore / iOS Secure Enclave) and configurable <strong><code>FLAG_SECURE</code> Privacy Shield</strong> blocking screenshots and screen recording on Android APK builds.</li>
+          <li>Sovereign Master Key, Firebase Auth &amp; Dual Failsafe recovery protecting SyLogic HQ Directorate access.</li>
         </ul>
 
         <h4>§5. Zero Commercial Monetization &amp; Tenant Isolation</h4>
         <p>SyLogic enforces strict multi-tenant isolation and never sells, rents, or monetizes organizational facility data, staff profiles, FMPI metrics, or reimbursable financial logs to external parties.</p>
 
         <h4>§6. Retention &amp; Statutory Rights</h4>
-        <p>Operational work orders, 3-party sign-off records, and Naira financial audit trails are preserved in line with organizational governance and statutory accounting obligations. Users may exercise NDPR / NDPA 2023 access, correction, or erasure rights via their Office IT Admin or by emailing <strong>sylogic2026@gmail.com</strong> (Subject: <em>"FAM360 Privacy Inquiry"</em>).</p>
+        <p>Operational work orders, 3-party sign-off records, and Naira financial audit trails are preserved in line with organizational governance and statutory accounting obligations. Users may exercise NDPR / NDPA 2023 access, correction, or erasure rights via their <strong>Admin Manager</strong> or by emailing <strong>privacy@sylogic.io</strong>, <strong>compliance@sesl.ng</strong>, or <strong>sylogic2026@gmail.com</strong> (Subject: <em>"FAM360 Privacy Inquiry"</em>).</p>
       </div>
     `,
     helpdesk: {
       channel: 'FAM 360 Enterprise Desk',
       email: 'sylogic2026@gmail.com',
-      sla: 'Dedicated 6-Portal & FMPI Support',
-      scope: '6-portal tenant provisioning, IT Admin Google Sync configuration, FMPI reporting, and Naira settlement workflows.'
+      secondaryContact: 'hq.support@sylogic.io · +234 800-SYLOGIC-HQ',
+      sla: 'Dedicated 6-Portal, APK & FMPI Support',
+      scope: '6-portal tenant onboarding, Admin Manager Google Sign-In & billing setup, Android APK v1.0.0 support, FMPI reporting, and Naira settlement workflows.'
     }
   },
 

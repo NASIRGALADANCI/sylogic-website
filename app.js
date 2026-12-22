@@ -564,7 +564,7 @@
             <i class="fa-solid fa-clock mr-1"></i>${app.helpdesk.sla}
           </p>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">${app.helpdesk.scope}</p>
-          ${app.helpdesk.secondaryContact ? `<p class="text-[11px] font-mono-tech text-slate-400 mb-3 break-words"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>${app.helpdesk.secondaryContact}</p>` : ''}
+          ${app.helpdesk.secondaryContact ? `<p class="text-[11px] font-mono-tech text-slate-400 mb-3 break-words"><i class="${app.helpdesk.secondaryContact.toLowerCase().includes('whatsapp') ? 'fa-brands fa-whatsapp text-emerald-400' : 'fa-solid fa-headset text-sky-400'} mr-1"></i>${app.helpdesk.secondaryContact}</p>` : ''}
         </div>
 
         <div class="space-y-2.5 pt-4 border-t border-slate-800/80">

@@ -174,6 +174,19 @@
     .path-flw { border: 1.5px solid #fb923c; border-radius: 14px; padding: 12px; background: rgba(249,115,22,0.06); }
     .path-bank { border: 1.5px solid #0d9488; border-radius: 14px; padding: 12px; background: rgba(13,148,136,0.06); }
 
+    /* Stalled Account Banner (StalledAccountBanner.tsx) */
+    .stalled-banner {
+      background: linear-gradient(90deg, #9f1239, #be123c); color: #fff;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .saved-chip {
+      border: 1px solid var(--border); background: var(--raised); color: var(--ink);
+      border-radius: 10px; padding: 6px 9px; font-size: 10.5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left;
+    }
+    .saved-chip:hover { border-color: var(--teal); }
+
     .toast {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #5eead4; padding: 8px 14px; border-radius: 999px;
@@ -197,7 +210,7 @@
   <div id="login-screen" class="login-wrap">
     <div class="login-card">
       <div class="login-top">
-        <img src="../assets/fam360-logo.svg" alt="FAM360 Logo" style="width:52px;height:52px;margin:0 auto 6px;display:block;" />
+        <img src="../assets/fam360-mark.png" alt="FAM360 Logo" style="width:52px;height:52px;margin:0 auto 6px;display:block;object-fit:contain;" />
         <div style="font-weight:800;font-size:18px;">FAM<span style="color:var(--teal)">360</span></div>
         <div style="font-size:11.5px;font-weight:600;color:var(--muted);">Facility Administration &amp; Management Platform</div>
         <div style="font-size:10px;color:var(--muted);margin-top:3px;">🔒 Pre-Approved Staff Sign-In Only &middot; Public Registration Closed</div>
@@ -209,6 +222,21 @@
       </div>
 
       <div style="padding:16px;">
+        <!-- Saved Device Profiles (deviceSessionStore.ts — non-HQ returning profiles) -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:5px;">Saved Device Profiles (1-Tap Returning Sign-In):</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button type="button" class="saved-chip" onclick="enterPortal(1)">
+              <div><strong>Linda Obi</strong><div style="font-size:9.5px;color:var(--muted);">Staff workspace</div></div>
+              <span style="color:var(--teal);font-weight:800;">→</span>
+            </button>
+            <button type="button" class="saved-chip" onclick="enterPortal(4)">
+              <div><strong>Engr. Kabir</strong><div style="font-size:9.5px;color:var(--muted);">Facility manager</div></div>
+              <span style="color:var(--teal);font-weight:800;">→</span>
+            </button>
+          </div>
+        </div>
+
         <div id="gw-fm-sub" class="seg-bar hidden">
           <button type="button" id="gw-mgr" class="seg-btn active" onclick="setFmSub('mgr')">Manager</button>
           <button type="button" id="gw-tech" class="seg-btn" onclick="setFmSub('tech')">Technician</button>
@@ -218,10 +246,14 @@
           <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">USERNAME OR EMAIL</div>
           <input type="text" id="gw-user" value="linda.obi@apex-towers.demo" />
         </div>
-        <div style="margin-bottom:12px;">
+        <div style="margin-bottom:9px;">
           <div style="font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">PASSWORD (DEMO)</div>
           <input type="password" value="••••••••" />
         </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:10px;cursor:pointer;">
+          <input type="checkbox" checked style="width:auto;margin:0;" />
+          <span>Keep me signed in on this device (non-HQ profiles only)</span>
+        </label>
 
         <button type="button" class="btn-teal" onclick="signInGateway()">Sign in</button>
 
@@ -236,16 +268,16 @@
           <div style="display:flex;flex-wrap:wrap;gap:5px;">
             <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(1)">1. Staff</button>
             <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(2)">2. Officer (HoS)</button>
-            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(3)">3. Tech</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(3)">3. Technician</button>
             <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(4)">4. Manager</button>
-            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(5)">5. IT Admin</button>
-            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(6)">6. HQ Master</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(5)">5. Admin Manager</button>
+            <button type="button" class="btn-outline" style="padding:4px 8px;font-size:10.5px;" onclick="enterPortal(6)">6. HQ Directorate</button>
           </div>
         </div>
       </div>
 
       <div style="background:var(--raised);padding:10px;text-align:center;border-top:1px solid var(--border);font-size:10.5px;color:var(--muted);">
-        <strong>SyLogic</strong> &bull; Everyday needs, connected &middot; A branch of SESL
+        <strong>SyLogic Technologies Ltd</strong> &bull; Everyday Needs, Connected. &middot; EULA v2026.1
       </div>
     </div>
   </div>
@@ -257,7 +289,7 @@
     <header class="fam-header">
       <div class="hdr-inner">
         <div style="display:flex;align-items:center;gap:8px;">
-          <img src="../assets/fam360-logo.svg" alt="FAM360" style="width:30px;height:30px;" />
+          <img src="../assets/fam360-mark.png" alt="FAM360" style="width:30px;height:30px;object-fit:contain;" />
           <div>
             <div style="font-weight:800;font-size:13.5px;line-height:1.1;">FAM<span style="color:var(--teal)">360</span> <span style="font-weight:500;color:var(--muted);font-size:11px;">&middot; SyLogic</span></div>
             <div style="font-size:10.5px;color:var(--muted);"><span id="hdr-tenant">Apex Executive Towers</span> &middot; <span id="hdr-portal-lbl">Staff workspace</span> &middot; <span style="color:#10b981;">● Cloud sync active</span></div>
@@ -271,15 +303,21 @@
       </div>
     </header>
 
+    <!-- Stalled Account Billing Guard (StalledAccountBanner.tsx) -->
+    <div id="stalled-banner" class="stalled-banner hidden">
+      <span><strong>⚠ Account Stalled (Billing Overdue):</strong> Restricted mode active &mdash; pending annual fee <strong>₦24,000,000</strong>.</span>
+      <button type="button" class="btn-sb" style="background:#fff;color:#9f1239;border:none;" onclick="switchPortal(5)">Open Billing in Admin Manager Portal →</button>
+    </div>
+
     <div class="main-wrap">
       <!-- Instant 6-Portal Switcher -->
       <div class="portal-strip">
-        <button type="button" id="pp-1" class="p-pill active" onclick="switchPortal(1)">1. Staff Portal</button>
+        <button type="button" id="pp-1" class="p-pill active" onclick="switchPortal(1)">1. Staff</button>
         <button type="button" id="pp-2" class="p-pill" onclick="switchPortal(2)">2. Officer (HoS)</button>
-        <button type="button" id="pp-3" class="p-pill" onclick="switchPortal(3)">3. Worker / Tech</button>
-        <button type="button" id="pp-4" class="p-pill" onclick="switchPortal(4)">4. Manager Portal</button>
-        <button type="button" id="pp-5" class="p-pill" onclick="switchPortal(5)">5. IT Admin &amp; Billing</button>
-        <button type="button" id="pp-6" class="p-pill" onclick="switchPortal(6)">6. HQ Master</button>
+        <button type="button" id="pp-3" class="p-pill" onclick="switchPortal(3)">3. Technician</button>
+        <button type="button" id="pp-4" class="p-pill" onclick="switchPortal(4)">4. Manager</button>
+        <button type="button" id="pp-5" class="p-pill" onclick="switchPortal(5)">5. Admin Manager</button>
+        <button type="button" id="pp-6" class="p-pill" onclick="switchPortal(6)">6. HQ Directorate</button>
       </div>
 
       <div id="portal-content"></div>
@@ -370,7 +408,7 @@
       for (let i = 1; i <= 6; i++) document.getElementById('pp-' + i).classList.toggle('active', i === n);
       const lbls = {
         1: 'Staff workspace', 2: 'Service officer (HoS)', 3: 'Field technician',
-        4: 'Facility manager', 5: 'Office IT admin', 6: 'HQ directorate'
+        4: 'Facility manager', 5: 'Admin Manager (Admin Mgr)', 6: 'SyLogic HQ Directorate'
       };
       document.getElementById('hdr-portal-lbl').textContent = lbls[n];
       document.getElementById('hdr-tenant').textContent = n === 6 ? 'SyLogic Enterprise' : 'Apex Executive Towers';
@@ -489,6 +527,8 @@
       pill.textContent = `🏆 ${fmpi.score} FMPI (${fmpi.tier})`;
       pill.className = 'fmpi-pill ' + fmpi.cls;
       document.getElementById('gw-google-btn').classList.toggle('hidden', !state.googleAuthEnabled);
+      const stalledEl = document.getElementById('stalled-banner');
+      if (stalledEl) stalledEl.classList.toggle('hidden', state.accountStatus !== 'Stalled' || currentPortal === 6);
 
       const c = document.getElementById('portal-content');
 
@@ -587,7 +627,10 @@
         const duties = [['ACTIVE','🟢 Active Duty','#059669'],['ON_CALL','🟡 On Call','#d97706'],['BREAK','☕ Meal Break','#e11d48'],['OFF','⚪ Off Duty','#334155']];
         c.innerHTML = `
           <div class="card">
-            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">Operational Threshold Broadcaster — Musa Ibrahim</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <div style="font-weight:800;font-size:13px;">Operational Threshold Broadcaster — Musa Ibrahim</div>
+              <span class="badge b-tl">Trade: HVAC Specialist &middot; Generator Ops</span>
+            </div>
             <div class="duty-grid">
               ${duties.map(([k,lbl,col]) => `<button type="button" class="duty-btn" style="${state.techDuty===k?`background:${col};color:#fff;border-color:${col};`:''}" onclick="state.techDuty='${k}';render();showToast('Duty status synced to Manager & Officer rosters!')">${lbl}</button>`).join('')}
             </div>
@@ -645,19 +688,20 @@
         c.innerHTML = `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <span class="badge b-tl">Office IT Admin</span> <span class="badge ${state.accountStatus==='Active'?'b-em':'b-ro'}">${state.accountStatus}</span>
+              <span class="badge b-tl">Admin Manager Portal (Admin Mgr)</span> <span class="badge ${state.accountStatus==='Active'?'b-em':'b-ro'}">${state.accountStatus}</span>
               <div style="font-weight:800;font-size:15px;margin-top:4px;">Apex Executive Towers (SESL-HQ Demo)</div>
+              <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">2-Step Invite Onboarding &middot; FLAG_SECURE Shield &middot; EULA v2026.1</div>
             </div>
-            <div style="text-align:right;"><div style="font-size:10.5px;color:var(--muted);">Annual Tier</div><strong>Enterprise &bull; ₦1,200,000</strong></div>
+            <div style="text-align:right;"><div style="font-size:10.5px;color:var(--muted);">Professional Tier (Demo)</div><strong>₦24,000,000 / yr</strong></div>
           </div>
           <div class="card">
             <strong style="font-size:13px;">Google Cloud Sign-In &amp; Multi-Device Sync Gateway</strong>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
               <div>
-                <span class="badge ${state.googleAuthEnabled?'b-em':'b-am'}">${state.googleAuthEnabled?'Showing on Gateway':'Hidden by IT'}</span>
+                <span class="badge ${state.googleAuthEnabled?'b-em':'b-am'}">${state.googleAuthEnabled?'Showing on Gateway':'Hidden by Admin Manager'}</span>
                 <div style="font-size:11px;color:var(--muted);margin-top:3px;">Toggle and click Sign Out to see "Continue with Google" appear/hide on the Login Gateway!</div>
               </div>
-              <button type="button" class="btn-sm" style="background:${state.googleAuthEnabled?'#e11d48':'#0d9488'};" onclick="state.googleAuthEnabled=!state.googleAuthEnabled;render();showToast('Google Sign-In '+(state.googleAuthEnabled?'enabled':'hidden on Gateway'));">
+              <button type="button" class="btn-sm" style="background:${state.googleAuthEnabled?'#e11d48':'#0d9488'};" onclick="state.googleAuthEnabled=!state.googleAuthEnabled;render();showToast('Google Sign-In '+(state.googleAuthEnabled?'enabled':'hidden on Gateway by Admin Manager'));">
                 ${state.googleAuthEnabled ? 'Turn OFF (Hide from Gateway)' : 'Turn ON (Show on Gateway)'}
               </button>
             </div>
@@ -666,18 +710,18 @@
             <strong style="font-size:13px;">BillingModule &mdash; Dual Settlement Pathways (Denominated in ₦)</strong>
             <div class="pay-paths">
               <div class="path-flw" style="${!state.flutterwaveEnabled?'opacity:0.55;border-style:dashed;':''}">
-                <span class="badge" style="background:#f97316;color:#fff;">Pathway 1 &middot; flw</span>
+                <span class="badge" style="background:#f97316;color:#fff;">Pathway 1 &middot; Flutterwave PCI-DSS L1</span>
                 <div style="font-weight:800;margin:6px 0 3px;">Pay via Flutterwave Gateway</div>
-                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${state.flutterwaveEnabled ? 'Instant Card, Transfer & USSD Settlement' : 'Gateway Suspended by HQ Directive'}</div>
-                <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#64748b'};" ${!state.flutterwaveEnabled?'disabled':''} onclick="showToast('Simulated Flutterwave checkout (₦1,200,000)')">
-                  ${state.flutterwaveEnabled ? 'Pay ₦1,200,000 via Flutterwave' : 'Disabled by HQ'}
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${state.flutterwaveEnabled ? 'Card, Virtual Bank Account & USSD Settlement' : 'Gateway Suspended by HQ Directive'}</div>
+                <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#64748b'};" ${!state.flutterwaveEnabled?'disabled':''} onclick="state.accountStatus='Active';render();showToast('Simulated Flutterwave checkout — Account Active!')">
+                  ${state.flutterwaveEnabled ? 'Pay ₦24,000,000 via Flutterwave' : 'Disabled by HQ'}
                 </button>
               </div>
               <div class="path-bank" style="${!state.flutterwaveEnabled?'box-shadow:0 0 0 3px rgba(13,148,136,0.22);':''}">
-                <span class="badge b-tl">${!state.flutterwaveEnabled ? '⭐ MANDATORY PAYMENT PATHWAY (HQ)' : 'Pathway 2 &middot; Direct Bank'}</span>
+                <span class="badge b-tl">${!state.flutterwaveEnabled ? '⭐ MANDATORY PAYMENT PATHWAY (HQ)' : 'Pathway 2 &middot; Corporate Bank'}</span>
                 <div style="font-weight:800;margin:6px 0 3px;">Direct Corporate Bank Transfer</div>
-                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">SYSTS Engineering Services Ltd &bull; <span class="mono">0123456789</span></div>
-                <button type="button" class="btn-sm" onclick="showToast('✓ Simulated NIP Receipt uploaded for HQ Verification')">Upload Transfer Proof</button>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">SyLogic Technologies Ltd - FAM360 Collections &bull; <span class="mono">Demo Acct</span></div>
+                <button type="button" class="btn-sm" onclick="state.accountStatus='Active';render();showToast('✓ Simulated Transfer Proof uploaded for HQ Verification!')">Upload Transfer Proof</button>
               </div>
             </div>
           </div>`;
@@ -685,23 +729,52 @@
         c.innerHTML = `
           <div class="hero-dark" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <div style="font-size:10.5px;color:#5eead4;font-weight:700;">SYLOGIC SOVEREIGN MASTER HQ CONSOLE (PORTAL 6)</div>
+              <div style="font-size:10.5px;color:#5eead4;font-weight:700;">SYLOGIC HQ DIRECTORATE (PORTAL 6)</div>
               <div style="font-size:16px;font-weight:800;">Executive Control Center &bull; Multi-Tenant Governance</div>
             </div>
             <span class="badge b-em">Dual Failsafe Armed</span>
           </div>
           <div class="kpi-3">
-            <div class="kpi-box"><strong style="color:#047857;">₦4.8M</strong><span>Annual Yield (Demo)</span></div>
-            <div class="kpi-box"><strong style="color:var(--teal);">3 Facilities</strong><span>184 Active Seats</span></div>
+            <div class="kpi-box"><strong style="color:#047857;">₦78.0M</strong><span>Annual Yield (Demo)</span></div>
+            <div class="kpi-box"><strong style="color:var(--teal);">3 Facilities</strong><span>255 Active Seats</span></div>
             <div class="kpi-box"><strong style="color:#7c3aed;">${fmpi.score}%</strong><span>Platform FMPI Index</span></div>
           </div>
           <div class="card">
-            <strong style="font-size:13px;">HQ Flutterwave Gateway &amp; Remittance Switchboard</strong>
+            <strong style="font-size:13px;">HQ Flutterwave Switchboard &amp; Stalled Account Guard</strong>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;">
-              <div style="font-size:11.5px;color:var(--muted);">Toggle Flutterwave OFF and open <strong>Portal 5 (IT Billing)</strong> to see the Mandatory Direct Bank Transfer directive activate!</div>
-              <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#0d9488'};" onclick="state.flutterwaveEnabled=!state.flutterwaveEnabled;render();showToast('HQ Flutterwave Gateway '+(state.flutterwaveEnabled?'ENABLED':'SUSPENDED — Bank Transfer Mandatory'));">
-                Flutterwave: ${state.flutterwaveEnabled ? 'ON ●' : 'SUSPENDED ○'}
-              </button>
+              <div style="font-size:11.5px;color:var(--muted);">Toggle Flutterwave OFF and open <strong>Portal 5 (Admin Manager)</strong> to see the Mandatory Direct Bank Transfer directive activate!</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-sm" style="background:${state.flutterwaveEnabled?'#f97316':'#0d9488'};" onclick="state.flutterwaveEnabled=!state.flutterwaveEnabled;render();showToast('HQ Flutterwave Gateway '+(state.flutterwaveEnabled?'ENABLED':'SUSPENDED — Bank Transfer Mandatory'));">
+                  Flutterwave: ${state.flutterwaveEnabled ? 'ON ●' : 'SUSPENDED ○'}
+                </button>
+                <button type="button" class="btn-sm" style="background:${state.accountStatus==='Stalled'?'#059669':'#be123c'};" onclick="state.accountStatus=state.accountStatus==='Stalled'?'Active':'Stalled';render();showToast('Tenant Status: '+state.accountStatus+' (Check Portals 1-5)');">
+                  Tenant: ${state.accountStatus==='Stalled'?'Stalled ⚠':'Active ✓'}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="font-size:13px;">Security &rarr; SyLogic Staff Roster (Granular HQ Permissions)</strong>
+              <span class="badge b-tl">2 Authorized Staff (Demo)</span>
+            </div>
+            <div class="job-card">
+              <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <strong>HQ Directorate Lead (Demo)</strong>
+                <span class="badge b-em">Firebase Auth &middot; Primary</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                <span class="badge b-tl">Executive</span><span class="badge b-tl">Billing</span><span class="badge b-tl">Admin Manager Oversight</span><span class="badge b-tl">FMPI Engine</span><span class="badge b-tl">Master Keys</span>
+              </div>
+            </div>
+            <div class="job-card">
+              <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <strong>Operations Compliance Officer (Demo)</strong>
+                <span class="badge b-am">Scoped HQ Role</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                <span class="badge b-tl">HQ Support Escalations</span><span class="badge b-tl">Tenant Inspector</span><span class="badge b-tl">Billing Audit</span>
+              </div>
             </div>
           </div>`;
       }
